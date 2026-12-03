@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS Maths Hub - ENGLISH TEACHERS HUB THENI</title>
+<style>
+  :root {
+    --bg: #f0f4ff; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --primary: #4f46e5; --secondary: #0ea5e9; --success: #10b981;
+    --success-bg: #d1fae5; --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+    --primary: #6366f1; --success-bg: #064e3b; --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 960px; margin: 0 auto; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+  .brand { font-weight: 900; font-size: 1rem; color: var(--primary); }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .hero { background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; border: none; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.22); padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800; margin-bottom: 8px; }
+  .hero h1 { font-size: 1.45rem; margin-bottom: 6px; }
+  .hero p { font-size: 0.9rem; opacity: 0.95; }
+  .creator { margin-top: 12px; display: inline-block; background: rgba(0,0,0,0.22); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; }
+  .prog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .prog-title { font-weight: 800; font-size: 0.95rem; }
+  .prog-pct { font-weight: 900; color: var(--primary); }
+  .prog-bar-wrap { width: 100%; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .prog-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.4s; }
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .lesson-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+  .lesson-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+  .tag { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--bg); color: var(--primary); border: 1px solid var(--border); }
+  .done-tag { background: var(--success-bg); color: var(--success); border: none; }
+  .l-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+  .l-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+  .start-btn { display: block; text-align: center; padding: 10px; border-radius: 10px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+  .footer { text-align: center; font-size: 0.82rem; color: var(--muted); padding: 16px 6px 24px; font-weight: 700; }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">➗ ENGLISH TEACHERS HUB THENI</div>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html" class="icon-btn">🏛️ Master Hub</a>
+      <button class="icon-btn" onclick="resetProgress()">🗑️ Reset</button>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+
+  <div class="card hero">
+    <span class="hero-badge">NMMS SAT • கணிதம் (6 தேர்வுகள் • 130 வினாக்கள்)</span>
+    <h1>NMMS கணிதம் முழுப் பயிற்சி மையம் (6 பாடங்கள்)</h1>
+    <p>மெய்யெண்கள், அளவைகள், இயற்கணிதம், இலாபம் & நட்டம், வடிவியல் மற்றும் விவரங்களைக் கையாளுதல்</p>
+    <div class="creator">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+  </div>
+
+  <div class="card">
+    <div class="prog-header">
+      <div class="prog-title">📊 மாணவர் நிறைவு முன்னேற்றம் (Completion Progress)</div>
+      <div class="prog-pct" id="overallPct">0% (0 / 6)</div>
+    </div>
+    <div class="prog-bar-wrap"><div class="prog-bar-fill" id="overallBar"></div></div>
+    <div style="font-size:0.79rem; color:var(--muted); font-weight:700; margin-top:8px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+  </div>
+
+  <div class="lesson-grid" id="lessonGrid"></div>
+
+  <div class="footer">ENGLISH TEACHERS HUB THENI • Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+</div>
+
+<script>
+const UNITS = [
+  {
+    "out": "maths-ch1.html",
+    "term": "SAT",
+    "cat": "எண்ணியல்",
+    "unit": "பாடம் 1",
+    "title": "1. மெய்யெண்களின் தொகுப்பு (Number System)",
+    "qs": 24,
+    "key": "nmms_maths_ch1_scores"
+  },
+  {
+    "out": "maths-ch2.html",
+    "term": "SAT",
+    "cat": "அளவைகள்",
+    "unit": "பாடம் 2",
+    "title": "2. அளவைகள் (Measurements & Mensuration)",
+    "qs": 26,
+    "key": "nmms_maths_ch2_scores"
+  },
+  {
+    "out": "maths-ch3.html",
+    "term": "SAT",
+    "cat": "இயற்கணிதம்",
+    "unit": "பாடம் 3",
+    "title": "3. இயற்கணிதம் (Algebra)",
+    "qs": 18,
+    "key": "nmms_maths_ch3_scores"
+  },
+  {
+    "out": "maths-ch4.html",
+    "term": "SAT",
+    "cat": "வாழ்வியல் கணிதம்",
+    "unit": "பாடம் 4",
+    "title": "4. இலாபம், நட்டம் & வாழ்வியல் கணிதம்",
+    "qs": 30,
+    "key": "nmms_maths_ch4_scores"
+  },
+  {
+    "out": "maths-ch5.html",
+    "term": "SAT",
+    "cat": "வடிவியல்",
+    "unit": "பாடம் 5",
+    "title": "5. வடிவியல் (Geometry)",
+    "qs": 20,
+    "key": "nmms_maths_ch5_scores"
+  },
+  {
+    "out": "maths-ch6.html",
+    "term": "SAT",
+    "cat": "புள்ளியியல்",
+    "unit": "பாடம் 6",
+    "title": "6. விவரங்களைக் கையாளுதல் (Data Handling)",
+    "qs": 12,
+    "key": "nmms_maths_ch6_scores"
+  }
+];
+
+function getBestScore(key) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+    if (!arr.length) return null;
+    return Math.max(...arr.map(x => Number(x.pct) || 0));
+  } catch { return null; }
+}
+
+function render() {
+  const grid = document.getElementById('lessonGrid');
+  grid.innerHTML = '';
+  let done = 0;
+  UNITS.forEach(u => {
+    const best = getBestScore(u.key);
+    if (best !== null) done++;
+    const card = document.createElement('div');
+    card.className = 'lesson-card';
+    card.innerHTML = `
+      <div>
+        <div class="badge-row">
+          <span class="tag">${u.unit} • ${u.cat}</span>
+          ${best !== null ? `<span class="tag done-tag">✅ முழுப் பாடம் நிறைவு (${best}%)</span>` : `<span class="tag">${u.qs} வினாக்கள்</span>`}
+        </div>
+        <div class="l-title">${u.title}</div>
+        <div class="l-meta">📝 ${u.qs} வினாக்கள் • ☁️ Google Sheet Live Sync</div>
+      </div>
+      <a class="start-btn" href="${u.out}">🚀 தேர்வைத் தொடங்கு</a>
+    `;
+    grid.appendChild(card);
+  });
+  const pct = Math.round((done / UNITS.length) * 100);
+  document.getElementById('overallPct').textContent = `${pct}% (${done} / ${UNITS.length})`;
+  document.getElementById('overallBar').style.width = pct + '%';
+}
+
+function resetProgress() {
+  if (!confirm('இந்தப் பிரிவின் உள்ளூர் முன்னேற்றத்தை அழிக்கவா?')) return;
+  UNITS.forEach(u => localStorage.removeItem(u.key));
+  render();
+}
+
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+
+render();
+</script>
+
+<script>
+window.onNmmsLangChange = function() {
+  if (typeof render === 'function') render();
+  if (typeof renderLessons === 'function') renderLessons();
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+const _origSetFilter = typeof setFilter === 'function' ? setFilter : null;
+if (_origSetFilter) {
+  window.setFilter = function(f, btn) {
+    _origSetFilter(f, btn);
+    if (window.nmmsGetLang && nmmsGetLang() === 'en') nmmsApplyDomTranslations(document.body);
+  };
+}
+if (window.nmmsGetLang && nmmsGetLang() === 'en') {
+  setTimeout(function() { nmmsApplyDomTranslations(document.body); }, 30);
+}
+</script>
+</body>
+</html>
