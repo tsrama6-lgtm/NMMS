@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS சமூக அறிவியல் - பாடம் 4: டெல்லி சுல்தானியம்</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏆 NMMS சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social7.html" class="icon-btn" style="text-decoration:none;" title="அனைத்துப் பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 7 • பருவம் 1 • வரலாறு • அலகு 4</span>
+    <h1>டெல்லி சுல்தானியம்</h1>
+    <p class="subtitle">மொத்தம் 100 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="100">அனைத்து 100 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 100)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 7 • பருவம் 1 • வரலாறு • பாடம் 4: டெல்லி சுல்தானியம்";
+const LESSON_SHORT = "பாடம் 4: டெல்லி சுல்தானியம்";
+const STORAGE_KEY = "nmms_hist_u4_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "கி.பி. 12ஆம் நூற்றாண்டில் இந்தியாவில் முஸ்லீம்களின் ஆட்சியை நிறுவியவர் யார்?",
+    "o": [
+      "இல்துமிஷ்",
+      "ஜலாலுதீன்",
+      "குத்புதீன் ஐபக்",
+      "முகமது கோரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 2,
+    "q": "இராணுவப் பணிக்காக விலைக்கு வாங்கப்பட்ட அடிமைகளைக் குறிக்கும் பாரசீகச் சொல்",
+    "o": [
+      "பன்டகன்",
+      "மாம்லுக்",
+      "சகல்கானி",
+      "அடிமைகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 3,
+    "q": "முகமது கோரி ______ எனும் தனிவகை அடிமைகளைப் பேணினார்.",
+    "o": [
+      "மாம்லுக்",
+      "அடிமைகள்",
+      "பன்டகன்",
+      "சகல்கானி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 4,
+    "q": "மாம்லுக் மரபை நிறுவியவர்?",
+    "o": [
+      "முகமது கோரி",
+      "இல்துமிஷ்",
+      "ஜலாலுதீன்",
+      "குத்புதீன் ஐபெக்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 5,
+    "q": "மாம்லுக் எனும் அரேபிய வார்த்தையின் பொருள் யாது?",
+    "o": [
+      "வீரர்கள்",
+      "அடிமை",
+      "படைத்தளபதி",
+      "மன வலிமைகொண்ட போர்வீரர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 6,
+    "q": "எத்தனை ஆண்டு காலம் இந்தியாவில் (சுல்தான்) அடிமை வம்சத்தினர் ஆட்சி செய்தனர்?",
+    "o": [
+      "75",
+      "120",
+      "84",
+      "36"
+    ],
+    "a": 2
+  },
+  {
+    "id": 7,
+    "q": "தலைநகரை லாகூரில் இருந்து டெல்லிக்கு மாற்றிய சுல்தானிய அரசர் யார்?",
+    "o": [
+      "குத்புதீன் ஐபெக்",
+      "பால்பன்",
+      "இல்துமிஷ்",
+      "கியாசுதீன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 8,
+    "q": "குத்புதீன் ஐபெக் டெல்லியில் ______ எனும் மசூதியைக் கட்டினார்.",
+    "o": [
+      "சேரமான் ஜிம்மா மசூதி",
+      "குவ்வத்-உல்-இஸ்லாம் மசூதி",
+      "தாஜ்-உல்-மசூதி",
+      "குதுப்மினார்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 9,
+    "q": "இந்தியாவில் உள்ள பழைமையான மசூதி",
+    "o": [
+      "குவ்வத்-உல்-இஸ்லாம் மசூதி",
+      "குதுப்மினார்",
+      "சேரமான் ஜிம்மா மசூதி",
+      "தாஜ்-உல்-மசூதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 10,
+    "q": "குதுப்மினார் கோபுரத்தைக் கட்டுவதற்கு அடிக்கல் நாட்டியவர்",
+    "o": [
+      "குத்புதீன் ஐபெக்",
+      "இல்துமிஷ்",
+      "பால்பன்",
+      "அலாவுதீன் கில்ஜி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 11,
+    "q": "குதுப்மினார் கோபுரத்தைக் கட்டி முடித்தவர்",
+    "o": [
+      "ஜலாலுதீன்",
+      "குத்புதீன் ஐபெக்",
+      "பால்பன்",
+      "இல்துமிஷ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 12,
+    "q": "போலோ விளையாட்டு விளையாடிக் கொண்டிருக்கும்போது குதிரையிலிருந்து கீழே விழுந்து இறந்த அரசர்",
+    "o": [
+      "குத்புதீன் ஐபெக்",
+      "இல்துமிஷ்",
+      "அலாவுதீன் கில்ஜி",
+      "கியாசுதீன் துக்ளக்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 13,
+    "q": "குத்புதீன் ஐபக்கின் மகன் ______ ஆவார்.",
+    "o": [
+      "ஆரம் ஷா",
+      "பால்பன்",
+      "ஜலாலுதீன் கில்ஜி",
+      "கியாசுதீன் துக்ளக்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 14,
+    "q": "மங்கோலியர்களின் தாக்குதலை எதிர்கொள்வதற்கு இல்துமிஷ் ______ எனும் குழுவை உருவாக்கினார்.",
+    "o": [
+      "ஐம்பெருங்குழு",
+      "எண்பேராயம்",
+      "பதின்மர்க்குழு",
+      "நாற்பதின்மர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 15,
+    "q": "சகல்கானி என்றால் ______ என்று பொருள்.",
+    "o": [
+      "பதின்மர்க்குழு",
+      "நாற்பதின்மர்",
+      "ஐம்பெருங்குழு",
+      "எண்பேராயம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 16,
+    "q": "இல்துமிஷ் தனது படைகளில் பணியாற்றியவர்களுக்கு ______ வழங்கினார்.",
+    "o": [
+      "பணம்",
+      "இக்தாக்கள் (நிலங்கள்)",
+      "பொற்காசுகள்",
+      "குதிரைகள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 17,
+    "q": "______ என்பது இராணுவ அதிகாரிகளுக்கு வழங்கப்பட வேண்டிய ஊதியத்திற்காகக் கொடுக்கப்பட்ட நிலமாகும்.",
+    "o": [
+      "சகல்கானி",
+      "பன்டகன்",
+      "இக்தா",
+      "நாற்பதின்மர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 18,
+    "q": "இல்துமிஷின் மகள் ______ ஆவார்.",
+    "o": [
+      "ரஸ்ஸியா",
+      "ஜான்சிராணி",
+      "மீராபாய்",
+      "விக்டோரிய மகாராணி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 19,
+    "q": "சுல்தானியர்களில் முதல் பெண் அரசி ______ ஆவார்.",
+    "o": [
+      "விக்டோரிய மகாராணி",
+      "ஜான்சிராணி",
+      "ரஸ்ஸியா",
+      "மீராபாய்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 20,
+    "q": "நாற்பதின்மர் குழுவை ஒழித்தவர் ______ ஆவார்.",
+    "o": [
+      "கியாசுதீன் பால்பன்",
+      "இல்துமிஷ்",
+      "கியாசுதீன் துக்ளக்",
+      "குத்புதீன் ஐபெக்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 21,
+    "q": "பால்பன் பாரசீகத்தைச் சேர்ந்த புகழ்பெற்ற கவிஞரான ______ ஐ ஆதரித்தார்.",
+    "o": [
+      "அமீர்குஸ்ரு",
+      "இபன் பதூதா",
+      "அபுல் பாசல்",
+      "அல்-பரூனி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 22,
+    "q": "துக்ளக் அரசவம்சத்தைத் தோற்றுவித்தவர் ______ ஆவர்.",
+    "o": [
+      "பிரோஷ் ஷா துக்ளக்",
+      "முகமது பின் துக்ளக்",
+      "பால்பன்",
+      "கியாசுதீன் துக்ளக்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 23,
+    "q": "காராவின் ஆளுநர் ______ ஆவார்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "துக்ரில்கான்",
+      "பகலூல் லோடி",
+      "ரஸ்ஸியா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 24,
+    "q": "வங்காள ஆளுநர் ______ ஆவார்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "துக்ரில்கான்",
+      "பகலூல் லோடி",
+      "ரஸ்ஸியா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 25,
+    "q": "சிர்ஹிந்தின் ஆளுநர் ______ ஆவார்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "துக்ரில்கான்",
+      "பகலூல் லோடி",
+      "ரஸ்ஸியா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 26,
+    "q": "டெல்லிக்கு அருகே துக்ளகாபாத் நகருக்கான அடிக்கல்லை நாட்டியவர்",
+    "o": [
+      "கியாசுதீன் துக்ளக்",
+      "பால்பன்",
+      "பிரோஷ் ஷா துக்ளக்",
+      "முகமது பின் துக்ளக்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 27,
+    "q": "கியாசுதீன் துக்ளக்கின் மகன் ______ ஆவார்.",
+    "o": [
+      "கிசிர்கான்",
+      "ஜூனாகான்",
+      "ஜலாலுதீன்",
+      "துக்ரில்கான்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 28,
+    "q": "முகமது பின் துக்ளக் அரியணை ஏறிய ஆண்டு",
+    "o": [
+      "கி.பி. 1325",
+      "கி.பி. 1260",
+      "கி.பி. 1320",
+      "கி.பி. 1324"
+    ],
+    "a": 0
+  },
+  {
+    "id": 29,
+    "q": "அடிமை வம்ச ஆட்சியை நிறுவியவர் ______ ஆவார்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "பால்பன்",
+      "குத்புதீன் ஐபெக்",
+      "இல்துமிஷ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 30,
+    "q": "கில்ஜி அரச வம்சத்தை நிறுவியவர் ______ ஆவார்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "ஜலாலுதீன் கில்ஜி",
+      "இல்துமிஷ்",
+      "ரஸ்ஸியா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 31,
+    "q": "துக்ளக் அரச வம்சத்தில் மக்களின் நல்வாழ்க்கையில் அக்கறைக் கொண்ட, இரக்கமுள்ள அரசர் ______ ஆவார்.",
+    "o": [
+      "கியாசுதீன் துக்ளக்",
+      "முகமது பின் துக்ளக்",
+      "பிரோஷ்-ஷா-துக்ளக்",
+      "பால்பன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 32,
+    "q": "சையது அரசவம்சத்தைத் தோற்றுவித்தவர் ______ ஆவார்.",
+    "o": [
+      "ஜலாலுதீன்",
+      "ஜூனாகான்",
+      "கிசிர்கான்",
+      "கியாசுதீன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 33,
+    "q": "லோடி வம்சத்தைத் தோற்றுவித்தவர் ______ ஆவார்.",
+    "o": [
+      "பகலூல் லோடி",
+      "சிக்கந்தர் லோடி",
+      "இப்ராகிம் லோடி",
+      "லோடி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 34,
+    "q": "முதலாம் பானிபட் போர் ______ ஆம் ஆண்டில் நடைபெற்றது.",
+    "o": [
+      "கி.பி. 1451",
+      "கி.பி. 1526",
+      "கி.பி. 1517",
+      "கி.பி. 1388"
+    ],
+    "a": 1
+  },
+  {
+    "id": 35,
+    "q": "முதலாம் பானிபட் போரில் இப்ராகிம் லோடி ______ என்பவரால் தோற்கடிக்கப்பட்டார்.",
+    "o": [
+      "கியாசுதீன் துக்ளக்",
+      "குத்புதீன் ஐபக்",
+      "கியாசுதீன் பால்பன்",
+      "பாபர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 36,
+    "q": "முகலாய அரசை நிறுவியவர் ______ ஆவார்.",
+    "o": [
+      "இல்துமிஷ்",
+      "பிரோஷா துக்ளக்",
+      "அலாவுதீன் கில்ஜி",
+      "பாபர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 37,
+    "q": "______ ஆம் ஆண்டில் மதுரை தனி சுல்தானியமாக உருவானது.",
+    "o": [
+      "கி.பி. 1335",
+      "கி.பி. 1206",
+      "கி.பி. 1316",
+      "கி.பி. 1351"
+    ],
+    "a": 0
+  },
+  {
+    "id": 38,
+    "q": "'தாமர்லைன்' என்று அழைக்கப்பட்டவர் ______ ஆவர்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "குத்புதீன் ஐபக்",
+      "தைமூர்",
+      "சிக்கந்தர் லோடி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 39,
+    "q": "______ ஆம் ஆண்டில் தைமூர் படையெடுப்பு நிகழ்ந்தது.",
+    "o": [
+      "கி.பி. 1365",
+      "கி.பி. 1526",
+      "கி.பி. 1398",
+      "கி.பி. 1206"
+    ],
+    "a": 2
+  },
+  {
+    "id": 40,
+    "q": "ரஸ்ஸியாவின் உதவியாளர் ______ ஆவார்.",
+    "o": [
+      "ஜலாலுதீன் யாகுத்",
+      "துக்ரில்கான்",
+      "கியாசுதீன்",
+      "பகலூல் லோடி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 41,
+    "q": "பாரசீக மற்றும் இந்தியப் பாணியிலான கலைவடிவம் ______ என அழைக்கப்பட்டது.",
+    "o": [
+      "பாரசீக-சாராசானிக்",
+      "இந்தோ-சாராசானிக்",
+      "சாராசானிக்",
+      "இக்தார்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 42,
+    "q": "முகமது-பின்-துக்ளக்கின் உண்மையானப் பெயர் ______ ஆகும்.",
+    "o": [
+      "கியாசுதீன்",
+      "அலாவுதீன்",
+      "ஜூனாகான்",
+      "துக்ரில்கான்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "கீழ்க்கண்டவற்றுள் அடிமை வம்சத்தைச் சேராத சுல்தானிய அரசர்",
+    "o": [
+      "குத்புதீன் ஐபக்",
+      "ஜலாலுதீன் கில்ஜி",
+      "இல்துமிஷ்",
+      "கியாசுதீன் பால்பன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 44,
+    "q": "கீழைக் கங்கைச் சமவெளியைக் (பீகார், வங்காளம்) கைப்பற்றும் பொறுப்பைப் பக்தியார் கில்ஜியிடம் ஒப்படைத்த அரசர் ______ ஆவர்.",
+    "o": [
+      "இல்துமிஷ்",
+      "கியாசுதீன் பால்பன்",
+      "குத்புதீன் ஐபக்",
+      "அலாவுதீன் கில்ஜி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 45,
+    "q": "துருக்கியப் பிரபுக்கள் குத்புதீன் ஐபக்கின் படைத்தளபதியும், மருமகனுமான ______ என்பாரை சுல்தானாகத் தேர்வு செய்தனர்.",
+    "o": [
+      "கியாசுதீன் பால்பன்",
+      "அலாவுதீன் கில்ஜி",
+      "முகமது பின் துக்ளக்",
+      "இல்துமிஷ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 46,
+    "q": "அடிமை வம்சத்தைச் சேர்ந்த இல்துமிஷ் ______ ஆண்டுகாலம் ஆட்சிபுரிந்தார்.",
+    "o": [
+      "26",
+      "15",
+      "36",
+      "25"
+    ],
+    "a": 0
+  },
+  {
+    "id": 47,
+    "q": "______ ஆம் ஆண்டு அலாவுதீன் கில்ஜி, சித்தூரை ஆட்சி செய்த ராஜபுத்திரரைத் தோற்கடித்தார்.",
+    "o": [
+      "கி.பி. 1303",
+      "கி.பி. 1316",
+      "கி.பி. 1315",
+      "கி.பி. 1325"
+    ],
+    "a": 0
+  },
+  {
+    "id": 48,
+    "q": "முகமது பின் துக்ளக் தனது தலைநகரை டெல்லியில் இருந்து நாட்டின் மையப்பகுதியில் இருந்த ______ க்கு மாற்றினார்.",
+    "o": [
+      "வாரங்கல்",
+      "லாகூர்",
+      "தேவகிரி",
+      "வங்காளம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 49,
+    "q": "தௌலதாபாத் என்பது ______ பகுதியைக் குறிக்கும்.",
+    "o": [
+      "தேவகிரி",
+      "வாரங்கல்",
+      "வங்காளம்",
+      "லாகூர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 50,
+    "q": "முகமது பின் துக்ளக்குடன் டெல்லி திரும்பிய மொராக்கோ நாட்டுப் பயணி ______ ஆவார்.",
+    "o": [
+      "மார்கோபோலோ",
+      "இபன் பதூதா",
+      "தாலமி",
+      "கொலம்பஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 51,
+    "q": "கீழ்க்கண்ட எந்த வம்சம் டெல்லியை முதன் முதலில் ஆட்சி செய்தது?",
+    "o": [
+      "லோடி வம்சம்",
+      "கில்ஜி வம்சம்",
+      "துக்ளக் வம்சம்",
+      "அடிமை வம்சம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 52,
+    "q": "கீழ்க்கண்டவற்றில் டெல்லி சுல்தானியம் அல்லாதது எது?",
+    "o": [
+      "அடிமை வம்சம்",
+      "லோடி வம்சம்",
+      "மங்கோலியர் வம்சம்",
+      "துக்ளக் வம்சம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 53,
+    "q": "குத்புதீன் ஐபக் எந்த அரசரின் அடிமை?",
+    "o": [
+      "முகமது கோரி",
+      "கஜினி முகமது",
+      "பாபர்",
+      "அக்பர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 54,
+    "q": "அலாவுதீன் நிலவரியை ______ பெறும் முறையில் வசூல் செய்தார்.",
+    "o": [
+      "பணம்",
+      "தானியம்",
+      "கால்நடைகள்",
+      "தங்கம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 55,
+    "q": "முகமது பின் துக்ளக் முதலில் அடையாளப் பணமாக எந்த நாணயத்தை வெளியிட்டார்?",
+    "o": [
+      "தங்கம்",
+      "வெள்ளி",
+      "செப்பு",
+      "இரும்பு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 56,
+    "q": "முகமது பின் துக்ளக் சுல்தானாக எத்தனை ஆண்டுகள் ஆட்சி புரிந்தார்?",
+    "o": [
+      "25",
+      "15",
+      "26",
+      "18"
+    ],
+    "a": 0
+  },
+  {
+    "id": 57,
+    "q": "முகமது பின் துக்ளக்கிடம் படைவீரராக பணியாற்றியவர்",
+    "o": [
+      "பிரோஷ் ஷா துக்ளக்",
+      "பாமினி",
+      "துக்ரில்கான்",
+      "ஜலாலுதீன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 58,
+    "q": "ஏழை முஸ்லிம்களுக்கு உதவுவதற்கான அறக்கட்டளைகளை நிறுவியவர்?",
+    "o": [
+      "முகமது பின் துக்ளக்",
+      "அலாவுதீன்",
+      "பிரோஷ் ஷா துக்ளக்",
+      "பாமினி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 59,
+    "q": "தைமூர் தாம் கைப்பற்றிய டெல்லி, மீரட், பஞ்சாப் போன்ற பகுதிகளுக்கு ஆளுநராக ______ என்பாரை நியமித்தார்.",
+    "o": [
+      "கிசிர்கான்",
+      "ஜூனாகான்",
+      "ஜலாலுதீன்",
+      "பகலூல் லோடி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 60,
+    "q": "சையது அரச வம்சத்தின் கடைசி சுல்தான் ______ ஆவர்.",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "கிசிர்கான்",
+      "சிக்கந்தர்லோடி",
+      "அலாவுதீன் ஆலம் ஷா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 61,
+    "q": "______ ஆம் ஆண்டில் சிக்கந்தர் லோடி சுல்தானாக பொறுப்பேற்றார்.",
+    "o": [
+      "கி.பி. 1489",
+      "கி.பி. 1451",
+      "கி.பி. 1287",
+      "கி.பி. 1236"
+    ],
+    "a": 0
+  },
+  {
+    "id": 62,
+    "q": "சிக்கந்தர் லோடி சுல்தானாக இருந்தபோது தலைநகராக ______ ஐ நிறுவினார்.",
+    "o": [
+      "வங்காளம்",
+      "லாகூர்",
+      "ஆக்ரா",
+      "தௌலதாபாத்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 63,
+    "q": "லோடி அரச வம்சத்திற்கும் டெல்லி சுல்தானியத்திற்கும் முற்றுப்புள்ளி வைத்த முகலாயப் பேரரசர் ______ ஆவார்.",
+    "o": [
+      "அக்பர்",
+      "பாபர்",
+      "உமாயூன்",
+      "ஔரங்கசீப்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 64,
+    "q": "சரியான இணையைத் தேர்வு செய்க.",
+    "o": [
+      "ஹொய்சாளர்கள் - தேவகிரி",
+      "யாதவர்கள் - துவாரசமுத்திரம்",
+      "காகதியர்கள் - வாரங்கல்",
+      "பல்லவர்கள் - மதுரை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 65,
+    "q": "தவறான இணையைத் தேர்வு செய்க. (தந்தை - மகன்)",
+    "o": [
+      "குத்புதீன் ஐபக் - அலாவுதீன்",
+      "இல்துமிஷ் - ருக்குதீன் பிரோஷ்",
+      "பால்பன் - கைகுபாத்",
+      "பகலூல் லோடி - சிக்கந்தர் லோடி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 66,
+    "q": "கூற்று: மங்கோலியருடன் பால்பன் சுமூகமான உறவை மேற்கொண்டார்.\nகாரணம்: செங்கிஸ்கானின் பேரன், மங்கோலியர் படையெடுத்து வரமாட்டார்கள் என உறுதி கூறியிருந்தார்.",
+    "o": [
+      "காரணம் கூற்றிற்கான சரியான விளக்கமே.",
+      "காரணம் கூற்றிற்கான சரியான விளக்கமல்ல.",
+      "காரணமும் கூற்றும் தவறானவை.",
+      "கூற்று தவறு; காரணம் சரி."
+    ],
+    "a": 0
+  },
+  {
+    "id": 67,
+    "q": "கூற்று: பதினொன்றாம் நூற்றாண்டில் வட இந்தியாவைக் கொள்ளையடித்த துருக்கிய குதிரைப்படை வீரர்கள் அடுத்த நூற்றாண்டில் கங்கைச் சமவெளியைத் தங்கள் அரசியல் ஆதிக்கத்தின் கீழ்க் கொண்டுவந்தனர்.\nகாரணம்: துணிச்சலும் மூர்க்கக்குணமுமே வெற்றிக்குக் காரணம்.",
+    "o": [
+      "காரணம் கூற்றிற்கான சரியான விளக்கமே.",
+      "காரணம் கூற்றிற்கான சரியான விளக்கமல்ல.",
+      "காரணமும் கூற்றும் தவறானவை.",
+      "கூற்று தவறு; காரணம் சரி."
+    ],
+    "a": 1
+  },
+  {
+    "id": 68,
+    "q": "கூற்று: டெல்லி சுல்தானியத்தில் இழந்த பல பகுதிகளை மீட்பதே கியாசுதீன் துக்ளக்கிற்கு பெரும்பணியாக அமைந்தது.\nகாரணம்: அலாவுதீன் கில்ஜியின் இறப்பைத் தொடர்ந்து ஏற்பட்ட அரசியல் குழப்பங்கள்.",
+    "o": [
+      "காரணம் கூற்றிற்கான சரியான விளக்கமே.",
+      "காரணம் கூற்றிற்கான சரியான விளக்கமல்ல.",
+      "காரணமும் கூற்றும் தவறானவை.",
+      "கூற்று தவறு; காரணம் சரி."
+    ],
+    "a": 0
+  },
+  {
+    "id": 69,
+    "q": "கூற்று I: செங்கிஸ்கானின் பேரனும், ஈரானின் மங்கோலிய வைஸ்ராயுமான குலகுகான் என்பாரிடமிருந்து மங்கோலியர்கள் சட்லஜ் நதியைக் கடந்து படையெடுத்து வரமாட்டார்கள் எனும் உறுதிமொழியைப் பால்பன் பெற்றார்.\nகூற்று II: மங்கோலியரின் தாக்குதல்களிலிருந்து நாட்டைப் பாதுகாப்பதற்காகப் பால்பன் பல கோட்டைகளைக் கட்டினார்.",
+    "o": [
+      "கூற்று I மற்றும் II சரி",
+      "கூற்று I தவறு ஆனால் II சரி",
+      "கூற்று I மற்றும் II தவறு",
+      "கூற்று I சரி ஆனால் II தவறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 70,
+    "q": "தவறான கூற்றைக் கண்டறியவும்.",
+    "o": [
+      "1206இல் கோரி முகமதுவின் மரணத்திற்குப் பின்னர், அவருடைய அடிமையான குத்புதீன் ஐபக், இந்தியாவிலிருந்து துருக்கிய பகுதிகளுக்குத் தன்னை அரசனாக அறிவித்துக் கொண்டார்.",
+      "ரஸ்ஸியா, தனது ஆட்சிக்கு எதிராகச் சதி செய்வோரைப் பற்றியும் இடையூறு ஏற்படுத்துவோர் பற்றியும் செய்திகள் சேகரிக்க ஒற்றர்கள் துறையொன்றை நிறுவினார்.",
+      "மங்கோலியரின் தாக்குதலிலிருந்து தனது நாட்டைப் பாதுகாக்கப் பால்பன் கோட்டைகளைக் கட்டினார்.",
+      "இப்ராகிம் லோடி 1526இல் பாபரால் தோற்கடிக்கப்பட்டார்."
+    ],
+    "a": 1
+  },
+  {
+    "id": 71,
+    "q": "தவறான கூற்றைக் கண்டறியவும்.",
+    "o": [
+      "சுல்தான் கைகுபாத் என்ற பெயரில் நாட்டை ஆண்டவர் ஜலாலுதீன் கில்ஜி ஆவார்.",
+      "முகமது பின் துக்ளக் மிகவும் கற்றறிந்த மனிதர். ஆனாலும் அவர் குரூரம் நிறைந்தவர்.",
+      "பிரோஷ் ஷா துக்ளக் 1200 புதிய தோட்டங்களை உருவாக்கியுள்ளார்.",
+      "கி.பி. 1489இல் பகலூல் லோடியைத் தொடர்ந்து அவரது மகன் இப்ராகிம் லோடி அரசப் பதவியேற்றார்."
+    ],
+    "a": 3
+  },
+  {
+    "id": 72,
+    "q": "பொருத்துக:\n1. துக்ரில்கான் - i. காராவின் ஆளுநர்\n2. அலாவுதீன் - ii. ஜலாலுதீன் யாகுத்\n3. பகலூல் லோடி - iii. வங்காள ஆளுநர்\n4. ரஸ்ஸியா - iv. சிர்ஹிந்தின் ஆளுநர்",
+    "o": [
+      "1-i, 2-ii, 3-iv, 4-iii",
+      "1-iii, 2-i, 3-iv, 4-ii",
+      "1-iv, 2-i, 3-ii, 4-iii",
+      "1-iii, 2-iv, 3-i, 4-ii"
+    ],
+    "a": 1
+  },
+  {
+    "id": 73,
+    "q": "பிரோஷ் ஷா துக்ளக் தனது ஆட்சிக்காலத்தில் ______ புதிய தோட்டங்களை உருவாக்கினார்.",
+    "o": [
+      "30",
+      "1000",
+      "1200",
+      "1500"
+    ],
+    "a": 2
+  },
+  {
+    "id": 74,
+    "q": "இல்துமிஷை சுல்தானாகத் தேர்வு செய்தவர்",
+    "o": [
+      "மக்கள்",
+      "ஆளுநர்கள்",
+      "இல்துமிஷின் தந்தை",
+      "துருக்கிய பிரபுக்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 75,
+    "q": "கூற்று: குவாரிஜம்-ஷா-ஜலாலுதீன்-க்கு அடைக்கலம் தர மறுத்தார் இல்துமிஷ்.\nகாரணம்: மங்கோலியரின் ஆபத்தைத் தவிர்க்க.",
+    "o": [
+      "கூற்று மற்றும் காரணம் சரி",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று மற்றும் காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 76,
+    "q": "இக்தாதாரின் மற்றொரு பெயர்",
+    "o": [
+      "வீரர்",
+      "தளபதி",
+      "முக்தி",
+      "தோஆப்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 77,
+    "q": "ஜலாலுதீன் யாகுத் ஓர் ______ அடிமை.",
+    "o": [
+      "எத்தியோப்பிய",
+      "துருக்கிய",
+      "மனவலிமை",
+      "இந்திய"
+    ],
+    "a": 0
+  },
+  {
+    "id": 78,
+    "q": "துருக்கிய பிரபுக்கள் ரஸ்ஸியாவை வெறுக்க காரணம்",
+    "o": [
+      "பெண்ணரசி என்பதால்",
+      "துருக்கியர் அல்லாத பிரபுக்களுக்கு ஆதரவாக இருந்ததால்",
+      "மனவலிமை அற்றவர் என்பதால்",
+      "நிர்வாகத்திறமை இன்மையால்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 79,
+    "q": "ஒற்றர் துறையை நிறுவியவர்",
+    "o": [
+      "பால்பன்",
+      "ரஸ்ஸியா",
+      "இல்துமிஷ்",
+      "ஜூனாகான்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 80,
+    "q": "செங்கிஸ்கான் பேரன்",
+    "o": [
+      "தைமூர்",
+      "துக்ரில்கான்",
+      "குலகுகான்",
+      "சையது"
+    ],
+    "a": 2
+  },
+  {
+    "id": 81,
+    "q": "அலாவுதீன் கில்ஜியின் தலைமைத் தளபதி",
+    "o": [
+      "சலீம்",
+      "ஜலாலுதீன் யாகுத்",
+      "கியாசுதீன்",
+      "மாலிக்கபூர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 82,
+    "q": "போரில் தோற்கும் நிலையில் பெண்கள் தீக்குள் புகுந்து உயிரை மாய்த்துக்கொள்ளும் முறை",
+    "o": [
+      "சதி",
+      "ஜவ்ஹர்",
+      "தலாக்",
+      "நாயிப்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 83,
+    "q": "கட்டாய உணவு தானியக் கொள்முதல் முறையை அறிமுகம் செய்தவர்",
+    "o": [
+      "அலாவுதீன் கில்ஜி",
+      "ஜலாலுதீன் கில்ஜி",
+      "முகமது பின் துக்ளக்",
+      "பால்பன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 84,
+    "q": "கூற்று 1: ஜூனாகான் வாராங்கலை வென்று பெரும் செல்வத்தை கொள்ளையடித்தார்.\nகூற்று 2: இச்செல்வத்தினைக் கொண்டு துக்ளகாபாத் நகரை நிர்மாணம் செய்தார் ஜூனாகான்.",
+    "o": [
+      "கூற்று 1 மற்றும் 2 தவறு",
+      "கூற்று 1 மற்றும் 2 சரி",
+      "கூற்று 1 சரி, கூற்று 2 தவறு",
+      "கூற்று 1 தவறு, கூற்று 2 சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 85,
+    "q": "______ ஆம் ஆண்டில் வங்காளம் சுதந்திர அரசானது.",
+    "o": [
+      "1303",
+      "1335",
+      "1346",
+      "1351"
+    ],
+    "a": 2
+  },
+  {
+    "id": 86,
+    "q": "நிலவரியை பணமாக வசூலித்தவர்",
+    "o": [
+      "முகமது பின் துக்ளக்",
+      "கியாசுதீன் துக்ளக்",
+      "பிரோஷா துக்ளக்",
+      "இல்துமிஷ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 87,
+    "q": "பிரோஷ் ஷா நிர்மாணிக்காத நகரம்",
+    "o": [
+      "பிரோசாபாத்",
+      "ஜான்பூர்",
+      "சித்தூர்",
+      "ஹிசார்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 88,
+    "q": "சாமர்கண்ட் பகுதியை ஆட்சி செய்தவர்",
+    "o": [
+      "தைமூர்",
+      "செங்கிஸ்கான்",
+      "துக்ரில்கான்",
+      "சாமரின்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 89,
+    "q": "தைமூரின் படையெடுப்பால் டெல்லிக்கு அடுத்து பாதிப்படைந்த பகுதி",
+    "o": [
+      "பஞ்சாப்",
+      "சிந்து",
+      "சித்தூர்",
+      "ராஜஸ்தான்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 90,
+    "q": "குத்புதீன் தனது தலைநகரை ______ லிருந்து டெல்லிக்கு மாற்றினார்.",
+    "o": [
+      "கன்னோஜ்",
+      "லாகூர்",
+      "தௌலதாபாத்",
+      "ஆக்ரா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 91,
+    "q": "காலத்தின் அடிப்படையில் ஆட்சிபுரிந்தவர்களின் சரியான வரிசை முறை:\n(1) ரசியா  (2) பால்பன்  (3) இல்துமிஷ்  (4) ஐபெக்",
+    "o": [
+      "4, 3, 2, 1",
+      "4, 3, 1, 2",
+      "4, 1, 2, 3",
+      "4, 1, 3, 2"
+    ],
+    "a": 0
+  },
+  {
+    "id": 92,
+    "q": "இந்தோ சாராசனிக் கலை வடிவத்தின் கட்டட வடிவம் ______ பாணியில் இருக்கும்.",
+    "o": [
+      "பாரசீக",
+      "இந்திய",
+      "துருக்கிய",
+      "அரேபிய"
+    ],
+    "a": 0
+  },
+  {
+    "id": 93,
+    "q": "கூற்று 1: மியோக்கள் மீவாட்டை சேர்ந்தவர்கள்.\nகூற்று 2: மியோக்கள் வடமேற்கு இந்திய ராஜபுத்திர முஸ்லீம் இனத்தவர்.",
+    "o": [
+      "கூற்று 1 மற்றும் 2 சரி",
+      "கூற்று 1 மற்றும் 2 தவறு",
+      "கூற்று 1 சரி, 2 தவறு",
+      "கூற்று 1 தவறு, 2 சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 94,
+    "q": "பொருந்தாததைத் தேர்வு செய்க.",
+    "o": [
+      "ஐபெக்",
+      "இல்துமிஷ்",
+      "கியாசுதீன் துக்ளக்",
+      "கியாசுதீன் பால்பன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 95,
+    "q": "பொருந்தாததைத் தேர்வு செய்க.",
+    "o": [
+      "குதுப்மினார்",
+      "அலெய் தர்வாசா",
+      "ஜும்மா மசூதி",
+      "மோத்தி மசூதி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 96,
+    "q": "பொருத்துக:\n(i) அடிமை வம்சம் - a. பிரோஷ் ஷா\n(ii) கில்ஜி வம்சம் - b. இப்ராஹிம்\n(iii) துக்ளக் வம்சம் - c. அலாவுதீன்\n(iv) லோடி வம்சம் - d. பால்பன்",
+    "o": [
+      "i-d, ii-c, iii-a, iv-b",
+      "i-a, ii-c, iii-d, iv-b",
+      "i-d, ii-c, iii-b, iv-a",
+      "i-c, ii-d, iii-a, iv-b"
+    ],
+    "a": 0
+  },
+  {
+    "id": 97,
+    "q": "கீழ்வருவனவற்றுள் சரியான கூற்று / கூற்றுகளைத் தேர்ந்தெடுக்கவும் (NMMS-2020-21):\ni. இல்துமிஷ் தனது படைகளில் பணியாற்றியோர்க்கு இக்தாக்களை (நிலங்கள்) வழங்கினார்.\nii. 'இக்தா' என்பது இராணுவ அதிகாரிகளுக்கு வழங்கப்பட வேண்டிய உயர்பதவிக்காக கொடுக்கப்பட்ட நிலமாகும்.\niii. நிலத்தைப் பெற்றவர் இக்தாதார் அல்லது முக்தி என்றழைக்கப்பட்டார்.\niv. இக்தாதார் தனக்கு வழங்கப்பட்ட நிலங்களிலிருந்து வரிவசூல் செய்து கொள்வார்.",
+    "o": [
+      "i மற்றும் ii மட்டும்",
+      "iii மற்றும் iv மட்டும்",
+      "ii மட்டும்",
+      "i, iii மற்றும் iv மட்டும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 98,
+    "q": "தவறான இணையைக் கண்டறியவும் (NMMS-2020-21)",
+    "o": [
+      "குத்புதீன் ஐபக் - குதுப்மினாருக்கு அடிக்கல் நாட்டியவர்",
+      "இல்துமிஷ் - குவ்வத்-உல்-இஸ்லாம்-மஸ்ஜித்",
+      "ஔரங்கசீப் - ஆலம்கீர்",
+      "முகமது கோரி மற்றும் பிருதிவிராஜ் சௌகான் - தரைன் போர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 99,
+    "q": "______ என்பவரின் மகள் ரசியா சுல்தானா (NMMS 2019-20)",
+    "o": [
+      "இல்துமிஷ்",
+      "முகமது கோரி",
+      "முகமது கஜினி",
+      "குத்புதீன் ஐபெக்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 100,
+    "q": "துக்ளக் ஆட்சியில் வேலைவாய்ப்பு அமைப்பை ஏற்படுத்தியவர் (NMMS-2018)",
+    "o": [
+      "முகமது பின் துக்ளக்",
+      "பிரோஷ் துக்ளக்",
+      "கியாசுதீன் துக்ளக்",
+      "நாசிர்-உத்-தீன் முகமது துக்ளக்"
+    ],
+    "a": 1
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'வரலாற்றுப் பேரரசர்! (அபார வெற்றி)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த வரலாற்று அறிஞர்!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "7th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 7 - வரலாறு - பாடம் 4: டெல்லி சுல்தானியம்', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_Lesson4_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

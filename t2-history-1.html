@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS சமூக அறிவியல் - பருவம் 2 வரலாறு பாடம் 1: விஜயநகர, பாமினி அரசுகள்</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏆 NMMS சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social7.html" class="icon-btn" style="text-decoration:none;" title="அனைத்துப் பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 7 • பருவம் 2 • வரலாறு • அலகு 1</span>
+    <h1>விஜயநகர, பாமினி அரசுகள்</h1>
+    <p class="subtitle">மொத்தம் 111 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="111">அனைத்து 111 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 111)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 7 • பருவம் 2 • வரலாறு • பாடம் 1: விஜயநகர, பாமினி அரசுகள்";
+const LESSON_SHORT = "பருவம் 2 வரலாறு பாடம் 1: விஜயநகர, பாமினி அரசுகள்";
+const STORAGE_KEY = "nmms_t2_hist_u1_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "பாமினி அரசு ______ மாநிலம் முழுவதும் பரவி இருந்தது.",
+    "o": [
+      "கர்நாடகா",
+      "மஹாராஷ்டிரா",
+      "கேரளா",
+      "தமிழ்நாடு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 2,
+    "q": "பாமினி அரசு ______ ஆண்டுகள் பதினெட்டு முடியரசர்களால் ஆளப்பட்டது.",
+    "o": [
+      "25",
+      "18",
+      "100",
+      "180"
+    ],
+    "a": 3
+  },
+  {
+    "id": 3,
+    "q": "விஜயநகர அரசு வலுவான அரசாக ______ ஆண்டுகள் ஆட்சி செய்தது.",
+    "o": [
+      "200",
+      "150",
+      "100",
+      "250"
+    ],
+    "a": 0
+  },
+  {
+    "id": 4,
+    "q": "______ ல் நிகழ்ந்த தலைக்கோட்டைப் போர் விஜயநகர அரசை வீழ்த்தியது.",
+    "o": [
+      "1945",
+      "1564",
+      "1654",
+      "1565"
+    ],
+    "a": 3
+  },
+  {
+    "id": 5,
+    "q": "வெற்றியின் நகரம் என்றழைக்கப்படுவது",
+    "o": [
+      "அகமது நகர்",
+      "குல்பர்கா",
+      "பாமினி",
+      "விஜயநகரம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 6,
+    "q": "வித்யாநகர் என அழைக்கப்பட்ட நகரம்",
+    "o": [
+      "அகமது நகர்",
+      "குல்பர்கா",
+      "பாமினி",
+      "விஜயநகரம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 7,
+    "q": "சிருங்கேரி சைவ மடத்தின் தலைவர்",
+    "o": [
+      "வித்யாரண்யர்",
+      "புக்கர்",
+      "ஹரிஹரர்",
+      "கிருஷ்ணதேவராயர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 8,
+    "q": "விஜயநகரம் ______ சகோதரர்களால் கர்நாடகத்தின் தென் பகுதியில் நிறுவப்பட்டது.",
+    "o": [
+      "ஹரிஹரர் - புக்கர்",
+      "வித்யாரண்யர் - ஹரிஹரர்",
+      "கிருஷ்ணதேவராயர் - புக்கர்",
+      "கிருஷ்ணதேவராயர் - வித்யாரண்யர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 9,
+    "q": "பொருத்துக:\ni. சங்கம மரபு - a. 1570 - 1646\nii. சாளுவ மரபு - b. 1505 - 1570\niii. துளுவ மரபு - c. 1336 - 1485\niv. ஆரவீடு மரபு - d. 1485 - 1505",
+    "o": [
+      "i-a, ii-b, iii-d, iv-c",
+      "i-c, ii-d, iii-b, iv-a",
+      "i-c, ii-b, iii-d, iv-a",
+      "i-d, ii-a, iii-b, iv-c"
+    ],
+    "a": 1
+  },
+  {
+    "id": 10,
+    "q": "சங்கம வம்சத்தின் மிகச்சிறந்த ஆட்சியாளர்",
+    "o": [
+      "புக்கர்",
+      "தேவராயர்-II",
+      "ஹரிஹரர்-II",
+      "கிருஷ்ணதேவராயர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 11,
+    "q": "பதினாறாம் நூற்றாண்டின் தொடக்கத்தில் பாமினி அரசு ______ சுல்தானியங்களாகப் பிரிந்தது.",
+    "o": [
+      "இரண்டு",
+      "மூன்று",
+      "நான்கு",
+      "ஐந்து"
+    ],
+    "a": 3
+  },
+  {
+    "id": 12,
+    "q": "விஜயநகர அரசு உருவாகிய ______ ஆண்டுகளுக்குப் பின்னரே பாமினி அரசு நிறுவப்பட்டது.",
+    "o": [
+      "10",
+      "15",
+      "8",
+      "13"
+    ],
+    "a": 0
+  },
+  {
+    "id": 13,
+    "q": "குமார கம்பணாவின் மனைவி கங்காதேவியால் எழுதப்பட்ட நூல்",
+    "o": [
+      "குமாரகாண்டம்",
+      "மதுரா விஜயம்",
+      "அமுக்தமால்யதா",
+      "ஜாம்பவதி கல்யாணம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 14,
+    "q": "மதுரா விஜயம் எனும் நூல் ______ கைப்பற்றப்பட்டதை விளக்குகிறது.",
+    "o": [
+      "விஜயநகரம்",
+      "பாமினி",
+      "மதுரை",
+      "ஹம்பி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 15,
+    "q": "இரண்டாம் ஹரிஹரர் பாமினி அரசிடமிருந்து ______ ஆகிய பகுதிகளைக் கைப்பற்றினார்.",
+    "o": [
+      "பீஜப்பூர், கோவா",
+      "பெல்காம், கோவா",
+      "பெல்காம், பீஜப்பூர்",
+      "பீஜப்பூர், ரெய்ச்சூர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 16,
+    "q": "______ வம்சத்தின் தலைசிறந்த அரசர் இரண்டாம் தேவராயர்.",
+    "o": [
+      "சாளுவ",
+      "துளுவ",
+      "ஆரவீடு",
+      "சங்கம"
+    ],
+    "a": 3
+  },
+  {
+    "id": 17,
+    "q": "சங்கம வம்சத்தின் கடைசி அரசர் யார்?",
+    "o": [
+      "ராமராயர்",
+      "திருமலை தேவராயர்",
+      "இரண்டாம் தேவராயர்",
+      "இரண்டாம் விருபாக்சிராயர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 18,
+    "q": "கூற்றைக் காரணத்தோடு பொருத்துக:\nகூற்று: இரண்டாம் தேவராயர் சங்கம வம்சத்தின் தலைசிறந்த அரசராவார்.\nகாரணம்: இரண்டாம் தேவராயர் தம்முடைய படைகளுக்கு நவீனப் போர் முறை பயிற்சி அளிக்க இஸ்லாமிய வீரர்களை பணியமர்த்தினார்.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்று மற்றும் காரணம் தவறு",
+      "கூற்று மற்றும் காரணம் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 19,
+    "q": "முதலாம் தேவராயர் ______ சேர்ந்த கஜபதி வம்ச அரசர்களை தோற்கடித்தார்.",
+    "o": [
+      "கர்நாடகா",
+      "மஹாராஷ்டிரா",
+      "ஒடிசா",
+      "குஜராத்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 20,
+    "q": "சரியான கூற்றைத் தேர்வு செய்யவும்.",
+    "o": [
+      "முதலாம் தேவராயருக்குப் பின்னர், விஜயநகர பேரரசு ஆபத்தான சூழலுக்கு உள்ளானது.",
+      "சாளுவ நரசிம்மர் சங்கம வம்சத்தின் கடைசி அரசரான இரண்டாம் விருபாக்சிராயரைக் கொலை செய்துவிட்டு, தம்மையே பேரரசராக அறிவித்துக் கொண்டார்.",
+      "நரசநாயக்கர் சங்கம வம்சத்தின் முதல் அரசரான இரண்டாம் விருபாக்சிராயரைக் கொலை செய்துவிட்டு, தம்மையே பேரரசராக அறிவித்துக் கொண்டார்.",
+      "நரசநாயக்கர் மரணத்துடன் துளுவ வம்சம் முடிவுக்கு வந்தது."
+    ],
+    "a": 1
+  },
+  {
+    "id": 21,
+    "q": "இரண்டாம் விருப்பாக்சிராயர் ______ வம்சத்தின் கடைசி அரசர் ஆவார்.",
+    "o": [
+      "சாளுவ",
+      "துளுவ",
+      "ஆரவீடு",
+      "சங்கம"
+    ],
+    "a": 3
+  },
+  {
+    "id": 22,
+    "q": "சாளுவ வம்சத்தின் முடிவுக்கு பிறகு நரசநாயக்கர் ______ வம்சத்தின் ஆட்சியைத் தொடங்கி வைத்தார்.",
+    "o": [
+      "சாளுவ",
+      "துளுவ",
+      "ஆரவீடு",
+      "சங்கம"
+    ],
+    "a": 1
+  },
+  {
+    "id": 23,
+    "q": "கிருஷ்ண தேவராயர் ______ ஆண்டுகள் ஆட்சி புரிந்தார்.",
+    "o": [
+      "20",
+      "15",
+      "14",
+      "25"
+    ],
+    "a": 0
+  },
+  {
+    "id": 24,
+    "q": "திறமை மிகுந்த படைத் தளபதியான ______ அரியணையைக் கைப்பற்றித் துளுவ வம்சத்தின் ஆட்சியைத் தொடங்கி வைத்தார்.",
+    "o": [
+      "நரசநாயக்கர்",
+      "கிருஷ்ணதேவராயர்",
+      "புக்கர்",
+      "ஹரிஹரர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 25,
+    "q": "துளுவ வம்ச அரசர்களுள் மிகவும் போற்றதலுக்கு உரியவர்",
+    "o": [
+      "கிருஷ்ணதேவராயர்",
+      "முதலாம் தேவராயர்",
+      "இரண்டாம் தேவராயர்",
+      "திருமலை தேவராயர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 26,
+    "q": "கீழ்க்காணும் கூற்றுகளை ஆய்க:\nI. பச்சைக்கலந்த நீலவண்ணத்தைக் கொண்ட விலையுயர்ந்த கற்களால் ஆன அரியணை பாரசீக அரசர்களின் அரசவையை அலங்கரித்தன என பிர்தௌசி தன்னுடைய ஷா நாமா எனும் நூலில் குறிப்பிட்டுள்ளார்.\nII. விஜயநகர, பாமினி அரசர்களுக்கிடையே மோதல்கள் ஏற்படுவதற்கு கிருஷ்ணா-துங்கபத்ரா நதிகளுக்கு இடைப்பட்ட செழிப்பான பகுதி மற்றும் கிருஷ்ணா-கோதாவரி நதிகளுக்கு இடைப்பட்ட கழிமுகப் பகுதியே காரணமாக அமைந்தன.\nIII. முதலாம் முகமது முல்தானில் கல்வி பயின்றார்.\nIV. முகமது கவான் மூன்றாம் முகமதுவின் கீழ் தனித்தன்மை மிக்க பிரதம அமைச்சராக பணியாற்றினார்.",
+    "o": [
+      "I மற்றும் II சரி",
+      "I, II மற்றும் III சரி",
+      "I, II மற்றும் IV சரி",
+      "III மற்றும் IV சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 27,
+    "q": "கிருஷ்ண தேவராயர் ஒடிசாவை சேர்ந்த ______ வம்ச அரசர் பிரதாப ருத்திரனோடு போர் புரிந்தார்.",
+    "o": [
+      "சாளுவ",
+      "துளுவ",
+      "ஆரவீடு",
+      "கஜபதி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 28,
+    "q": "கிருஷ்ண தேவராயர் ______ பீரங்கிப்படை உதவியுடன் கோல்கொண்டா சுல்தானை தோற்கடித்தார், பின் பீஜப்பூர் சுல்தானிடமிருந்து ரெய்ச்சூரைக் கைப்பற்றினார்.",
+    "o": [
+      "ஆங்கிலேயர்",
+      "முகலாயர்",
+      "போர்ச்சுகீசியர்",
+      "ஐரோப்பியர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 29,
+    "q": "______ ஆட்சிப் பொறுப்பை ஏற்றவுடன் துங்கபத்ரா நதிப்பள்ளத்தாக்குப் பகுதியில் சுதந்திரமாகச் செயல்பட்டு வந்த தலைவர்களை அடக்குவதே அவரின் முதற்கட்ட தலையாயப் பணியாக இருந்தது.",
+    "o": [
+      "ஹரிஹரர்",
+      "கிருஷ்ண தேவராயர்",
+      "புக்கர்",
+      "நரசநாயக்கர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 30,
+    "q": "பொருந்தாததைக் கண்டுபிடி.",
+    "o": [
+      "இரண்டாம் தேவராயர்",
+      "கிருஷ்ண தேவராயர்",
+      "கிருஷ்ணசாமி கோவில்",
+      "ராமசாமி கோவில்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 31,
+    "q": "பாமினி சுல்தான் முகமதுஷாவை, மீண்டும் அரியணையில் அமர வைத்தவர்",
+    "o": [
+      "ஹரிஹரர்",
+      "கிருஷ்ண தேவராயர்",
+      "புக்கர்",
+      "நரசநாயக்கர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 32,
+    "q": "______ போரில் விஜயநகரம் தோற்கடிக்கப்பட்டது.",
+    "o": [
+      "பக்சார் போர்",
+      "தலைக்கோட்டை போர்",
+      "பாமினி போர்",
+      "முதல் விஜயநகர போர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 33,
+    "q": "சரியான கூற்றை தேர்வு செய்:",
+    "o": [
+      "மழை நீரை சேமிப்பதற்காக நீர்ப்பாசனக் குளங்களையும், நீர்த்தேக்கங்களையும் உருவாக்கியவர் கிருஷ்ண தேவராயர்.",
+      "ராயகோபுரம் என்பது கோட்டைகளின் நுழைவாயில்களில் கோபுரங்களை கட்டுவது ஆகும்.",
+      "கிருஷ்ண தேவராயர் மேற்கு கடற்கரையிலுள்ள கப்பல்கள் மூலம் அரேபியாவிலிருந்தும், ஈரானிலிருந்தும் குதிரைகளை விஜய நகர துறைமுகத்திற்கு கொண்டுவந்தார்.",
+      "கிருஷ்ணதேவராயர் தலைநகரான ஒடிசாவில் கிருஷ்ணசாமி கோவில், ஹசாரா ராமசாமி கோவில், விட்டலாசுவாமி கோவில் போன்ற புகழ்பெற்ற கோவில்களைக் கட்டினார்."
+    ],
+    "a": 0
+  },
+  {
+    "id": 34,
+    "q": "எட்டு இலக்கிய மேதைகள் ______ என்று அழைக்கப்பட்டனர்.",
+    "o": [
+      "அஷ்டதிக்கஜங்கள்",
+      "கவிஞர்கள்",
+      "இலக்கிய மேதைகள்",
+      "போதகர்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 35,
+    "q": "எட்டு இலக்கிய மேதைகளில் சிறந்த ஆளுமையாளர்",
+    "o": [
+      "தெனாலிராமன்",
+      "ஸ்ரீநாதர்",
+      "பெத்தண்ணா",
+      "துக்கண்ணா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 36,
+    "q": "கிருஷ்ண தேவராயரைத் தொடர்ந்து அவருடைய இளைய சகோதரர் ______ ஆட்சிப் பொறுப்பேற்றார்.",
+    "o": [
+      "ராமராயர்",
+      "திருமலை தேவராயர்",
+      "அச்சுதராயர்",
+      "சதாசிவராயர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 37,
+    "q": "திருமலை தேவராயர் விலைமதிக்கமுடியா செல்வங்களோடு சந்திரகிரியில் ______ வம்சத்தின் ஆட்சியைத் தொடங்கினார்.",
+    "o": [
+      "துளுவ",
+      "சாளுவ",
+      "ஆரவீடு",
+      "சங்கம"
+    ],
+    "a": 2
+  },
+  {
+    "id": 38,
+    "q": "பீஜப்பூர், கோல்கொண்டா சுல்தான்களின் சூழ்ச்சிகளால் விஜயநகர அரசு ______ இல் இறுதியாக வீழ்ச்சியுற்றது.",
+    "o": [
+      "1625",
+      "1660",
+      "1634",
+      "1646"
+    ],
+    "a": 3
+  },
+  {
+    "id": 39,
+    "q": "அரச உரிமையைச் சாளுவ நரசிம்மர் முறைகேடாகக் கைப்பற்றியதால், சங்கம வம்சம் முடிவுற்று ______ வம்ச ஆட்சி தொடங்கியது.",
+    "o": [
+      "துளுவ",
+      "சாளுவ",
+      "ஆரவீடு",
+      "சங்கம"
+    ],
+    "a": 1
+  },
+  {
+    "id": 40,
+    "q": "விஜயநகர அரசமைப்புப் பிரிக்கப்பட்டிருந்த முறை",
+    "o": [
+      "கிராமங்கள், ஸ்தலங்கள் (வட்டங்கள்), நாடுகள் (மாவட்டங்கள்), பேரரசு மண்டலங்கள் (மாநிலம்)",
+      "நாடுகள் (மாவட்டங்கள்), பேரரசு மண்டலங்கள் (மாநிலம்), ஸ்தலங்கள் (வட்டங்கள்), கிராமங்கள்",
+      "பேரரசு மண்டலங்கள் (மாநிலம்), நாடுகள் (மாவட்டங்கள்), ஸ்தலங்கள் (வட்டங்கள்), ஊர்கள்",
+      "பேரரசு மண்டலங்கள் (மாநிலம்), நாடுகள் (மாவட்டங்கள்), ஸ்தலங்கள் (வட்டங்கள்), கிராமங்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 41,
+    "q": "விஜயநகரப் பேரரசர்கள் வராகன் என்னும் பெயரில் ______ நாணயங்களை வெளியிட்டனர்.",
+    "o": [
+      "தங்கம்",
+      "வெள்ளி",
+      "வைரம்",
+      "செப்பு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 42,
+    "q": "கீழ்க்காணும் கூற்றுகளை ஆராய்க:\nI. ஒவ்வொரு மண்டலமும் கௌடா என்ற ஆளுநரின் கீழிருந்தது.\nII. கிராமமே நிர்வாகத்தின் மிகச் சிறிய அலகாக இருந்தது.\nIII. ஒவ்வொரு கிராமத்திலும் கிராமசபை என்ற அமைப்பிருந்தது.\nIV. பேரரசின் இராணுவம் காலாட்படை, குதிரைப்படை, யானைப்படை ஆகிய பிரிவுகளைக் கொண்டிருந்தது.",
+    "o": [
+      "I மற்றும் II சரி",
+      "I, II மற்றும் III சரி",
+      "II, III மற்றும் IV சரி",
+      "III மற்றும் IV சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "கைவினைஞர்களுக்கும் வர்த்தகர்களுக்கும் தனித்தனியே கில்டுகள் என்றழைக்கப்படும் தொழில்சார் அமைப்புகள் இருந்ததாக பாரசீகப் பயணியான ______ குறிப்பிட்டுள்ளார்.",
+    "o": [
+      "அப்துர்ஷா",
+      "அப்துர் ரஸாக்",
+      "அலாவுதீன் ஹசன்",
+      "முகம்மது ரஸாக்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 44,
+    "q": "தவறான இணையைக் கண்டறியவும்:",
+    "o": [
+      "பட்டு - சீனா",
+      "வாசனைப் பொருட்கள் - அரேபியா",
+      "விலைமதிப்பற்ற கற்கள் - பர்மா",
+      "மதுரா விஜயம் - கங்கா தேவி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 45,
+    "q": "கிருஷ்ண தேவராயர் அமுக்தமால்யதா என்னும் காவியத்தைத் ______ மொழியில் இயற்றினார்.",
+    "o": [
+      "தமிழ்",
+      "தெலுங்கு",
+      "சமஸ்கிருதம்",
+      "பிராகிருதம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 46,
+    "q": "கிருஷ்ண தேவராயர் ______ மொழியில் ஜாம்பவதி கல்யாணம் என்னும் நாடக நூலையும் எழுதினார்.",
+    "o": [
+      "தமிழ்",
+      "தெலுங்கு",
+      "சமஸ்கிருதம்",
+      "பிராகிருதம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 47,
+    "q": "அலாவுதீன் ஹசன் ______ ஆண்டுகள் ஆட்சி புரிந்தார்.",
+    "o": [
+      "11",
+      "15",
+      "16",
+      "18"
+    ],
+    "a": 0
+  },
+  {
+    "id": 48,
+    "q": "______ என்னும் நூலைத் தெனாலி ராமகிருஷ்ணா எழுதினார்.",
+    "o": [
+      "அமுக்தமால்யதா",
+      "பாண்டுரங்க மகாமத்தியம்",
+      "ஜாம்பவதி கல்யாணம்",
+      "மதுரா விஜயம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 49,
+    "q": "ஸ்ரீநாதர், பெத்தண்ணா, ஜக்கம்மா, துக்கண்ணா போன்ற புலவர்கள் சமஸ்கிருத, பிராகிருத மொழிகளில் எழுதப்பட்ட நூல்களைத் ______ மொழியில் மொழியாக்கம் செய்தனர்.",
+    "o": [
+      "தமிழ்",
+      "தெலுங்கு",
+      "சமஸ்கிருதம்",
+      "பிராகிருதம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 50,
+    "q": "விஜயநகர கட்டட தூண்களில் பெரும்பாலும் காணப்படும் விலங்கு எது?",
+    "o": [
+      "யானை",
+      "குதிரை",
+      "பசு",
+      "மான்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 51,
+    "q": "அலாவுதீன் ஹசன் தமது அரசை நான்கு மாகாணங்களாகப் பிரித்தார். அவை ______ என அழைக்கப்பட்டன.",
+    "o": [
+      "வட்டங்கள்",
+      "மண்டலங்கள்",
+      "தராப்",
+      "மாவட்டங்கள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 52,
+    "q": "பாமினி வம்சத்தில் ______ அரசர்கள் இடம் பெற்றுள்ளனர்.",
+    "o": [
+      "13",
+      "15",
+      "18",
+      "10"
+    ],
+    "a": 2
+  },
+  {
+    "id": 53,
+    "q": "1368 இல் வாரங்கல் அரசோடு போரிட்டு கோல்கொண்டா கோட்டை, பச்சை கலந்த நீல வண்ணக் கற்களால் செய்யப்பட்ட சிம்மாசனம் ஆகியவற்றை இழப்பீடாகப் பெற்றவர்",
+    "o": [
+      "அலாவுதீன் ஹசன்",
+      "தாவூத்",
+      "முதலாம் முகமது ஷா",
+      "முஜாகித்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 54,
+    "q": "பாமினி அரசிற்கு வலுவான அடித்தளத்தை அமைத்துக் கொடுத்தவர்",
+    "o": [
+      "அலாவுதீன் ஹசன்",
+      "இரண்டாம் முகமது",
+      "முதலாம் முகமது ஷா",
+      "முஜாகித்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 55,
+    "q": "ஒலி தொடர்பான கட்டடக்கலை அம்சங்களுக்கு பெயர்பெற்ற கோட்டை",
+    "o": [
+      "கோல்கொண்டா கோட்டை",
+      "கள்ளிக்கோட்டை",
+      "தலைக்கோட்டை",
+      "பெனுகொண்டா கோட்டை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 56,
+    "q": "அமீர்-இ-ஜூம்லா பாமினி அரசின் ______ ஆவார்.",
+    "o": [
+      "நிதியமைச்சர்",
+      "பொருளாதார அமைச்சர்",
+      "கல்வி அமைச்சர்",
+      "அரச ஆலோசகர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 57,
+    "q": "பாமினி அரசின் தலைமை நீதிபதி ______ ஆவார்.",
+    "o": [
+      "அமீர்-இ-ஜூம்லா",
+      "சதார்-இ-ஜஹான்",
+      "வஷிர்-இ-ஆசாரப்",
+      "நஷீர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 58,
+    "q": "பாமினி அரசின் உதவி நிதி அமைச்சர் ______ ஆவார்.",
+    "o": [
+      "அமீர்-இ-ஜூம்லா",
+      "சதார்-இ-ஜஹான்",
+      "வஷிர்-இ-ஆசாரப்",
+      "நஷீர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 59,
+    "q": "பாமினி அரசின் வெளியுறவுத் துறை அமைச்சர்",
+    "o": [
+      "அமீர்-இ-ஜூம்லா",
+      "சதார்-இ-ஜஹான்",
+      "வஷிர்-இ-அசாரப்",
+      "நஷீர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 60,
+    "q": "பாமினியரசின் வளர்ச்சிக்குப் பெரும் பங்களிப்பைச் செய்த பிரதம அமைச்சர்",
+    "o": [
+      "முஜாகித்",
+      "தாவூத்",
+      "முகமது கவான்",
+      "மகமது கவான்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 61,
+    "q": "மதுரை சுல்தானிய அரசை முடிவுக்குக்கொண்டு வந்தவர்",
+    "o": [
+      "சாளுவநரசிம்மர்",
+      "இரண்டாம் தேவராயர்",
+      "குமார கம்பணா",
+      "திருமலை தேவராயர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 62,
+    "q": "பாமினி அரசில் சிறந்த மொழியறிஞராகவும், கவிஞராகவும் விளங்கியவர்",
+    "o": [
+      "அலாவுதீன் ஹசன்",
+      "முகம்மது",
+      "சுல்தான் பெரோஸ்",
+      "முஜாஹித்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 63,
+    "q": "பொருந்தாததைக் கண்டுபிடி:",
+    "o": [
+      "ஹரிஹரர்",
+      "மகமுது",
+      "கிருஷ்ணதேவராயர்",
+      "தேவராயர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 64,
+    "q": "கூற்றைக் காரணத்தோடு பொருத்துக:\nகூற்று: இந்தியாவில் விஜயநகர அரசின் இராணுவம் அச்சுறுத்தக் கூடியதாக இருந்தது.\nகாரணம்: விஜயநகர இராணுவம் பீரங்கிபடை மற்றும் குதிரைப்படையைக் கொண்டிருந்தது.",
+    "o": [
+      "காரணம் கூற்றிற்கான சரியான விளக்கம் அல்ல",
+      "காரணம் கூற்றிற்கான சரியான விளக்கம்",
+      "காரணம் மற்றும் கூற்று தவறு",
+      "காரணம் மற்றும் கூற்று சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 65,
+    "q": "பொருத்துக:\ni. விஜயநகரம் - a. ஒடிசாவின் ஆட்சியாளர்\nii. பிரதாபருத்திரன் - b. அஷ்டதிக்கஜங்கள்\niii. கிருஷ்ணதேவராயர் - c. பாண்டுரங்கமகாமத்தியம்\niv. அப்துர் ரஸாக் - d. வெற்றியின் நகரம்\nv. தெனாலிராமகிருஷ்ணா - e. பாரசீக சிற்பக் கலைஞர்",
+    "o": [
+      "i-a, ii-b, iii-e, iv-c, v-d",
+      "i-b, ii-e, iii-c, iv-d, v-a",
+      "i-e, ii-c, iii-d, iv-a, v-b",
+      "i-d, ii-a, iii-b, iv-e, v-c"
+    ],
+    "a": 3
+  },
+  {
+    "id": 66,
+    "q": "ஆரவீடு வம்சத்தின் தலைநகரம்",
+    "o": [
+      "குல்பர்கா",
+      "பெனுகொண்டா",
+      "பாமினி",
+      "விஜயநகரம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 67,
+    "q": "விஜயநகர பேரரசர்களால் வெளியிடப்பட்ட நாணயங்களுக்கு ______ என்று பெயர்.",
+    "o": [
+      "வராகன்",
+      "ரூபாய்",
+      "தினார்",
+      "ரியால்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 68,
+    "q": "மகமது கவான் வெடி மருந்து தயாரிக்கவும் அதனை பயன்படுத்துவது பற்றி விளங்குவதற்காகவும் ______ வேதியியல் அறிஞர்களை வரச் செய்தார்.",
+    "o": [
+      "ஆங்கிலேய",
+      "பாரசீக",
+      "போர்ச்சுகீசிய",
+      "ஐரோப்பா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 69,
+    "q": "ஹரிஹரர் - புக்கர் ______ வம்சத்தை சேர்ந்தவர்கள்.",
+    "o": [
+      "சங்கம",
+      "சாளுவ",
+      "துளுவ",
+      "ஆரவீடு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 70,
+    "q": "கிருஷ்ண தேவராயரின் இரண்டாம் இலக்கு",
+    "o": [
+      "ரெய்ச்சூர்",
+      "தேவகிரி",
+      "குல்பர்க்கா",
+      "பீஜப்பூர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 71,
+    "q": "குமார கம்பணாவின் மனைவி",
+    "o": [
+      "வஸிரி",
+      "ஜான்சிராணி",
+      "கங்காதேவி",
+      "மும்தாஜ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 72,
+    "q": "விஜயநகரம் ______ நதியின் கரையில் இருந்தது.",
+    "o": [
+      "கோதாவரி",
+      "யமுனை",
+      "கிருஷ்ணா",
+      "துங்கபத்ரா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 73,
+    "q": "விஜயநகரம் இருந்த இடம் தற்போது ______ என அழைக்கப்படுகிறது.",
+    "o": [
+      "மும்பை",
+      "ஹம்பி",
+      "சென்னை",
+      "டெல்லி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 74,
+    "q": "ஹம்பியை பாரம்பரிய சின்னமாக ______ அறிவித்தது.",
+    "o": [
+      "அமெரிக்கா",
+      "சீனா",
+      "ஜப்பான்",
+      "யுனெஸ்கோ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 75,
+    "q": "______ என்றழைக்கப்படும் தொழில்சார் அமைப்புகள் கைவினை, குடிசைத்தொழில்களை முறைப்படுத்தின.",
+    "o": [
+      "கில்டுகள்",
+      "கோல்கொண்டா",
+      "குல்பர்க்கா",
+      "சூரத்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 76,
+    "q": "பிர்தௌசி எழுதிய நூல்",
+    "o": [
+      "மதுரா விஜயம்",
+      "ஹம்பி",
+      "அமுக்தமால்யதா",
+      "ஷா நாமா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 77,
+    "q": "கொல்கொண்டா கோட்டையின் மிக உயரமான இடம் ______ ஆகும்.",
+    "o": [
+      "எவரெஸ்ட்",
+      "பாலஹிசார்",
+      "இமயமலை",
+      "ஹம்பி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 78,
+    "q": "கிராமம் தொடர்பான விடயங்களைக் ______ என்றழைக்கப்பட்ட கிராமத்தலைவர் நிர்வகித்தார்.",
+    "o": [
+      "கிராமணி",
+      "கௌடா",
+      "ஜமீன்தார்",
+      "சேர்மேன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 79,
+    "q": "'அமுக்தமால்யதா' என்பது ______ இலக்கியத்தின் தலைசிறந்த படைப்பாக கருதப்படுகிறது.",
+    "o": [
+      "தமிழ்",
+      "கன்னடம்",
+      "மலையாளம்",
+      "தெலுங்கு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 80,
+    "q": "'தான் அணிந்த பின்னர் கொடுப்பவர்' என்ற பொருள் கொண்ட வார்த்தை",
+    "o": [
+      "வள்ளல்",
+      "அரசர்",
+      "அமுக்தமால்யதா",
+      "விஜயம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 81,
+    "q": "மூன்றாம் முகமது ______ ஆண்டுகள் ஆட்சிபுரிந்தார்.",
+    "o": [
+      "10",
+      "18",
+      "20",
+      "19"
+    ],
+    "a": 3
+  },
+  {
+    "id": 82,
+    "q": "1367 ல் கட்டி முடிக்கப் பெற்ற முதல் மசூதி ______ ஆகும்.",
+    "o": [
+      "ஜும்மா மசூதி",
+      "மகா மசூதி",
+      "குல்பர்கா மசூதி",
+      "பாபர் மசூதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 83,
+    "q": "தலைக்கோட்டைப் போர் என்பது ______",
+    "o": [
+      "ஹம்பி",
+      "கோல்கொண்டா",
+      "ராக்சசதங்கடி",
+      "பாலஹிசார்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 84,
+    "q": "சாளுவ வம்சத்தை தோற்றுவித்தவர்",
+    "o": [
+      "ஹரிஹரர்",
+      "புக்கர்",
+      "அக்பர்",
+      "சாளுவ நரசிம்மர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 85,
+    "q": "துளுவ வம்சத்தை தொடங்கியவர்",
+    "o": [
+      "அக்பர்",
+      "பாபர்",
+      "நரசநாயக்கர்",
+      "சாளுவ நரசிம்மர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 86,
+    "q": "கிருஷ்ண தேவராயரின் அவையை அலங்கரித்தவர் ______ என அழைக்கப்பட்டனர்.",
+    "o": [
+      "அஷ்டதிக்கஜங்கள்",
+      "ஹம்பி",
+      "கில்டுகள்",
+      "அமுக்தமால்யதா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 87,
+    "q": "ஆரவீடு வம்சத்தை தொடங்கியவர்",
+    "o": [
+      "ஹரிஹரர்",
+      "திருமலை தேவராயர்",
+      "நரசிம்மர்",
+      "அக்பர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 88,
+    "q": "பாமினி அரசைத் தோற்றுவித்தவர்",
+    "o": [
+      "முகமது ஷா",
+      "அக்பர்",
+      "அலாவுதீன்ஹசன் பாமன்ஷா",
+      "நரசிம்மநாயக்கர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 89,
+    "q": "பாமினி அரசு தோற்றுவிக்கப்பட்ட ஆண்டு",
+    "o": [
+      "1447",
+      "1347",
+      "1314",
+      "1351"
+    ],
+    "a": 1
+  },
+  {
+    "id": 90,
+    "q": "குமார கம்பண்ணாவின் தந்தை",
+    "o": [
+      "முதலாம் புக்கர்",
+      "முகமது",
+      "அக்பர்",
+      "பாபர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 91,
+    "q": "அலாவுதீன் ஹசன் பாமன்ஷா கல்வி பயின்ற இடம்",
+    "o": [
+      "ஹம்பி",
+      "மூல்தான்",
+      "குல்பர்க்கா",
+      "பாலஹிசார்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 92,
+    "q": "முகமது கவானின் மதரசா ______ கையெழுத்துப் பிரதிகளைக் கொண்ட பெரிய நூலகம் ஆகும்.",
+    "o": [
+      "1000",
+      "2000",
+      "3000",
+      "5000"
+    ],
+    "a": 2
+  },
+  {
+    "id": 93,
+    "q": "தலைக்கோட்டைப் போர் நடைபெற்ற ஆண்டு",
+    "o": [
+      "1550",
+      "1555",
+      "1560",
+      "1565"
+    ],
+    "a": 3
+  },
+  {
+    "id": 94,
+    "q": "பாமினி அரசின் மாகாணங்கள் ______ என்றழைக்கப்பட்டன.",
+    "o": [
+      "மாவட்டம்",
+      "நகரம்",
+      "தராப்",
+      "தலைநகர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 95,
+    "q": "______ சுல்தானிய அரசரின் அடக்குமுறை நடவடிக்கைகள் புதிய சுதந்திர அரசுகள் தோன்ற காரணமாயின.",
+    "o": [
+      "பால்பன்",
+      "அலாவுதீன் கில்ஜி",
+      "முகமது பின் துக்ளக்",
+      "பிரோஸ் துக்ளக்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 96,
+    "q": "கிருஷ்ண தேவராயரின் அரண்மனைக்கு வருகை புரிந்த பாரசீகக் கலைஞர்",
+    "o": [
+      "வாசுப்",
+      "மார்க்கோபோலோ",
+      "இபின்பதுதா",
+      "அப்துர் ரசாக்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 97,
+    "q": "அமுக்தமால்யதாவை எழுதியவர்",
+    "o": [
+      "கிருஷ்ண தேவராயர்",
+      "தெனாலி ராமகிருஷ்ணா",
+      "அல்லசானி பெத்தண்ணா",
+      "துக்கண்ணா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 98,
+    "q": "பாமினி அரசின் எட்டாவது சுல்தான் ______ ஆவார்.",
+    "o": [
+      "மகமது கவான்",
+      "முகமது",
+      "ஜாபர்கான்",
+      "சுல்தான் பிரோஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 99,
+    "q": "இஸ்லாமிய வீரர்களை படையில் பணியமர்த்திய விஜயநகர அரசர்",
+    "o": [
+      "முதலாம் தேவராயர்",
+      "அக்பர்",
+      "பாபர்",
+      "கிருஷ்ண தேவராயர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 100,
+    "q": "இராயகோபுரங்களை கட்டியவர்",
+    "o": [
+      "மகமதுகவான்",
+      "சுல்தான் பிரோஸ்",
+      "கிருஷ்ண தேவராயர்",
+      "பால்பன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 101,
+    "q": "கிருஷ்ணதேவராயர் சமஸ்கிருதத்தில் எழுதிய புத்தகம் ______ ஆகும்.",
+    "o": [
+      "ஜாம்பவதி கல்யாணம்",
+      "அமுக்தமால்யதா",
+      "மதுரா விஜயம்",
+      "பொன்னியின் செல்வன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 102,
+    "q": "கிருஷ்ண தேவராயருக்குப் பிறகு ஆட்சியில் அமர்ந்த பாமினி சுல்தான்",
+    "o": [
+      "அப்துர் ரசாக்",
+      "முகமது ஷா",
+      "பால்பன்",
+      "அலாவுதீன் கில்ஜி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 103,
+    "q": "பொருத்துக:\ni. பீடார் - a. மதுரா விஜயம்\nii. கங்காதேவி - b. விஜயநகரம்\niii. கோதைதேவி - c. மதரசா\niv. ஹம்பி - d. அமுக்தமால்யதா",
+    "o": [
+      "i-c, ii-a, iii-d, iv-b",
+      "i-c, ii-a, iii-b, iv-d",
+      "i-d, ii-c, iii-a, iv-b",
+      "i-b, ii-d, iii-a, iv-c"
+    ],
+    "a": 0
+  },
+  {
+    "id": 104,
+    "q": "பொருந்தாததைக் கண்டுபிடி",
+    "o": [
+      "முதலாம் முகமது",
+      "முஜாகித்",
+      "கவான்",
+      "சிகாபுதீன் முகமது"
+    ],
+    "a": 2
+  },
+  {
+    "id": 105,
+    "q": "கூற்று மற்றும் காரணத்தை ஆராய்க:\nகூற்று: பல வெளிநாட்டு பிரபுக்கள் தக்காணத்தை விட்டு வெளியேறினர்.\nகாரணம்: கவான் தூக்கிலிடப்பட்டார்.",
+    "o": [
+      "காரணம் கூற்றிற்கான சரியான காரணம் அல்ல",
+      "காரணம் கூற்றிற்கான சரியான விளக்கம்",
+      "காரணம் மற்றும் கூற்று தவறு",
+      "காரணம் மற்றும் கூற்று சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 106,
+    "q": "பாமினி அரசிற்கு வலுவான அடித்தளத்தை அமைத்து கொடுத்தவர் (NMMS-2020-21)",
+    "o": [
+      "முதலாம் முகமது ஷா",
+      "முஜாகித்",
+      "இரண்டாம் முகமது ஷா",
+      "அலாவுதீன் ஹசன் பாமன் ஷா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 107,
+    "q": "வராகன் என்னும் தங்க நாணயங்களை வெளியிட்டவர்கள் (NMMS-2020-21)",
+    "o": [
+      "பாமினி சுல்தான்கள்",
+      "விஜயநகர பேரரசர்கள்",
+      "பாலர்கள்",
+      "பிரதிகாரர்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 108,
+    "q": "கி.பி 1565 இல் நடைபெற்ற தலைக்கோட்டைப் போரில் தோற்கடிக்கப்பட்டவர் (NMMS 2019-20)",
+    "o": [
+      "ஹரிஹரர்",
+      "புக்கர்",
+      "கிருஷ்ண தேவராயர்",
+      "ராமராயர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 109,
+    "q": "'லக்பாக்ஷா' என அழைக்கப்பட்டவர் (NMMS-2018)",
+    "o": [
+      "குத்புதீன் ஐபெக்",
+      "இல்துமிஷ்",
+      "பால்பன்",
+      "சுல்தானா இரசியா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 110,
+    "q": "விட்டலசாமி கோவில் ______ ஆட்சிக்காலத்தில் கட்டப்பட்டது. (NMMS-2018)",
+    "o": [
+      "ஹரிஹரர்",
+      "இரண்டாம் தேவராயர்",
+      "முதலாம் தேவராயர்",
+      "கிருஷ்ண தேவராயர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 111,
+    "q": "கிருஷ்ண தேவராயர் ஆட்சிக் காலத்தில் கட்டப்பட்ட கோயில் (NMMS-2016)",
+    "o": [
+      "சோமநாதர் கோயில்",
+      "கைலாசநாதர் கோயில்",
+      "ராமர் கோயில்",
+      "ஹசரா ராமசாமி கோயில்"
+    ],
+    "a": 3
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "7th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 7 - பருவம் 2 - வரலாறு - பாடம் 1: விஜயநகர, பாமினி அரசுகள்', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_T2_Hist_Lesson1_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS சமூக அறிவியல் - பருவம் 2 குடிமையியல் பாடம் 1: மாநில அரசு</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏆 NMMS சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social7.html" class="icon-btn" style="text-decoration:none;" title="அனைத்துப் பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 7 & 8 • பருவம் 2 • குடிமையியல் • அலகு 1</span>
+    <h1>மாநில அரசு, மாநில அரசு எவ்வாறு செயல்படுகிறது?</h1>
+    <p class="subtitle">மொத்தம் 83 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="83">அனைத்து 83 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 83)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 7 & 8 • பருவம் 2 • குடிமையியல் • பாடம் 1: மாநில அரசு";
+const LESSON_SHORT = "பருவம் 2 குடிமையியல் பாடம் 1: மாநில அரசு";
+const STORAGE_KEY = "nmms_t2_civics_u1_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "கீழ்க்காணும் வாக்கியங்களில் சரியானது எது?",
+    "o": [
+      "முதலமைச்சர் என்பவர் எதிர்க்கட்சித் தலைவர்.",
+      "தமிழ்நாட்டில் ஈரவைச் சட்டமன்றம் செயல்படுகிறது.",
+      "உயர் நீதிமன்றம் மாநில அரசின் உச்சபட்ச நீதியமைப்பு.",
+      "மாநில அரசின் மூன்று முக்கிய நிர்வாகப் பிரிவுகள் கிராமம், நகரம், மாநிலம்."
+    ],
+    "a": 2
+  },
+  {
+    "id": 2,
+    "q": "இந்தியாவிலுள்ள மொத்த மாநிலங்களின் எண்ணிக்கை",
+    "o": [
+      "26",
+      "28",
+      "27",
+      "30"
+    ],
+    "a": 1
+  },
+  {
+    "id": 3,
+    "q": "பொருத்துக:\ni. ஆளுநர் - அ. 9\nii. முதலமைச்சர் - ஆ. தலைமைச் செயலகம்\niii. யூனியன் பிரதேசங்கள் - இ. மாநிலத்தின் தலைவர்\niv. புனித ஜார்ஜ் கோட்டை - ஈ. பெரும்பான்மைக் கட்சித் தலைவர்",
+    "o": [
+      "i-அ, ii-ஆ, iii-இ, iv-ஈ",
+      "i-இ, ii-ஈ, iii-அ, iv-ஆ",
+      "i-ஈ, ii-ஆ, iii-அ, iv-இ",
+      "i-இ, ii-அ, iii-ஈ, iv-ஆ"
+    ],
+    "a": 1
+  },
+  {
+    "id": 4,
+    "q": "தவறான இணையைக் கண்டுபிடி.",
+    "o": [
+      "சட்டமன்றப் பேரவை - கீழவை",
+      "சட்டமன்ற மேலவை - மேலவை",
+      "ஆளுநர் - மாநில அரசின் தலைவர்",
+      "முதலமைச்சர் - எதிர்க்கட்சித் தலைவர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 5,
+    "q": "உயர் நீதிமன்ற நீதிபதிகளை நியமிப்பதில் பங்கு பெறாதவர் யார்?",
+    "o": [
+      "ஆளுநர்",
+      "உச்ச நீதிமன்றத் தலைமை நீதிபதி",
+      "முதலமைச்சர்",
+      "குடியரசுத்தலைவர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 6,
+    "q": "கீழ்க்கண்ட கூற்றுகளில் தவறானவற்றைத் தேர்ந்தெடுக்கவும்:\n(i) சட்டமன்றத்தில் உறுப்பினர்களின் கேள்விகளுக்கு அமைச்சர்கள் பதிலளிப்பர்.\n(ii) மாநிலத்திலுள்ள பல்கலைக் கழகங்களின் வேந்தராக முதலமைச்சர் செயல்படுகிறார்.\n(iii) ஒரு மாநிலத்தின் ஆளுநர், பிரதமரால் நியமிக்கப்படுகிறார்.\n(iv) உயர் நீதிமன்ற நீதிபதிகள் ஓய்வு பெறும் வயது 62.",
+    "o": [
+      "i மற்றும் ii",
+      "iii மற்றும் iv",
+      "i மற்றும் iv",
+      "ii மற்றும் iii"
+    ],
+    "a": 3
+  },
+  {
+    "id": 7,
+    "q": "மாநிலச் சட்டமன்ற உறுப்பினர்கள் கீழ்க்கண்டவர்களுள் யாரைத் தேர்ந்தெடுப்பதில் பங்கு பெறுகின்றனர்?\n(i) குடியரசுத் தலைவர்  (ii) துணைக் குடியரசுத் தலைவர்  (iii) ராஜ்ய சபா உறுப்பினர்கள்  (iv) சட்ட மேலவை உறுப்பினர்கள்",
+    "o": [
+      "i, ii மற்றும் iii சரி",
+      "i மற்றும் iii சரி",
+      "i, iii மற்றும் iv சரி",
+      "i, ii, iii மற்றும் iv சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 8,
+    "q": "ஈரவைச் சட்ட மன்றம் இல்லாத மாநிலம் எது?",
+    "o": [
+      "கர்நாடகம்",
+      "பீகார்",
+      "தெலுங்கானா",
+      "கேரளா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 9,
+    "q": "கூற்று: இந்தியா கூட்டாட்சி முறை அரசாங்கத்தைக் கொண்டது.\nகாரணம்: இந்திய அரசியலமைப்பின் அதிகாரம், மத்திய மற்றும் மாநில அரசுகளுக்கிடையே பகிர்ந்தளிக்கப்பட்டுள்ளது.",
+    "o": [
+      "கூற்று சரி, கூற்றிற்கான விளக்கமும் சரியானது.",
+      "கூற்று சரி, கூற்றிற்கான விளக்கம் சரியல்ல.",
+      "கூற்று சரி, விளக்கம் தவறு.",
+      "கூற்று மற்றும் விளக்கம் தவறு."
+    ],
+    "a": 0
+  },
+  {
+    "id": 10,
+    "q": "ஈரவை என்பதற்குச் சரியான விளக்கத்தைத் தேர்ந்தெடு.",
+    "o": [
+      "இரு முதலமைச்சர்களைக் கொண்ட சட்டமன்றம்.",
+      "ஆண் மற்றும் பெண் உறுப்பினர்களைக் கொண்ட சட்டமன்றம்.",
+      "மேலவை மற்றும் கீழவையைக் கொண்ட சட்டமன்றம்.",
+      "கவர்னரைத் தலைவராகவும், சட்டமன்ற உறுப்பினர்களையும் கொண்ட அவை."
+    ],
+    "a": 2
+  },
+  {
+    "id": 11,
+    "q": "மாநிலச் சட்டப்பேரவையின் உறுப்பினராவதற்குக் குறைந்தபட்ச வயது",
+    "o": [
+      "18",
+      "21",
+      "25",
+      "30"
+    ],
+    "a": 2
+  },
+  {
+    "id": 12,
+    "q": "மாநில அரசு என்பது",
+    "o": [
+      "மாநில அரசின் துறைகள்",
+      "சட்டமன்றம்",
+      "(1) மற்றும் (2)",
+      "இவற்றில் எதுவுமில்லை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 13,
+    "q": "மாநில அரசு நிர்வாகத்தின் ஒட்டு மொத்தத் தலைவர்",
+    "o": [
+      "குடியரசுத் தலைவர்",
+      "பிரதமர்",
+      "முதலமைச்சர்",
+      "ஆளுநர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 14,
+    "q": "முதலமைச்சர் மற்றும் ஏனைய அமைச்சர்களை நியமிப்பவர்",
+    "o": [
+      "கவர்னர்",
+      "பிரதமர்",
+      "குடியரசுத் தலைவர்",
+      "தேர்தல் ஆணையர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 15,
+    "q": "கீழ்க்காணும் வாக்கியங்களில் தவறானதைத் தேர்ந்தெடு.",
+    "o": [
+      "சட்டமன்ற உறுப்பினர்கள் மக்களுடைய பிரதிநிதிகள் அல்லர்.",
+      "ஆளுங்கட்சி சட்டமன்ற உறுப்பினர்களைச் சாராத அனைத்து அரசியல் கட்சியைச் சார்ந்த சட்டமன்ற உறுப்பினர்கள் எதிர்க்கட்சி உறுப்பினர்கள் என்று அழைக்கப்படுவர்.",
+      "அரசு செயல்படுவதற்குச் சட்டமன்ற உறுப்பினர்கள் பொறுப்புடையவர்கள் ஆவார்கள்.",
+      "ச.ம.உ என்பதன் விரிவாக்கம் சட்டமன்ற உறுப்பினர் (MLA) ஆகும்."
+    ],
+    "a": 0
+  },
+  {
+    "id": 16,
+    "q": "உயர் நீதிமன்றத் தலைமை நீதிபதி ஓய்வு பெறும் வயது",
+    "o": [
+      "58",
+      "64",
+      "62",
+      "60"
+    ],
+    "a": 2
+  },
+  {
+    "id": 17,
+    "q": "ஆளுநரின் பதவிக்காலம்",
+    "o": [
+      "1 ஆண்டு",
+      "5 ஆண்டுகள்",
+      "6 ஆண்டுகள்",
+      "3 ஆண்டுகள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 18,
+    "q": "மாநில அரசுப் பல்கலைக் கழகங்களின் வேந்தராகத் திகழ்பவர் (NMMS-2020-21)",
+    "o": [
+      "முதல்வர்",
+      "கல்வியாளர்",
+      "நீதிபதி",
+      "ஆளுநர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 19,
+    "q": "தேர்தல்களை நடத்துவதும் அவற்றைக் கண்காணிக்கும் பணியைச் செய்வதுமான அமைப்பு?",
+    "o": [
+      "செயலாட்சிக்குழு",
+      "தேர்தல் ஆணையம்",
+      "சட்டமன்றம்",
+      "நீதித்துறை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 20,
+    "q": "ஆங்கிலேயர்களால் இந்தியாவில் கட்டப்பட்ட முதல் கோட்டை",
+    "o": [
+      "வில்லியம் கோட்டை",
+      "மும்பை கோட்டை",
+      "லூயிஸ் கோட்டை",
+      "புனித ஜார்ஜ் கோட்டை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 21,
+    "q": "இந்தியாவில் எத்தனை மாநிலங்களில் சட்டமன்ற மேலவை உள்ளது?",
+    "o": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "a": 1
+  },
+  {
+    "id": 22,
+    "q": "சட்டமன்ற மேலவை உறுப்பினர்களின் பதவிக்காலம்",
+    "o": [
+      "3 ஆண்டுகள்",
+      "5 ஆண்டுகள்",
+      "6 ஆண்டுகள்",
+      "7 ஆண்டுகள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 23,
+    "q": "மாறுபட்ட ஒன்றைக் கண்டுபிடி.",
+    "o": [
+      "மகாராஷ்டிரா",
+      "தெலுங்கானா",
+      "தமிழ்நாடு",
+      "பீகார்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 24,
+    "q": "மாநிலத்தின் கீழவை எவ்வாறு அழைக்கப்படுகிறது?",
+    "o": [
+      "பிரபுக்கள் அவை",
+      "சட்டமன்றப் பேரவை",
+      "சட்டமன்ற மேலவை",
+      "பொது அவை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 25,
+    "q": "யாருடைய ஒப்புதலுடன் மாநில அரசின் வரவு செலவுத் திட்டம் சட்டப்பேரவையில் அறிமுகப்படுத்தப்படும்?",
+    "o": [
+      "முதலமைச்சர்",
+      "பிரதமர்",
+      "ஆளுநர்",
+      "நிதி அமைச்சர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 26,
+    "q": "முதலமைச்சர் என்பவர்",
+    "o": [
+      "பெரும்பான்மைக் கட்சியின் தலைவர்",
+      "எதிர்க்கட்சித் தலைவர்",
+      "(1) மற்றும் (2)",
+      "இவற்றில் எதுவுமில்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 27,
+    "q": "மாநில அரசின் மூன்று முக்கிய நிர்வாகப் பிரிவுகள்",
+    "o": [
+      "மேயர், ஆளுநர், சட்டமன்ற உறுப்பினர்",
+      "ஊராட்சி, நகராட்சி, மாநகராட்சி",
+      "கிராமம், நகரம், மாநிலம்",
+      "சட்டமன்றம், நிர்வாகத்துறை, நீதித்துறை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 28,
+    "q": "மாநில அரசின் உச்சபட்ச நீதி அமைப்பு",
+    "o": [
+      "உச்ச நீதிமன்றம்",
+      "உயர் நீதிமன்றம்",
+      "சட்டமன்றம்",
+      "மாவட்ட நீதிமன்றம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 29,
+    "q": "ச.ம.உ என்பதன் விரிவாக்கம்",
+    "o": [
+      "சட்டமன்ற உறுப்பினர்",
+      "சட்டமன்ற உரிமை",
+      "சமத்துவ மக்கள் உறுப்பினர்",
+      "சட்டமன்ற உள்ளாட்சி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 30,
+    "q": "ஒரு குறிப்பிட்ட பகுதியைச் சேர்ந்த வாக்காளர்களால் தேர்ந்தெடுக்கப்படுபவர் ______ ஆவார்.",
+    "o": [
+      "முதலமைச்சர்",
+      "பிரதமர்",
+      "சட்டமன்ற உறுப்பினர்",
+      "ஆளுநர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 31,
+    "q": "சட்டமன்றத்திற்குத் தேர்ந்தெடுக்கப்பட்ட உறுப்பினர் ஆளும் கட்சியைச் சாராதவராக இருப்பின் ______ என்று அழைக்கப்படுவார்.",
+    "o": [
+      "எதிர்க்கட்சித் தலைவர்",
+      "எதிர்க்கட்சி உறுப்பினர்",
+      "நிர்வாகி",
+      "மேயர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 32,
+    "q": "ஒரு மாநிலத்தின் ஆளுநர் யாரால் நியமிக்கப்படுகிறார்?",
+    "o": [
+      "குடியரசுத் தலைவர்",
+      "துணைக் குடியரசுத் தலைவர்",
+      "பிரதம மந்திரி",
+      "முதலமைச்சர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 33,
+    "q": "கீழ்க்காணும் வாக்கியங்களில் தவறானது எது?",
+    "o": [
+      "ஆளுநராக இந்தியக் குடிமகனாக இருத்தல் வேண்டும்.",
+      "25 வயது நிரம்பியவராக இருத்தல் வேண்டும்.",
+      "நல்ல மனநலமுடையவராக இருத்தல் வேண்டும்.",
+      "இலாபம் தரும் எந்தப் பதவியிலும் இருத்தல் கூடாது."
+    ],
+    "a": 1
+  },
+  {
+    "id": 34,
+    "q": "மாநில அமைச்சரவைக் குழுவின் தலைவர்",
+    "o": [
+      "ஆளுநர்",
+      "முதலமைச்சர்",
+      "சபாநாயகர்",
+      "உள்துறை அமைச்சர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 35,
+    "q": "மாநிலச் சட்டமன்றக் கூட்டத்தைக் கூட்டவும், ஒத்திவைக்கவும் அதிகாரம் பெற்றவர்",
+    "o": [
+      "உள்துறை அமைச்சர்",
+      "குடியரசுத் தலைவர்",
+      "சபாநாயகர்",
+      "ஆளுநர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 36,
+    "q": "மாவட்ட நீதிபதிகள் ______ ஆல் நியமிக்கப்படுகிறார்.",
+    "o": [
+      "உச்ச நீதிமன்றத் தலைமை நீதிபதி",
+      "மாவட்ட ஆட்சித் தலைவர்",
+      "முதலமைச்சர்",
+      "ஆளுநர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 37,
+    "q": "ஆளுநர் ஒரு மாநிலத்தின் ______ ஆவார்.",
+    "o": [
+      "செயலாளர்",
+      "தலைவர்",
+      "நீதிபதி",
+      "அங்கம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 38,
+    "q": "கீழ்க்கண்டவற்றைப் பொருத்துக:\na. ஆளுநர் - i. கீழவை\nb. முதலமைச்சர் - ii. பெயரளவுத் தலைவர்\nc. சட்டமன்றப் பேரவை - iii. மேலவை\nd. சட்டமன்ற மேலவை - iv. உண்மையான தலைவர்",
+    "o": [
+      "a-ii, b-iv, c-i, d-iii",
+      "a-iii, b-i, c-ii, d-iv",
+      "a-iii, b-ii, c-i, d-iv",
+      "a-iv, b-iii, c-i, d-ii"
+    ],
+    "a": 0
+  },
+  {
+    "id": 39,
+    "q": "பின்வருவனவற்றில் ஈரவைச் சட்டமன்றம் கொண்ட மாநிலம் எது?",
+    "o": [
+      "தமிழ்நாடு",
+      "கேரளா",
+      "கர்நாடகம்",
+      "ஒரிசா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 40,
+    "q": "எந்தச் சட்டப்பிரிவு மாநிலத்தில் குடியரசுத் தலைவர் ஆட்சியை ஏற்படுத்துகிறது?",
+    "o": [
+      "சட்டம் 354",
+      "சட்டம் 256",
+      "சட்டம் 357",
+      "சட்டம் 356"
+    ],
+    "a": 3
+  },
+  {
+    "id": 41,
+    "q": "______ ஒப்புதலுக்குப் பின்னரே பண மசோதா சட்டமன்றத்தில் கொண்டு வர முடியும்.",
+    "o": [
+      "ஆளுநர்",
+      "குடியரசுத் தலைவர்",
+      "முதலமைச்சர்",
+      "நீதிபதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 42,
+    "q": "கீழ்க்கண்டவற்றில் எது தவறான கூற்று?",
+    "o": [
+      "மாநில நிர்வாகத் துறையின் உண்மையான தலைவர் முதலமைச்சர்.",
+      "மாநில அமைச்சரவையின் தலைவர் முதலமைச்சர்.",
+      "முதலமைச்சரின் பதவிக்காலம் 6 ஆண்டுகள்.",
+      "உயர் நீதிமன்ற நீதிபதிகள் தவறான நடத்தை, திறமையின்மை காரணமாக நீக்கப்படலாம்."
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "சட்டமன்ற மேலவை உறுப்பினராவதற்குத் தகுதியுள்ள வயது?",
+    "o": [
+      "18",
+      "25",
+      "40",
+      "30"
+    ],
+    "a": 3
+  },
+  {
+    "id": 44,
+    "q": "கீழ்க்கண்டவற்றில் எது தவறான கூற்று?",
+    "o": [
+      "ஒரு சட்டமன்றத் தொகுதி 1,00,000 அல்லது அதற்கு மேல் மக்கள் தொகையைப் பெற்றிருக்க வேண்டும்.",
+      "ஒருவர் ஒரு சட்டமன்றத் தொகுதியில் மட்டுமே போட்டியிட முடியும்.",
+      "உயர் நீதிமன்றம், சார்நிலை நீதிமன்றத்தில் நிலுவையில் உள்ள ஒரு வழக்கில் தலையிடலாம்.",
+      "உயர் நீதிமன்றம் ஆட்கொணர்வு நீதிப்பேராணையைப் பிறப்பிக்க முடியும்."
+    ],
+    "a": 1
+  },
+  {
+    "id": 45,
+    "q": "பின்வருவனவற்றில் எது சரியாகப் பொருந்தவில்லை?",
+    "o": [
+      "உயர் நீதிமன்றம் - கட்டளையிடும் நீதிப்பேராணை",
+      "பெண் திருமண வயது - 18",
+      "தமிழ்நாடு சட்டமன்றம் - 236 உறுப்பினர்",
+      "சட்டமன்ற மேலவை - 30 வயது நிரம்பியவர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 46,
+    "q": "கீழ்க்கண்டவற்றில் எது சரியான கூற்று?",
+    "o": [
+      "மாநிலத்தின் உயரிய நீதி அமைப்பு உச்சநீதிமன்றம்.",
+      "தலைமை நீதிபதி 60 வயது வரை பதவியில் இருக்கலாம்.",
+      "மாவட்ட நீதிபதிகளைக் குடியரசுத் தலைவர் நியமனம் செய்கிறார்.",
+      "உயர் நீதிமன்றம் மாநிலத்தில் உள்ள அனைத்துச் சார்நிலை நீதிமன்றங்களைக் கட்டுப்படுத்துகிறது."
+    ],
+    "a": 3
+  },
+  {
+    "id": 47,
+    "q": "பொருத்துக:\n(1) ஈரவைச் சட்டமன்றம் - i. குடியரசுத் தலைவர்\n(2) பல்கலைக்கழக வேந்தர் - ii. தமிழ்நாடு\n(3) ஓரவைச் சட்டமன்றம் - iii. ஆளுநர்\n(4) முதல் குடிமகன் - iv. தெலுங்கானா",
+    "o": [
+      "1-ii, 2-iii, 3-i, 4-iv",
+      "1-iii, 2-iv, 3-i, 4-ii",
+      "1-iv, 2-iii, 3-ii, 4-i",
+      "1-iv, 2-ii, 3-iii, 4-i"
+    ],
+    "a": 2
+  },
+  {
+    "id": 48,
+    "q": "சரியான கூற்றுகளைத் தேர்ந்தெடுக்கவும் (NMMS 2019-20). உயர் நீதிமன்றத்தின் நீதிபதி பின்வரும் தகுதிகளைக் கட்டாயம் கொண்டிருத்தல் வேண்டும்:\ni. இந்தியக் குடிமகனாக இருத்தல் வேண்டும்.\nii. இந்தியாவில் ஓராண்டுக் காலம் நீதித்துறை அலுவலராகப் பணியாற்றி இருக்க வேண்டும்.\niii. ஒன்று அல்லது அதற்கு மேற்பட்ட உயர் நீதிமன்றங்களில் வழக்குரைஞராகக் குறைந்த பட்சம் 10 ஆண்டுகள் அனுபவம் பெற்றிருத்தல் வேண்டும்.\niv. வயது வரம்பு 35 க்குள் இருத்தல் வேண்டும்.",
+    "o": [
+      "i & ii",
+      "ii & iii",
+      "iii & iv",
+      "i & iii"
+    ],
+    "a": 3
+  },
+  {
+    "id": 49,
+    "q": "தவறான கூற்றைத் தேர்ந்தெடுக்கவும். ஆளுநரின் அதிகாரம் மற்றும் பணிகள் (NMMS 2019-20):",
+    "o": [
+      "ஆளுநர், முதலமைச்சரையும் ஏனைய அமைச்சர்களையும் நியமிக்கிறார்.",
+      "மாநிலத்திலுள்ள பல்கலைக் கழகங்களின் வேந்தராக ஆளுநர் செயல்படுகிறார்.",
+      "சட்டமன்றத்திற்கு ஓர் ஆங்கிலோ இந்திய உறுப்பினரை நியமனம் செய்யும் அதிகாரத்தைப் பெற்றுள்ளார்.",
+      "மாநிலச் சட்ட மேலவைக்கு அறிவியல், இலக்கியம், கலை, சமூக சேவை கூட்டுறவு இயக்கம் ஆகிய துறைகளில் சிறப்பாகப் பங்காற்றிய அறிஞர்களில் 5/6 அளவிற்குப் பிரதிநிதித்துவ அடிப்படையில் நியமிக்கிறார்."
+    ],
+    "a": 3
+  },
+  {
+    "id": 50,
+    "q": "பொருத்துக:\na. நிர்வாகம் - i. சட்டங்களை நிலைநாட்டல்\nb. சட்டமன்றம் - ii. சட்டங்களைச் செயல்படுத்துதல்\nc. நீதித்துறை - iii. சட்டங்களை இயற்றுதல்",
+    "o": [
+      "a-ii, b-iii, c-i",
+      "a-iii, b-ii, c-i",
+      "a-ii, b-i, c-iii",
+      "a-i, b-ii, c-iii"
+    ],
+    "a": 0
+  },
+  {
+    "id": 51,
+    "q": "சட்டமன்றக் கீழவை உறுப்பினர்கள் யாரால் தேர்ந்தெடுக்கப்படுகின்றனர்?",
+    "o": [
+      "மேலவை உறுப்பினர்கள்",
+      "பாராளுமன்ற உறுப்பினர்கள்",
+      "நியமனம் செய்யப்படுபவர்",
+      "மக்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 52,
+    "q": "இந்தியாவின் தலைநகரம்",
+    "o": [
+      "சென்னை",
+      "மும்பை",
+      "புதுடெல்லி",
+      "கல்கத்தா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 53,
+    "q": "தேர்தலில் வாக்களிக்கத் தேவையான குறைந்தபட்ச வயது",
+    "o": [
+      "25",
+      "18",
+      "30",
+      "35"
+    ],
+    "a": 1
+  },
+  {
+    "id": 54,
+    "q": "முதலமைச்சராக எத்தனை வயது பூர்த்தி அடைந்திருக்க வேண்டும்?",
+    "o": [
+      "21",
+      "23",
+      "25",
+      "30"
+    ],
+    "a": 2
+  },
+  {
+    "id": 55,
+    "q": "பல்கலைக்கழக துணை வேந்தர்களை நியமிப்பவர்",
+    "o": [
+      "ஆளுநர்",
+      "முதலமைச்சர்",
+      "பதிவாளர்",
+      "உயர் நீதிமன்ற நீதிபதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 56,
+    "q": "யூனியன் பிரதேசங்களின் தலைவர் யார்?",
+    "o": [
+      "குடியரசுத் தலைவர்",
+      "ஆளுநர்",
+      "பிரதமர்",
+      "தலைமை நீதிபதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 57,
+    "q": "பாராளுமன்ற உறுப்பினர்களை ______ என அழைக்கின்றனர்.",
+    "o": [
+      "M.L.A.",
+      "P.M.",
+      "C.M.",
+      "M.P."
+    ],
+    "a": 3
+  },
+  {
+    "id": 58,
+    "q": "திருமணம், விவாகரத்துத் தொடர்பான பிரச்சினைகளுக்குத் தீர்வு காணும் அமைப்பு எது?",
+    "o": [
+      "சட்டமன்றம்",
+      "உயர் நீதிமன்றம்",
+      "குடும்ப நல நீதிமன்றம்",
+      "உச்ச நீதிமன்றம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 59,
+    "q": "கீழ்க்காணும் கூற்றுகளில் சரியானது எது?",
+    "o": [
+      "இந்தியாவிலுள்ள அனைத்து மாநிலங்களிலும் யூனியன் பிரதேசங்களிலும் தனித்தனியாக அரசாங்க அமைப்பு இல்லை.",
+      "சட்டமன்ற உறுப்பினர்கள் ஆளுநரால் நியமிக்கப்படுகின்றனர்.",
+      "செங்கோட்டை சென்னையில் உள்ளது.",
+      "இந்திய அரசியலமைப்பில் மத்திய அரசும், மாநில அரசுகளும் இணைந்தே செயல்படுகின்றன."
+    ],
+    "a": 3
+  },
+  {
+    "id": 60,
+    "q": "மாநில அரசின் எதிர்பாரா செலவின நிதி யாருடைய கட்டுப்பாட்டில் இருக்கும்?",
+    "o": [
+      "ஆளுநர்",
+      "முதலமைச்சர்",
+      "குடியரசுத் தலைவர்",
+      "பிரதமர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 61,
+    "q": "ஆளுநர் : ______ :: சட்டமன்ற உறுப்பினர் : நாடாளுமன்ற உறுப்பினர்",
+    "o": [
+      "சட்ட மேலவை உறுப்பினர்",
+      "ஜனாதிபதி",
+      "முதலமைச்சர்",
+      "உயர் நீதிமன்ற நீதிபதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 62,
+    "q": "ஒரு மாநிலச் சட்டமன்றத்தின் நிலையான அவை",
+    "o": [
+      "மக்களவை",
+      "சட்டமன்றப் பேரவை",
+      "சட்டமன்ற மேலவை",
+      "மாநிலங்களவை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 63,
+    "q": "சட்டமன்றக் கூட்டத்திற்குத் தலைமை ஏற்பவர் யார்?",
+    "o": [
+      "ஆளுநர்",
+      "முதலமைச்சர்",
+      "சபாநாயகர்",
+      "சட்டத்துறை அமைச்சர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 64,
+    "q": "முதலமைச்சர் சட்டமன்ற உறுப்பினராக இல்லாவிட்டால் எத்தனை மாதத்திற்குள் சட்டமன்ற உறுப்பினராகத் தேர்ந்தெடுக்கப்பட வேண்டும்?",
+    "o": [
+      "3",
+      "5",
+      "6",
+      "10"
+    ],
+    "a": 2
+  },
+  {
+    "id": 65,
+    "q": "கீழ்க்கண்ட குழுவில் பொருந்தாதது எது?",
+    "o": [
+      "லோக்சபா",
+      "மாநிலங்களவை",
+      "ராஜ்யசபா",
+      "நாடாளுமன்ற மேலவை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 66,
+    "q": "கீழ்க்கண்ட நிகழ்வுகளை வரிசைப்படுத்துக:\ni. மசோதாவில் திருத்தங்கள் மேற்கொள்ளப்படுகின்றன.\nii. மசோதா மீது விவாதங்கள் நடைபெறுகின்றன.\niii. மசோதா நிறைவேறுகிறது.\niv. ஆளுநர் கையொப்பத்துடன் சட்டமாகிறது.\nv. சட்டப்பேரவையில் மசோதா அறிமுகப்படுத்தப்படுகிறது.",
+    "o": [
+      "v, i, ii, iii, iv",
+      "v, ii, i, iii, iv",
+      "v, i, ii, iv, iii",
+      "ii, v, i, iii, iv"
+    ],
+    "a": 1
+  },
+  {
+    "id": 67,
+    "q": "உயர் நீதிமன்றமானது கீழ்க்கண்ட எதைக் கண்காணிக்க முடியாது?",
+    "o": [
+      "இராணுவ நீதிமன்றம்",
+      "சார்நிலை நீதிமன்றம்",
+      "மாவட்ட நீதிமன்றம்",
+      "இவற்றில் எதுவுமில்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 68,
+    "q": "ஆவணங்களைத் தாக்கல் செய்ய வலியுறுத்தும் நீதிப்பேராணை, தகுதிமுறை வினவும் நீதிப்பேராணை ஆகியவற்றைப் பிறப்பிக்கத் தகுதியான அமைப்பு",
+    "o": [
+      "சட்டமன்றம்",
+      "நாடாளுமன்றம்",
+      "உயர் நீதிமன்றம்",
+      "மாவட்ட நீதிமன்றம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 69,
+    "q": "அமைச்சரவையின் செயல்பாடுகளில் திருப்தி ஏற்படாவிட்டால்",
+    "o": [
+      "காவல்நிலையத்தில் புகார் செய்யலாம்.",
+      "தீர்ப்பாயங்களில் முறையிடலாம்.",
+      "தேர்தல் ஆணையத்தில் நிரூபித்துப் பதவி நீக்கம் செய்யலாம்.",
+      "சட்டமன்றத்தில் நம்பிக்கை இல்லாத் தீர்மானத்தை இயற்றி நீக்கம் செய்யலாம்."
+    ],
+    "a": 3
+  },
+  {
+    "id": 70,
+    "q": "சட்டமேலவையின் உறுப்பினர்களில் ______ பங்கு உறுப்பினர்கள் ______ ஆண்டுகளுக்கு ஒருமுறை ஓய்வு பெறுவர்.",
+    "o": [
+      "1/2, 3",
+      "1/3, 2",
+      "1/3, 6",
+      "1/6, 6"
+    ],
+    "a": 1
+  },
+  {
+    "id": 71,
+    "q": "இவற்றில் ஆளுநரால் நியமிக்கப்படாத பணியிடம் எது?",
+    "o": [
+      "அரசுத் தலைமை வழக்குரைஞர்",
+      "அரசுப் பணியாளர் தேர்வாணையத் தலைவர்",
+      "மாநிலத் தலைமைத் தேர்தல் ஆணையர்",
+      "வட்டாட்சியர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 72,
+    "q": "கூற்று 1: ஆளுநருக்கு அவசரநிலைச் சட்டத்தைப் பிறப்பிக்கும் அதிகாரம் உண்டு.\nகூற்று 2: மாநில அரசின் எதிர்பாரா செலவின நிதி முதலமைச்சரின் கட்டுப்பாட்டில் இருக்கும்.",
+    "o": [
+      "கூற்று 1 மட்டும் சரி",
+      "கூற்று 2 மட்டும் சரி",
+      "இரண்டும் சரி",
+      "இரண்டும் தவறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 73,
+    "q": "இவற்றில் எது முதலமைச்சரின் கடமை அன்று?",
+    "o": [
+      "மாநில அரசின் கொள்கைகளை உருவாக்குதல்.",
+      "பல்வேறு துறைகளைக் கண்காணித்து ஆலோசனை வழங்குதல்.",
+      "மத்திய அரசு மற்றும் மாநில அரசிற்கிடையே உறவைப் பராமரித்தல்.",
+      "மாநில உயர் அதிகாரிகளை நியமிக்க ஆளுநருக்கு ஆலோசனை வழங்குதல்."
+    ],
+    "a": 2
+  },
+  {
+    "id": 74,
+    "q": "கீழ்க்கண்டவற்றுள் தவறானதைத் தேர்ந்தெடு:\n(a) சட்டமன்ற மேலவையில் மூன்றில் ஒரு பங்கு உறுப்பினர்கள் சட்ட மன்ற உறுப்பினர்களால் தேர்ந்தெடுக்கப்படுகின்றனர்.\n(b) பன்னிரெண்டில் ஒரு பங்கு உறுப்பினர்கள் பட்டதாரிகளால் தேர்ந்தெடுக்கப்படுகின்றனர்.\n(c) ஆறில் ஒரு பங்கு உறுப்பினர்கள் மாநில முதலமைச்சரால் நியமனம் செய்யப்படுகின்றனர்.\n(d) சட்டமன்ற மேலவை உறுப்பினர்களின் பதவிக்காலம் ஆறு ஆண்டுகளாகும்.",
+    "o": [
+      "a மற்றும் b",
+      "c மற்றும் d",
+      "c மட்டும்",
+      "a மற்றும் d"
+    ],
+    "a": 2
+  },
+  {
+    "id": 75,
+    "q": "அரசியலமைப்புச் சட்டப்படி சட்டமேலவை மற்றும் சட்டப்பேரவையில் இருக்கவேண்டிய குறைந்தபட்ச உறுப்பினர்களின் எண்ணிக்கை",
+    "o": [
+      "40, 60",
+      "60, 40",
+      "60, மூன்றில் ஒரு பங்கு",
+      "40, 500"
+    ],
+    "a": 0
+  },
+  {
+    "id": 76,
+    "q": "ஒரு மாநிலத்தின் சட்டப்பேரவையில் 450 உறுப்பினர்கள் இருப்பார்களானால், அம்மாநில சட்டமேலவையில் இருக்க வேண்டிய அதிகபட்ச உறுப்பினர்களின் எண்ணிக்கை",
+    "o": [
+      "225",
+      "226",
+      "150",
+      "450"
+    ],
+    "a": 2
+  },
+  {
+    "id": 77,
+    "q": "அரசியலமைப்புச் சட்டப்படி, ஒரு மாநிலத்தின் சட்டப்பேரவையில் இருக்க வேண்டிய அதிகபட்ச உறுப்பினர்களின் எண்ணிக்கை",
+    "o": [
+      "234",
+      "500",
+      "545",
+      "250"
+    ],
+    "a": 1
+  },
+  {
+    "id": 78,
+    "q": "கீழ்க்கண்டவற்றில் எது தவறான கூற்று?",
+    "o": [
+      "மாநிலத்தின் சட்டமன்றம், அரசியலமைப்பைத் திருத்தும் சில நேர்வுகளில் பங்கெடுக்கிறது.",
+      "உயர்நீதிமன்றம், வழக்குகள் பற்றிய பதிவேடுகளின் ஆதாரச் சான்றாக உள்ள பதிவுறு நீதிமன்றமாக விளங்குகிறது.",
+      "சட்டங்களை நடைமுறைப்படுத்துவது அமைச்சரவையின் பணியாகும்.",
+      "உயர் நீதிமன்றம், அமைச்சரவையின் மீது கட்டுப்பாட்டினைச் செலுத்துகிறது."
+    ],
+    "a": 3
+  },
+  {
+    "id": 79,
+    "q": "கீழ்க்கண்ட கூற்றுகளை ஆராய்க:\ni. அங்கீகரிக்கப்படாத கட்சியின் வேட்பாளர்கள் சுயேட்சை வேட்பாளர்கள் என அழைக்கப்படுகின்றனர்.\nii. சட்டமன்ற அனுமதி இல்லாமல் மாநில அரசு வரி விதிக்க இயலாது.\niii. மாநிலத்தின் நிதியைக் கட்டுப்படுத்தும் அமைப்பு உயர் நீதிமன்றம்.",
+    "o": [
+      "ii சரி, மற்றவை தவறு",
+      "i தவிர அனைத்தும் சரி",
+      "அனைத்தும் தவறு",
+      "iii தவறு, i, ii சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 80,
+    "q": "தமிழ்நாட்டின் ஆளுநர் (கையேட்டின்படி)",
+    "o": [
+      "திரு. பன்வாரிலால் புரோகித்",
+      "திரு. R.N. ரவி",
+      "திரு. ராம்நாத் கோவிந்த்",
+      "திரு. வெங்கையா நாயுடு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 81,
+    "q": "தமிழ்நாட்டின் முதலமைச்சர்",
+    "o": [
+      "திரு. மு.க. ஸ்டாலின்",
+      "திரு. உதயநிதி ஸ்டாலின்",
+      "திரு. K. பழனிச்சாமி",
+      "திரு. ஓ. பன்னீர் செல்வம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 82,
+    "q": "சென்னை உயர் நீதிமன்றத்தின் தலைமை நீதிபதி (கையேட்டின்படி 2021)",
+    "o": [
+      "திருமதி. மீனா குமாரி",
+      "திரு. கிருபாகரன்",
+      "திரு. S.A. பாப்டே",
+      "திரு. சஞ்சீப் பானர்ஜி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 83,
+    "q": "தமிழ்நாட்டின் சபாநாயகர்",
+    "o": [
+      "திரு. மு. அப்பாவு",
+      "திரு. D. ஜெயக்குமார்",
+      "திரு. ப. தனபால்",
+      "திரு. அன்பில் மகேஷ் பொய்யாமொழி"
+    ],
+    "a": 0
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "7th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 7 & 8 - குடிமையியல் - பாடம் 1: மாநில அரசு', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_T2_Civics_Lesson1_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>
