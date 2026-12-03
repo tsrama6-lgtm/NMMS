@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS 8-ஆம் வகுப்பு வரலாறு - பாடம் 1: ஐரோப்பியர்கள் வருகை</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏛️ NMMS 8th சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social8.html" class="icon-btn" style="text-decoration:none;" title="அனைத்து பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 8 • வரலாறு • அலகு 1</span>
+    <h1>1. ஐரோப்பியர்கள் வருகை</h1>
+    <p class="subtitle">மொத்தம் 112 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (மாதிரித் தேர்வு)</option>
+          <option value="112">அனைத்து 112 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 112)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+      <div id="cloudSyncStatus" style="display:none; font-size:0.85rem; font-weight:700; margin-bottom:12px; padding:8px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 8 • வரலாறு • பாடம் 1: ஐரோப்பியர்கள் வருகை";
+const LESSON_SHORT = "8-ஆம் வகுப்பு வரலாறு - பாடம் 1: ஐரோப்பியர்கள் வருகை";
+const STORAGE_KEY = "nmms_8hist_u1_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "இந்தியாவின் செல்வ வளத்தை ஐரோப்பியர் ________ குறிப்புகள் மூலம் அறிந்தனர்.",
+    "o": [
+      "யுவான்சுவாங்",
+      "மார்க்கோபோலோ",
+      "மெகஸ்தனிஸ்",
+      "இபன் பதுதா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 2,
+    "q": "ஆனந்தரங்கம் குறிப்புகள் மூலம் அறிவது ________.",
+    "o": [
+      "இந்திய - அரேபியா உறவு முறை",
+      "இந்திய - சீனா உறவு முறை",
+      "இந்திய - பிரெஞ்சு உறவு முறை",
+      "இந்திய - ஐரோப்பிய உறவு முறை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 3,
+    "q": "பின்வருவனவற்றுள் எவை எழுதப்பட்ட ஆதாரங்கள் அல்ல?",
+    "o": [
+      "சுயசரிதைகள்",
+      "இலக்கியங்கள்",
+      "நாட்குறிப்புகள்",
+      "சிற்பங்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 4,
+    "q": "ஆசியாவிலேயே மிகப்பெரிய ஆவணக் காப்பகம் ________-ல் உள்ளது.",
+    "o": [
+      "புதுடெல்லி",
+      "சென்னை",
+      "சீனா",
+      "ரஷ்யா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 5,
+    "q": "பொருத்துக:\ni. ஆனந்தரங்கம் - a. இந்திய ஆவணக் காப்பகத்தின் தந்தை\nii. ஜார்ஜ் வில்லியம் பாரஸ்ட் - b. சென்னை நாட்குறிப்புப் பதிவுகள்\niii. டாட்வெல் - c. தமிழ்நாடு ஆவணக் காப்பகம்\niv. சென்னைப் பதிப்பாசனம் - d. மொழிபெயர்ப்பாளர்",
+    "o": [
+      "i-d, ii-c, iii-b, iv-a",
+      "i-d, ii-a, iii-b, iv-c",
+      "i-d, ii-a, iii-c, iv-b",
+      "i-d, ii-c, iii-a, iv-b"
+    ],
+    "a": 1
+  },
+  {
+    "id": 6,
+    "q": "கூற்று: நமது கலாச்சாரத்தைப் பாதுகாப்பவை அருங்காட்சியகங்கள்.\nகாரணம்: சமய, கலாச்சார, வரலாற்று மதிப்புமிக்க பொருட்கள் அருங்காட்சியகத்தில் பாதுகாக்கப்படுகின்றன.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்று காரணம் இரண்டுமே சரி",
+      "கூற்று காரணம் இரண்டுமே தவறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 7,
+    "q": "டெல்லி அருங்காட்சியகம் நிறுவப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1948",
+      "1949",
+      "1950",
+      "1951"
+    ],
+    "a": 1
+  },
+  {
+    "id": 8,
+    "q": "நிர்வாக வரலாற்றை அறிய உதவுபவை ________.",
+    "o": [
+      "நாணயங்கள்",
+      "சிற்பங்கள்",
+      "கோவில்கள்",
+      "உடைகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 9,
+    "q": "1938 இல் ரிசர்வ் வங்கி வெளியிட்ட 5 ரூபாய் நோட்டில் யாருடைய உருவம் இடம்பெற்றிருந்தது?",
+    "o": [
+      "தேசியச் சின்னம்",
+      "ஏழாம் எட்வர்டு",
+      "மகாத்மா காந்தியடிகள்",
+      "ஆறாம் ஜார்ஜ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 10,
+    "q": "கூற்று: போர்ச்சுக்கீசிய இளவரசர், மாலுமி ஹென்றி என அழைக்கப்பட்டார்.\nகாரணம்: ஏனெனில் அவர் மாலுமியாகப் பணியாற்றினார்.",
+    "o": [
+      "கூற்று, காரணம் இரண்டும் சரி",
+      "கூற்று, காரணம் இரண்டும் தவறு",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 11,
+    "q": "1487 இல் தென்னாப்பிரிக்காவின் தெற்கு முனையை வந்தடைந்தவர் ________ ஆவார்.",
+    "o": [
+      "பார்த்தலோமியோ டயஸ்",
+      "வாஸ்கோடகாமா",
+      "சாமரின்",
+      "காப்ரல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 12,
+    "q": "போர்ச்சுக்கீசியரின் முதல் தலைநகரம் ________.",
+    "o": [
+      "கண்ணனூர்",
+      "கொச்சின்",
+      "கோவா",
+      "பழவேற்காடு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 13,
+    "q": "முதல் போர்ச்சுக்கீசிய ஆளுநர் ________.",
+    "o": [
+      "பிரான்சிஸ்கோ டி அல்மெய்டா",
+      "அல்போன்சோ டி அல்புகர்க்",
+      "நினோ-டி-குன்கா",
+      "நிக்கோலஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 14,
+    "q": "இந்திய மருத்துவத் தாவரங்கள் என்னும் நூல் வெளியிடப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1556",
+      "1563",
+      "1602",
+      "1560"
+    ],
+    "a": 1
+  },
+  {
+    "id": 15,
+    "q": "நினோ டி குன்கா போர்ச்சுகீசியத் தலைநகரை ________-லிருந்து ________-க்கு மாற்றினார்.",
+    "o": [
+      "கொச்சி, கோவா",
+      "கோவா, கொச்சி",
+      "கோவா, டெல்லி",
+      "கொச்சி, டெல்லி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 16,
+    "q": "பின்வரும் வரலாற்று நிகழ்வுகளைக் கால வரிசைப்படி (ஏறுவரிசைப்படி) அமைத்தால், சரியான வரிசை எது?\n(1) பெடரா போர்\n(2) நெதர்லாந்து கிழக்கிந்தியக் கம்பெனி தொடக்கம்\n(3) அம்பாய்னா படுகொலை\n(4) வாஸ்கோடகாமா கள்ளிக்கோட்டையை வந்தடைந்தார்",
+    "o": [
+      "1, 2, 3, 4",
+      "4, 3, 2, 1",
+      "4, 2, 3, 1",
+      "4, 2, 1, 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 17,
+    "q": "டச்சுக்காரர்களால் வர்த்தகம் செய்யப்படாத பொருட்கள் எது?",
+    "o": [
+      "அபினி",
+      "பருத்தி",
+      "பட்டு",
+      "மிளகாய்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 18,
+    "q": "கெல்டிரியா கோட்டை ________-இன் அதிகார மையமாக இருந்தது.",
+    "o": [
+      "டச்சுக்காரர்",
+      "போர்ச்சுக்கீசியர்",
+      "ஆங்கிலேயர்",
+      "டேனியர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 19,
+    "q": "சர் தாமஸ் ரோவை இந்தியாவிற்கு அனுப்பியவர் ________.",
+    "o": [
+      "இராணி எலிசபெத்",
+      "மன்னர் ஜேம்ஸ்",
+      "ஜார்ஜ்",
+      "வில்லியம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 20,
+    "q": "பொருந்தாததைக் கண்டறிக:",
+    "o": [
+      "ஆக்ரா",
+      "அகமதாபாத்",
+      "புரோச்",
+      "பழவேற்காடு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 21,
+    "q": "பொருந்தாததைக் கண்டறிக:",
+    "o": [
+      "பம்பாய்",
+      "சௌல்",
+      "பசீன்",
+      "கடலூர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 22,
+    "q": "பொருந்தாததைக் கண்டறிக:",
+    "o": [
+      "சூரத்",
+      "பரங்கிப்பேட்டை",
+      "பாண்டிச்சேரி",
+      "காரைக்கால்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 23,
+    "q": "பொருந்தாததைக் கண்டறிக:",
+    "o": [
+      "கால்பர்ட்",
+      "சீகன் பால்கு",
+      "பிரான்காய்ஸ் கரோன்",
+      "மார்காரா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 24,
+    "q": "தவறான இணையைக் கண்டறி:",
+    "o": [
+      "புனித ஜார்ஜ் கோட்டை - சென்னை",
+      "புனித பிரான்சிஸ் ஆலயம் - கொச்சி",
+      "புனித வில்லியம் கோட்டை - சுதாநுதி",
+      "டேனியர்களின் தலைநகர் - தரங்கம்பாடி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 25,
+    "q": "சரியான இணையைத் தேர்ந்தெடு:",
+    "o": [
+      "பிளாசிப் போர் - 1764",
+      "பக்சார் போர் - 1757",
+      "டேனிஷ் கிழக்கிந்தியக் கம்பெனி - கால்பர்ட்",
+      "சுதாநுதி வர்த்தக மையம் - ஜாப் சார்னாக்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 26,
+    "q": "கோல்கொண்டா அரசின் துறைமுகம் ________.",
+    "o": [
+      "சென்னை",
+      "விசாகப்பட்டினம்",
+      "மசூலிப்பட்டினம்",
+      "கொச்சி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 27,
+    "q": "சென்னப்ப நாயக்கரிடமிருந்து மெட்ராஸைக் குத்தகையாகப் பெற்றவர் ________.",
+    "o": [
+      "பிரான்சிஸ் டே",
+      "ரிப்பன்",
+      "சார்லஸ்",
+      "ஜார்ஜ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 28,
+    "q": "இங்கிலாந்து மன்னர் இரண்டாம் சார்லஸ், போர்ச்சுகீசிய மன்னரிடமிருந்து திருமணச் சீராகப் பெற்ற பகுதி ________.",
+    "o": [
+      "சென்னை",
+      "பம்பாய்",
+      "கொல்கத்தா",
+      "டெல்லி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 29,
+    "q": "வங்காளத்தின் முகலாய ஆளுநர் ________.",
+    "o": [
+      "டியூப்ளே",
+      "மார்ட்டின்",
+      "செயிஸ்டகான்",
+      "அப்சல் கான்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 30,
+    "q": "கூற்று 1: மூன்று கர்நாடகப் போர்கள் பிரெஞ்சுக்காரர்களுக்கும், டச்சுக்காரர்களுக்கும் இடையே நடைபெற்றன.\nகூற்று 2: கர்நாடகப் போர்கள் பிரான்ஸை நலிவடையச் செய்தன.",
+    "o": [
+      "கூற்று 1 சரி, 2 தவறு",
+      "கூற்று 1 தவறு, 2 சரி",
+      "கூற்று 1 மற்றும் 2 சரி",
+      "கூற்று 1 மற்றும் 2 தவறு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 31,
+    "q": "________-ல் ________ கிழக்கிந்தியக் கம்பெனியை நிறுவியவர் ஜோதன்பர்க்.",
+    "o": [
+      "1731, சுவீடன்",
+      "1731, டச்சு",
+      "1713, டச்சு",
+      "1700, சுவீடன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 32,
+    "q": "பொருத்துக:\n1) அச்சுக் கூடம் - A. டியூப்ளே\n2) பதினான்காம் லூயியின் அமைச்சர் - B. பிரான்காய்ஸ் மார்ட்டின்\n3) செயின்ட் லூயிஸ் கோட்டை - C. சீகன் பால்கு\n4) பிரெஞ்சுக் கிழக்கிந்தியக் கம்பெனி ஆளுநர் - D. கால்பர்ட்",
+    "o": [
+      "1-C, 2-D, 3-A, 4-B",
+      "1-C, 2-D, 3-B, 4-A",
+      "1-C, 2-A, 3-D, 4-B",
+      "1-D, 2-C, 3-B, 4-A"
+    ],
+    "a": 1
+  },
+  {
+    "id": 33,
+    "q": "இந்தியாவில் போர்ச்சுகீசிய ஆதிக்கத்திற்கு அடித்தளம் அமைத்தவர் யார்?",
+    "o": [
+      "வாஸ்கோடகாமா",
+      "பார்த்தலோமியோ டயஸ்",
+      "அல்போன்சோ-டி-அல்புகர்க்",
+      "அல்மெய்டா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 34,
+    "q": "பின்வரும் ஐரோப்பிய நாடுகளுள் இந்தியாவுக்குக் கடல் வழியைக் கண்டுபிடித்ததில் முதன்மையாக இருந்த நாடு எது?",
+    "o": [
+      "நெதர்லாந்து (டச்சு)",
+      "போர்ச்சுகல்",
+      "பிரான்ஸ்",
+      "பிரிட்டன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 35,
+    "q": "1453 ஆம் ஆண்டு கான்ஸ்டாண்டிநோபிள் யாரால் கைப்பற்றப்பட்டது?",
+    "o": [
+      "பிரான்ஸ்",
+      "துருக்கி",
+      "நெதர்லாந்து (டச்சு)",
+      "பிரிட்டன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 36,
+    "q": "சர் வில்லியம் ஹாக்கின்ஸ் ________ நாட்டைச் சேர்ந்தவர்.",
+    "o": [
+      "போர்ச்சுக்கல்",
+      "ஸ்பெயின்",
+      "இங்கிலாந்து",
+      "பிரான்ஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 37,
+    "q": "இந்தியாவில் ஆங்கிலேயர்கள் கட்டிய முதல் கோட்டை ________.",
+    "o": [
+      "வில்லியம் கோட்டை",
+      "செயின்ட் ஜார்ஜ் கோட்டை",
+      "ஆக்ரா கோட்டை",
+      "டேவிட் கோட்டை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 38,
+    "q": "பின்வரும் ஐரோப்பிய நாட்டினருள் வியாபாரத்திற்காக இந்தியாவிற்கு வருகை தந்த கடைசி ஐரோப்பிய நாட்டினர் ________.",
+    "o": [
+      "ஆங்கிலேயர்கள்",
+      "பிரெஞ்சுக்காரர்கள்",
+      "டேனியர்கள்",
+      "போர்த்துக்கீசியர்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 39,
+    "q": "தமிழ்நாடு கடற்கரையோரத்தில் உள்ள தரங்கம்பாடி ________ வர்த்தக மையமாக இருந்தது.",
+    "o": [
+      "போர்ச்சுக்கீசியர்கள்",
+      "ஆங்கிலேயர்கள்",
+      "பிரெஞ்சுக்காரர்கள்",
+      "டேனியர்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 40,
+    "q": "இந்தியாவின் தேசிய ஆவணக்காப்பகம் (NAI) ________-ல் அமைந்துள்ளது.",
+    "o": [
+      "புதுடெல்லி",
+      "கல்கத்தா",
+      "சென்னை",
+      "மும்பை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 41,
+    "q": "கூற்று: போர்ச்சுகீசிய மாலுமி பார்த்தலோமியோ டயஸ், இரண்டாம் ஜான் என்பவரால் ஆதரிக்கப்பட்டார்.\nகாரணம்: போர்ச்சுகீசியர்கள் இந்தியாவிற்குக் கடல் வழி காண்பதில் ஆர்வமுடையவர்கள்.",
+    "o": [
+      "கூற்றும், காரணமும் தவறு",
+      "கூற்றும், காரணமும் சரி",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 42,
+    "q": "இந்தியாவில் அச்சு இயந்திரம் ________-ல் ________ அரசால் ________ எனும் இடத்தில் நிறுவப்பட்டது.",
+    "o": [
+      "1556, போர்ச்சுக்கீசிய, கோவா",
+      "1556, டேனிய, டெல்லி",
+      "1565, டச்சு, பழவேற்காடு",
+      "1556, போர்ச்சுக்கீசிய, டையூ"
+    ],
+    "a": 0
+  },
+  {
+    "id": 43,
+    "q": "கூற்று: 1608-ல் ஜஹாங்கீர் அவைக்கு, வர்த்தக அனுமதி கோரி வில்லியம் ஹாக்கின்ஸ் வந்தார். ஆனால், ஜஹாங்கீர் அதை நிராகரித்தார்.\nகாரணம்:",
+    "o": [
+      "ஆங்கிலேயர் மீது வெறுப்பு",
+      "போர்ச்சுக்கீசிய தலையீடு",
+      "ஆங்கிலேயர் மீது அச்சம்",
+      "பணிவற்ற அணுகுமுறையால்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 44,
+    "q": "பதினான்காம் லூயியின் அமைச்சரான கால்பர்ட் என்பவரால் ________ ஆண்டு ________ கிழக்கிந்தியக் கம்பெனி உருவாக்கப்பட்டது.",
+    "o": [
+      "1664, டச்சு",
+      "1664, ஆங்கில",
+      "1646, பிரெஞ்சு",
+      "1664, பிரெஞ்சு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 45,
+    "q": "டேனிஷ் கிழக்கிந்தியக் கம்பெனியை உருவாக்கியவர் ________.",
+    "o": [
+      "நான்காம் கிரிஸ்டியன்",
+      "சீகன் பால்கு",
+      "தாமஸ்",
+      "பெட்ரோ காப்ரல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 46,
+    "q": "தவறான இணையைக் கண்டறிக:",
+    "o": [
+      "பிரான்சிஸ் டே - டென்மார்க்",
+      "பெட்ரோ காப்ரல் - போர்ச்சுகல்",
+      "ஹாக்கின்ஸ் - இங்கிலாந்து",
+      "கால்பர்ட் - பிரான்ஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 47,
+    "q": "பொருத்துக:\ni. டச்சுக்காரர்கள் - 1. 1664\nii. ஆங்கிலேயர்கள் - 2. 1602\niii. டேனியர்கள் - 3. 1600\niv. பிரெஞ்சுக்காரர்கள் - 4. 1616",
+    "o": [
+      "i-1, ii-2, iii-4, iv-3",
+      "i-2, ii-3, iii-1, iv-4",
+      "i-2, ii-3, iii-4, iv-1",
+      "i-2, ii-1, iii-4, iv-3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 48,
+    "q": "ஐரோப்பியர்களின் வருகை இந்திய வரலாற்றில் ________ காலத்தைச் சார்ந்தது.",
+    "o": [
+      "பண்டைய காலம்",
+      "இடைக்காலம்",
+      "நவீன காலம்",
+      "சமகாலம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 49,
+    "q": "இந்தியாவின் நவீன கால வரலாறு ________-ம் நூற்றாண்டில் தொடங்குகிறது.",
+    "o": [
+      "கி.பி. 14-ஆம்",
+      "கி.பி. 18-ஆம்",
+      "கி.பி. 20-ஆம்",
+      "கி.பி. 16-ஆம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 50,
+    "q": "வரலாறு ________ அடிப்படையாகக் கொண்டு எழுதப்படுகிறது.",
+    "o": [
+      "காலத்தை",
+      "புத்தகத்தை",
+      "ஆதாரங்களை",
+      "வரலாற்றாசிரியரை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 51,
+    "q": "________ இந்திய வரலாறு எழுதும் முறையில் மாற்றத்தை ஏற்படுத்தினர்.",
+    "o": [
+      "பாரசீகர்கள்",
+      "ஆங்கிலேயர்கள்",
+      "கிரேக்கர்கள்",
+      "டேனியர்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 52,
+    "q": "இந்தியாவின் நிருவாகப் பதிவுகள் பாதுகாக்கப்படும் இடம் ________.",
+    "o": [
+      "அருங்காட்சியகம்",
+      "புனித ஜார்ஜ் கோட்டை",
+      "ஆவணக் காப்பகம்",
+      "ஆட்சியர் அலுவலகம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 53,
+    "q": "பொருந்தாததைக் கண்டுபிடி:",
+    "o": [
+      "இலக்கியம்",
+      "சுயசரிதை",
+      "அரசு ஆவணம்",
+      "நாணயம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 54,
+    "q": "பொருந்தாததைக் கண்டுபிடி:",
+    "o": [
+      "ஓவியங்கள்",
+      "கோட்டைகள்",
+      "நாட்குறிப்பு",
+      "சிலைகள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 55,
+    "q": "பொருந்தாததைக் கண்டுபிடி:",
+    "o": [
+      "டேனியர்",
+      "இத்தாலியர்",
+      "ஆங்கிலேயர்",
+      "பிரெஞ்சுக்காரர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 56,
+    "q": "சென்னை நாட்குறிப்புப் பதிவை வெளியிட்டவர் ________.",
+    "o": [
+      "டாட்வெல்",
+      "ஜார்ஜ்",
+      "ஆனந்த ரங்கம்",
+      "சென்னப்ப நாயக்கர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 57,
+    "q": "நிகழ்வுகளை வரிசைப்படுத்துக:\na) தாமஸ் பெஸ்ட் போர்ச்சுகீசியக் கடற்படையைத் தோற்கடித்தார்.\nb) ராணி எலிசபெத் வணிக அனுமதி பட்டயம் வழங்கினார்.\nc) ஜஹாங்கீர் கி.பி 1613-ல் சூரத்தில் வணிகம் செய்ய அனுமதி வழங்கினார்.\nd) ஜஹாங்கீரிடம் மாலுமி வில்லியம் ஹாக்கின்ஸ் அனுமதி கோரினார். ஆனால், அனுமதி கிடைக்கவில்லை.",
+    "o": [
+      "a-c-b-d",
+      "b-d-a-c",
+      "b-d-c-a",
+      "b-a-d-c"
+    ],
+    "a": 1
+  },
+  {
+    "id": 58,
+    "q": "தமிழ்நாடு ஆவணக் காப்பகம் ________ என்றும் அழைக்கப்படுகிறது.",
+    "o": [
+      "இந்திய ஆவணக் காப்பகம்",
+      "தமிழ்க் காப்பகம்",
+      "சென்னை பதிப்பாசனம் (பதிவாளர் அலுவலகம்)",
+      "தலைமைச் செயலகம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 59,
+    "q": "பொருத்துக:\ni. ஆங்கிலேயரின் முதல் வணிக மையம் - 1. ஜமீன்தாரி உரிமை\nii. மெட்ராஸ் - 2. மசூலிப்பட்டினம்\niii. பம்பாய் - 3. குத்தகை\niv. கல்கத்தா - 4. திருமண சீர்",
+    "o": [
+      "i-2, ii-3, iii-4, iv-1",
+      "i-2, ii-4, iii-3, iv-1",
+      "i-2, ii-3, iii-1, iv-4",
+      "i-2, ii-1, iii-3, iv-4"
+    ],
+    "a": 0
+  },
+  {
+    "id": 60,
+    "q": "நவீன இந்தியாவின் முதன்மை ஆதாரங்கள் ________ மற்றும் ________.",
+    "o": [
+      "ஓவியங்கள், கோட்டைகள்",
+      "ஓவியங்கள், சிலைகள்",
+      "சிலைகள், கோட்டைகள்",
+      "சிலைகள், நாணயங்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 61,
+    "q": "தமிழ் வரலாற்றுக் குறிப்பு ஆவணங்களில் முக்கியமாக இருக்க வேண்டிய பெயர் ________.",
+    "o": [
+      "ஆனந்த ரங்கம்",
+      "டாட்வெல்",
+      "ஜார்ஜ்",
+      "அல்புகர்க்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 62,
+    "q": "தமிழ்நாடு ஆவணக் காப்பகத்தின் பெரும்பாலான ஆவணங்கள் ________ மொழியில் உள்ளன.",
+    "o": [
+      "தமிழ்",
+      "ஆங்கிலம்",
+      "இந்தி",
+      "உருது"
+    ],
+    "a": 1
+  },
+  {
+    "id": 63,
+    "q": "கூற்று 1: தமிழ்நாடு ஆவணக் காப்பகத்தில் 1642 ஆம் ஆண்டு டச்சுப் பதிவுகளின் தொகுப்புகள் உள்ளன.\nகூற்று 2: இப்பதிவுகள் கொச்சி மற்றும் சோழமண்டலக் கடற்கரையிலுள்ள இடங்களுடன் தொடர்புடையன.",
+    "o": [
+      "கூற்று 1, 2-ம் சரி",
+      "கூற்று 1, 2-ம் தவறு",
+      "கூற்று 1 சரி, 2 தவறு",
+      "கூற்று 1 தவறு, 2 சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 64,
+    "q": "தமிழ்நாடு ஆவணக் காப்பகத்தோடு தொடர்புடைய கூற்றுகளில் எது தவறானது?",
+    "o": [
+      "தென்னிந்தியாவின் மிகப்பழமையான பெரிய ஆவணக் காப்பகம்",
+      "டச்சுப் பதிவுகளின் தொகுப்புகள் - 1642",
+      "டேனிஷ் பதிவுகள் 1687 முதல் 1845 காலப்பகுதி வரை",
+      "கொச்சி மற்றும் சோழமண்டலப் பதிவுகள் 1657 முதல் 1845 காலப்பகுதி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 65,
+    "q": "பொருத்துக:\ni. புனித டேவிட் கோட்டை - 1. பிரெஞ்சுக்காரர்கள்\nii. கெல்டிரியா கோட்டை - 2. டேனியர்கள்\niii. தரங்கம்பாடி - 3. டச்சுக்காரர்கள்\niv. செயின்ட் லூயிஸ் கோட்டை - 4. ஆங்கிலேயர்கள்",
+    "o": [
+      "i-4, ii-3, iii-2, iv-1",
+      "i-4, ii-3, iii-1, iv-2",
+      "i-4, ii-2, iii-3, iv-1",
+      "i-4, ii-1, iii-2, iv-3"
+    ],
+    "a": 0
+  },
+  {
+    "id": 66,
+    "q": "1500-ஆம் ஆண்டு கள்ளிக்கோட்டைக்கு வந்த இரண்டாவது போர்ச்சுக்கீசிய மாலுமி ________.",
+    "o": [
+      "வாஸ்கோடகாமா",
+      "பெட்ரோ அல்வாரிஸ் காப்ரல்",
+      "சாமரின்",
+      "பார்த்தலோமியோ டயஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 67,
+    "q": "போர்ச்சுகீசியரின் முதல் தலைநகர் ________.",
+    "o": [
+      "கோவா",
+      "டையூ",
+      "கொச்சின்",
+      "டாமன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 68,
+    "q": "டச்சுக்காரர்களின் ஆரம்ப காலத் தலைநகர் ________.",
+    "o": [
+      "பழவேற்காடு",
+      "நாகப்பட்டினம்",
+      "சூரத்",
+      "பாட்னா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 69,
+    "q": "டச்சுக்காரர்கள் தங்கள் தலைநகரை 1690 இல் ________-லிருந்து ________-க்கு மாற்றினர்.",
+    "o": [
+      "பழவேற்காடு, சூரத்",
+      "பழவேற்காடு, நாகப்பட்டினம்",
+      "நாகப்பட்டினம், பழவேற்காடு",
+      "சூரத், பாட்னா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 70,
+    "q": "கூற்று: அல்மெய்டா பின்பற்றிய கொள்கை நீலநீர்க் கொள்கை என அழைக்கப்பட்டது.\nகாரணம்: இந்தியாவில் அவர் போர்ச்சுகீசியக் கப்பற்படையைப் பலப்படுத்தினார்.",
+    "o": [
+      "கூற்றும், காரணமும் சரி",
+      "கூற்றும், காரணமும் தவறு",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 71,
+    "q": "அல்மெய்டாவின் மகன் கொல்லப்பட்ட போர் நடைபெற்ற இடம் ________.",
+    "o": [
+      "கண்ணனூர்",
+      "சாவல்",
+      "சூரத்",
+      "சின்சுரா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 72,
+    "q": "1515 இல் பாரசீக வளைகுடாவிலுள்ள ஆர்மஸ் துறைமுகப் பகுதியில் போர்ச்சுக்கீசிய அதிகாரத்தை விரிவுபடுத்தியவர் ________.",
+    "o": [
+      "அல்மெய்டா",
+      "அல்புகர்க்",
+      "நினோ-டி-குன்கா",
+      "காப்ரல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 73,
+    "q": "1534-ல் குஜராத் பகதூர்ஷாவிடமிருந்து பசீன் பகுதியைக் கைப்பற்றியவர் ________.",
+    "o": [
+      "அல்மெய்டா",
+      "அல்புகர்க்",
+      "நினோ-டி-குன்கா",
+      "காப்ரல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 74,
+    "q": "கத்தோலிக்கக் கிறிஸ்தவம் இந்தியாவின் கிழக்கு, மேற்குக் கடற்கரையோரப் பகுதிகளில் பரவக் காரணம் ________.",
+    "o": [
+      "போர்ச்சுகீசியரின் செல்வாக்கு",
+      "ஆங்கிலேயச் செல்வாக்கு",
+      "டச்சுக்காரரின் செல்வாக்கு",
+      "டேனியர் செல்வாக்கு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 75,
+    "q": "தவறான இணையைக் காண்:",
+    "o": [
+      "அம்பாய்னா படுகொலை - 1623",
+      "பெடரா போர் - 1795",
+      "வாஸ்கோடகாமா இறப்பு - 1524",
+      "போர்ச்சுகீசியக் கடற்படை மேலாண்மை - 1509"
+    ],
+    "a": 1
+  },
+  {
+    "id": 76,
+    "q": "கீழ்க்கண்ட டச்சுக்காரர்கள் கைப்பற்றிய கோட்டைகளுள் பொருந்தாதது எது?",
+    "o": [
+      "கடலூர்",
+      "பரங்கிப்பேட்டை",
+      "நாகப்பட்டினம்",
+      "வேலூர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 77,
+    "q": "கூற்று 1: 1760 இல் பெடரா போர், டச்சுக்காரர்கள் மற்றும் ஆங்கிலேயரிடையே நடைபெற்றது.\nகூற்று 2: 1623-ல் டச்சுக்காரர்கள் அம்பாய்னாவில் ஆங்கிலேய வியாபாரிகளைக் கொன்றனர்.",
+    "o": [
+      "1, 2 சரி",
+      "1 தவறு, 2 சரி",
+      "1, 2 தவறு",
+      "1 சரி, 2 தவறு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 78,
+    "q": "பழவேற்காட்டிலிருந்து ________ மேற்கத்திய நாடுகளுக்கு ஏற்றுமதியானது.",
+    "o": [
+      "பழங்கள்",
+      "வைரங்கள்",
+      "துணிகள்",
+      "கருமிளகு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 79,
+    "q": "இலண்டன் வர்த்தக நிறுவனத்திற்கு இராணி எலிசபெத் அனுமதி பட்டயம் வழங்கிய நாள் ________.",
+    "o": [
+      "31.12.1600",
+      "1.1.1600",
+      "12.12.1600",
+      "16.12.1600"
+    ],
+    "a": 0
+  },
+  {
+    "id": 80,
+    "q": "இலண்டன் வர்த்தக நிறுவனம் ________ கவர்னர், ________ இயக்குநர் கொண்டது.",
+    "o": [
+      "1, 20",
+      "1, 24",
+      "1, 23",
+      "1, 30"
+    ],
+    "a": 1
+  },
+  {
+    "id": 81,
+    "q": "கூற்று A: ஜஹாங்கீர் 1613 இல் சூரத்தில் ஆங்கில வர்த்தக மையத்திற்கு அனுமதியளித்தார்.\nகாரணம் R: ஆங்கிலத் தளபதி தாமஸ் பெஸ்ட், போர்ச்சுக்கீசிய கடற்படையைத் தோற்கடித்தார்.",
+    "o": [
+      "A, R சரி",
+      "A, R தவறு",
+      "A சரி, R தவறு",
+      "A தவறு, R சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 82,
+    "q": "1614 இல் கேப்டன் நிக்கோலஸ் டவுண்டன் ________-ஐ வென்றார்.",
+    "o": [
+      "டேனியர்",
+      "பிரெஞ்சுக்காரர்",
+      "போர்ச்சுகீசியர்",
+      "டச்சுக்காரர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 83,
+    "q": "ஆங்கிலேயரின் முதல் வர்த்தக மையம் ________.",
+    "o": [
+      "சூரத்",
+      "மசூலிப்பட்டினம்",
+      "அகமதாபாத்",
+      "சென்னை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 84,
+    "q": "ஆங்கிலேயரின் முதல் கோட்டை மற்றும் கிழக்குப் பகுதி தலைமையிடம் எது?",
+    "o": [
+      "புனித ஜார்ஜ் கோட்டை",
+      "வில்லியம் கோட்டை",
+      "கெல்டிரியா கோட்டை",
+      "புனித டேவிட் கோட்டை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 85,
+    "q": "1690 இல் ஜாப் சார்னாக் ________ என்னுமிடத்தில் வர்த்தக மையம் நிறுவினார்.",
+    "o": [
+      "கோவிந்தபூர்",
+      "சுதாநுதி",
+      "காளிகட்டம்",
+      "புரோச்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 86,
+    "q": "________ ஆம் ஆண்டிற்குப் பிறகு இந்தியா, ஆங்கிலக் கிழக்கிந்தியக் கம்பெனியின் ஆட்சியிலிருந்து ஆங்கில அரசின் நேரடிக் கட்டுப்பாட்டின் கீழ் வந்தது.",
+    "o": [
+      "1857",
+      "1858",
+      "1885",
+      "1947"
+    ],
+    "a": 1
+  },
+  {
+    "id": 87,
+    "q": "________ திருமணத்தில் பம்பாய், திருமணச் சீராகக் கிடைத்தது.",
+    "o": [
+      "இங்கிலாந்து மன்னர் இரண்டாம் சார்லஸ் - போர்ச்சுகீசிய இளவரசி காதரின்",
+      "போர்ச்சுகீசிய மன்னர் இரண்டாம் சார்லஸ் - இங்கிலாந்து இளவரசி காதரின்",
+      "இங்கிலாந்து இளவரசி காதரின் - போர்ச்சுகீசிய மன்னர் எட்வர்டு",
+      "இங்கிலாந்து மன்னர் எட்வர்டு - போர்ச்சுகீசிய இளவரசி காதரின்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 88,
+    "q": "டேனியர்களின் இந்தியத் தலைமையிடம் ________.",
+    "o": [
+      "தரங்கம்பாடி",
+      "செராம்பூர்",
+      "கோவா",
+      "சூரத்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 89,
+    "q": "வியாபாரத்திற்காக இந்தியாவிற்கு வருகைபுரியாத ஐரோப்பிய நாடு ________.",
+    "o": [
+      "இங்கிலாந்து",
+      "டென்மார்க்",
+      "ஜெர்மனி",
+      "நெதர்லாந்து"
+    ],
+    "a": 2
+  },
+  {
+    "id": 90,
+    "q": "முதல் பிரெஞ்சு வணிக மையத்தை ________ என்பவர் ________ நகரில் நிறுவினார்.",
+    "o": [
+      "கரோன், மாஹி",
+      "கரோன், சூரத்",
+      "கால்பர்ட், மாஹி",
+      "கால்பர்ட், பாலசோர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 91,
+    "q": "1669 இல் இரண்டாவது பிரெஞ்சு வணிக மையத்தை ________ என்பவர் ________ நகரில் நிறுவினார்.",
+    "o": [
+      "மார்காரா, மசூலிப்பட்டினம்",
+      "மார்காரா, சூரத்",
+      "டியூப்ளே, பாண்டிச்சேரி",
+      "டியூப்ளே, மசூலிப்பட்டினம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 92,
+    "q": "பாண்டிச்சேரிக் குடியேற்றத்தை நிறுவியவர் ________.",
+    "o": [
+      "டியூப்ளே",
+      "கரோன்",
+      "மார்ட்டின்",
+      "லூயிஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 93,
+    "q": "பாண்டிச்சேரி செயின்ட் லூயிஸ் கோட்டையைக் கட்டியவர் ________.",
+    "o": [
+      "பிரான்காய்ஸ் மார்ட்டின்",
+      "பிரான்காய்ஸ் கரோன்",
+      "மார்காரா",
+      "ஷெர்கான் லோடி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 94,
+    "q": "தவறான இணையைக் கண்டறிக:",
+    "o": [
+      "வங்காளத்தின் முகலாய ஆளுநர் - செயிஸ்டகான்",
+      "சந்திரநாகூர் நகர் நிர்ணயம் - 1673",
+      "ஜோசப் பிராங்காய்ஸ் டியூப்ளே - 1742",
+      "1673 இல் பீஜப்பூர் ஆட்சியாளர் - இப்ராஹிம் லோடி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 95,
+    "q": "டியூப்ளேக்கு முன்பு பாண்டிச்சேரியின் பிரெஞ்சு ஆளுநராக இருந்தவர் ________.",
+    "o": [
+      "டூமாஸ்",
+      "ஷெர்கான் லோடி",
+      "கரோன்",
+      "ஜோதன்பர்க்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 96,
+    "q": "கூற்று A: தூரக்கிழக்கு நாடுகளுடன் வணிகம் செய்ய, ஜோதன்பர்க் சுவீடன் கிழக்கிந்தியக் கம்பெனியை நிறுவினார்.\nகாரணம் R: டச்சு மற்றும் ஆங்கில கிழக்கிந்தியக் கம்பெனியின் வெற்றி இதற்கு ஊக்குவிப்பாக இருந்தது.",
+    "o": [
+      "கூற்று A, R தவறு",
+      "கூற்று A, R-ம் சரி",
+      "கூற்று A சரி, R தவறு",
+      "கூற்று A தவறு, R சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 97,
+    "q": "போர்ச்சுக்கீசிய வணிக மையம் அல்லாதது எது?",
+    "o": [
+      "சால்செட்",
+      "பசீன்",
+      "சூரத்",
+      "சாந்தோம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 98,
+    "q": "டச்சு வணிக மையம் அல்லாதது எது?",
+    "o": [
+      "சின்சுரா",
+      "சௌல்",
+      "காசிம்பஜார்",
+      "பாட்னா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 99,
+    "q": "பிரெஞ்சு வணிக மையம் அல்லாதது எது?",
+    "o": [
+      "சூரத்",
+      "மசூலிப்பட்டினம்",
+      "பாலசோர்",
+      "ஹுக்ளி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 100,
+    "q": "சூரத், காசிம்பஜார், பாலசோர் ஆகியவை ________ மற்றும் ________-ன் வணிக மையங்களாக இருந்தன.",
+    "o": [
+      "டச்சு, பிரெஞ்சு",
+      "டச்சு, டேனிஷ்",
+      "டச்சு, ஆங்கிலேயர்",
+      "பிரெஞ்சு, ஆங்கிலேயர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 101,
+    "q": "போர்ச்சுக்கீசிய அதிகாரம் வீழ்ந்தது ________-ம் நூற்றாண்டு.",
+    "o": [
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "a": 1
+  },
+  {
+    "id": 102,
+    "q": "விலைமதிப்பற்ற வரலாற்றுத் தகவல்களின் பெட்டகமாக விளங்கும் ஆவணக் காப்பகங்கள் ________.",
+    "o": [
+      "லிஸ்பன், கோவா, பாண்டிச்சேரி, சென்னை",
+      "சென்னை, கோவா, கடலூர், பசீன்",
+      "கோவா, டையூ, டாமன், சென்னை",
+      "பாண்டிச்சேரி, காரைக்கால், மாஹி, சென்னை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 103,
+    "q": "தரங்கம்பாடியை டானஸ்பெர்க் என அழைத்தவர் ________.",
+    "o": [
+      "ஆங்கிலேயர்கள்",
+      "டேனியர்கள்",
+      "டச்சுக்காரர்கள்",
+      "பிரெஞ்சுக்காரர்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 104,
+    "q": "சர் தாமஸ் ரோ வணிக மையம் நிறுவாத இடம் எது?",
+    "o": [
+      "ஆக்ரா",
+      "அகமதாபாத்",
+      "புரோச்",
+      "கொச்சின்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 105,
+    "q": "விஜயநகரப் பேரரசுடன் நட்பு பாராட்டியவர் ________.",
+    "o": [
+      "அல்மெய்டா",
+      "அல்புகர்க்",
+      "நினோ-டி-குன்கா",
+      "டியூப்ளே"
+    ],
+    "a": 1
+  },
+  {
+    "id": 106,
+    "q": "நவீன இந்தியாவின் முதல் நாணயம் வெளியிடப்பட்ட ஆண்டு ________.",
+    "o": [
+      "கி.பி. 1862",
+      "கி.பி. 1768",
+      "கி.பி. 1882",
+      "கி.பி. 1885"
+    ],
+    "a": 0
+  },
+  {
+    "id": 107,
+    "q": "கூற்று A: பீஜப்பூர், குஜராத் சுல்தான்கள் எகிப்து மற்றும் துருக்கிச் சுல்தான்களுக்கு ஆதரவளித்தனர்.\nகாரணம் R: இந்தியப் பெருங்கடலில் அரேபிய வர்த்தகத்தைப் போர்ச்சுகீசியர் தகர்க்க முயன்றனர்.",
+    "o": [
+      "கூற்றும், காரணமும் சரி",
+      "கூற்றும், காரணமும் தவறு",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 108,
+    "q": "இந்திய ரிசர்வ் வங்கி நிறுவப்பட்ட ஆண்டு ________. (NMMS-2020-21)",
+    "o": [
+      "1935",
+      "1953",
+      "1947",
+      "1835"
+    ],
+    "a": 0
+  },
+  {
+    "id": 109,
+    "q": "பின்வருவனவற்றுள் சரியான கூற்று / கூற்றுகளைத் தேர்ந்தெடுக்கவும்:\ni. பிரான்சிஸ்கோ-டி-அல்மெய்டா முதல் போர்ச்சுகீசிய ஆளுநர் ஆவார்.\nii. அல்போன்சா-டி-அல்புகர்க், விஜயநகரப் பேரரசுடன் நட்புறவை மேற்கொண்டார்.\niii. கோவா முதலில் போர்த்துகீசியர்களின் தலைநகரமாயிருந்தது. பிறகு கொச்சிக்கு மாற்றம் செய்யப்பட்டது.",
+    "o": [
+      "i மட்டும்",
+      "ii மற்றும் iii மட்டும்",
+      "i மற்றும் ii மட்டும்",
+      "அனைத்தும்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 110,
+    "q": "வியாபாரத்திற்காக இந்தியாவிற்கு வருகைபுரிந்த கடைசி ஐரோப்பிய நாடு ________. (NMMS-2020-21)",
+    "o": [
+      "இங்கிலாந்து",
+      "பிரான்சு",
+      "போர்ச்சுக்கல்",
+      "டென்மார்க்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 111,
+    "q": "போர்ச்சுகீசிய பயணி வாஸ்கோடகாமாவை வரவேற்று உபசரித்த இந்திய மன்னர் ________. (NMMS-2016)",
+    "o": [
+      "இராமச்சந்திர தேவா",
+      "சிங்கனா",
+      "ஜஹாங்கீர்",
+      "சாமரின்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 112,
+    "q": "இந்திய தேசிய ஆவணக்காப்பகம் அமைந்துள்ள இடம் ________. (NMMS-2019-20)",
+    "o": [
+      "புது தில்லி",
+      "மும்பை",
+      "கொல்கத்தா",
+      "சென்னை"
+    ],
+    "a": 0
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "8th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS 8th சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS 8th சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 8 - வரலாறு - பாடம் 1: ஐரோப்பியர்கள் வருகை', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_8Hist_L1_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

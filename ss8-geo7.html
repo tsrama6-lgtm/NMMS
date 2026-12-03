@@ -1,0 +1,4470 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS 8-ஆம் வகுப்பு புவியியல் - பாடம் 7: கண்டங்களை ஆராய்தல் (ஆப்பிரிக்கா, ஆஸ்திரேலியா & அண்டார்டிகா)</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏛️ NMMS 8th சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social8.html" class="icon-btn" style="text-decoration:none;" title="அனைத்து பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 8 • புவியியல் • அலகு 7</span>
+    <h1>7. கண்டங்களை ஆராய்தல் (ஆப்பிரிக்கா, ஆஸ்திரேலியா & அண்டார்டிகா)</h1>
+    <p class="subtitle">மொத்தம் 318 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (மாதிரித் தேர்வு)</option>
+          <option value="100">100 வினாக்கள் (பெரும் தேர்வு)</option>
+          <option value="318">அனைத்து 318 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 318)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+      <div id="cloudSyncStatus" style="display:none; font-size:0.85rem; font-weight:700; margin-bottom:12px; padding:8px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 8 • புவியியல் • பாடம் 7: கண்டங்களை ஆராய்தல் (ஆப்பிரிக்கா, ஆஸ்திரேலியா & அண்டார்டிகா)";
+const LESSON_SHORT = "8-ஆம் வகுப்பு புவியியல் - பாடம் 7: கண்டங்களை ஆராய்தல் (ஆப்பிரிக்கா, ஆஸ்திரேலியா & அண்டார்டிகா)";
+const STORAGE_KEY = "nmms_8geo_u7_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "உலகின் ஏழு கண்டங்களுள் __________ அடிப்படையில் இரண்டாவது பெரிய கண்டமாக ஆப்பிரிக்கா விளங்குகிறது.",
+    "o": [
+      "நிலப்பரப்பளவு",
+      "மக்கள்தொகை",
+      "வேளாண்மை",
+      "நிலப்பரப்பளவு மற்றும் மக்கள்தொகை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 2,
+    "q": "உலகின் ஏழு கண்டங்களுள் நிலப்பரப்பளவு மற்றும் மக்கள்தொகை அடிப்படையில் _________ கண்டம் முதலிடம் பெறுகிறது.",
+    "o": [
+      "ஆசியா",
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா",
+      "அண்டார்டிகா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 3,
+    "q": "37° 21' வட அட்சம் முதல் 34° 51' தென் அட்சம் வரையிலும் 17° 33' மேற்கு தீர்க்கம் முதல் 51° 27' கிழக்கு தீர்க்கம் வரையிலும் பரவி அமைந்துள்ள கண்டம் எது?",
+    "o": [
+      "ஆசியா",
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா",
+      "அண்டார்டிகா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 4,
+    "q": "ஆப்பிரிக்கா கண்டமானது _________ மில்லியன் சதுர கிலோமீட்டர் பரப்பளவில் அமைந்து காணப்படுகிறது.",
+    "o": [
+      "30.36",
+      "7.68",
+      "14",
+      "24.7"
+    ],
+    "a": 0
+  },
+  {
+    "id": 5,
+    "q": "ஆப்பிரிக்கா கண்டத்தின் அமைவிடம் ________.",
+    "o": [
+      "7° வட அட்சம் முதல் 84° வட அட்சம் வரையிலும், 53° மேற்கு தீர்க்கம் முதல் 180° மேற்கு தீர்க்கம் வரையிலும்",
+      "10° 04' தென் அட்சம் முதல் 39° 08' தென் அட்சம் வரையிலும், 109° கிழக்கு தீர்க்கம் முதல் 153° 39' கிழக்கு தீர்க்கம் வரையிலும்",
+      "37° 21' வட அட்சம் முதல் 34° 51' தென் அட்சம் வரையிலும், 17° 33' மேற்கு தீர்க்கம் முதல் 51° 27' கிழக்கு தீர்க்கம் வரையிலும்",
+      "தென் துருவப் பகுதி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 6,
+    "q": "உலகின் மொத்த நிலப்பரப்பில் ________ நிலப்பரப்பு ஆப்பிரிக்கா கண்டத்தில் உள்ளது.",
+    "o": [
+      "20.21%",
+      "9.3%",
+      "16.50%",
+      "15%"
+    ],
+    "a": 0
+  },
+  {
+    "id": 7,
+    "q": "புவிநடுக்கோடு / புவியிடைக்கோடு / பூமத்திய ரேகை என்பது ________ ஆகும்.",
+    "o": [
+      "0° அட்சரேகை",
+      "23° 30' வடக்கு அட்சரேகை",
+      "23° 30' தெற்கு அட்ச ரேகை",
+      "66° 30' வடக்கு அட்ச ரேகை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 8,
+    "q": "0° அட்சம் முதல் 23° 30' வட அட்சம் வரையிலும் 0° அட்சம் முதல் 23° 30' தென் அட்சம் வரையிலும் அமைந்துள்ள பகுதிகள்",
+    "o": [
+      "அயன / வெப்ப மண்டல பகுதிகள்",
+      "மி வெப்பமண்டல பகுதிகள்",
+      "வட துருவ உறைநிலை குளிர் மண்டல பகுதி",
+      "தென் துருவ உறைநிலை குளிர் மண்டல பகுதி கூடு ல் பயிற்சி வினாக்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 9,
+    "q": "முதன்மை தீர்க்க ரேகையான ( 00 PRIME MERIDIAN) ஆப்பிரிக்க கண்டத்தின் மேற்கு பகுதியில் அமைந்துள்ள ________ அருகில் செல்கிறது.",
+    "o": [
+      "அல்ஜுரியா நாட்டின் கலநகரான அல்ஜியர்ஸ்",
+      "கநஜர் நாட்டின் கலநகரான நியாமே",
+      "கானா நாட்டின் கலநகரான அக்ரா",
+      "டோகோ நாட்டின் கலநகரான லோம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 10,
+    "q": "சிறந் கடற்பயண ஆய்வாளர்களான ________ ஆப்பிரிக்க கண்டத்தின் உட் பகுதிகைள மு ன்முதலில் ஆராய்ந் வர்களாவர்.",
+    "o": [
+      "கிறிஸ்டோபர் கொலம்பஸ் மற்றும் வெஸ்புகி",
+      "ஸ்பானியர்கள் மற்றும் போர்த்துகீசியர்கள்",
+      "தென்றி எம் ஸ்டான்லி மற்றும் கேப்டன் கேம்ஸ்குக்",
+      "டேவிட் லிவிங்ஸ்டோன் மற்றும் எச்.எம்.ஸ்டான்லி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 11,
+    "q": "ஆப்பிரிக்காவில் மனி னின் மூதாக யர்கள் ________ ஆண்டுகளுக்கும் மேலாக வாழ்ந் தாக ஆதாரங்கள் உள்ளதாக த ரிய வருகிறது.",
+    "o": [
+      "6",
+      "5",
+      "4",
+      "3"
+    ],
+    "a": 1
+  },
+  {
+    "id": 12,
+    "q": "புவியில் மனி இனங்கள் வாழ்ந் தொன்மையான (பழமையான) கண்டம் என்பதால் ஆப்பிரிக்காவானது ________ எனப் புனைப் பெயரிட்டு அழைக்கப்படுகிறது.",
+    "o": [
+      "இருண்ட கண்டம்",
+      "எகிப்தின் நன்கொடை",
+      "தாய் கண்டம்",
+      "புவியின் அணிலைன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 13,
+    "q": "ஆப்பிரிக்க கண்டத்தில் நிலவும் பல்வகை ________ பல்வேறு மனி இனக்குழுக்களுக்கும் பன்முக கலாச்சாரத்திற்கும் முதன்மை காணேமாக உள்ளன.",
+    "o": [
+      "இயற்கை அமைப்புகள் (புவியில் சூழல்கள்)",
+      "அரசியல் பிரிவுகள்",
+      "போக்குவரத்துகள்",
+      "கனிமங்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 14,
+    "q": "ஆப்பிரிக்க கண்டத்தின் உட்பகுதிகள் குறித்து பெரும்பாலோனோர் அறிந்திருக்கவில்லை என்பதால் ________ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "தாய் கண்டம்",
+      "இருண்ட கண்டம்",
+      "புவியின் அணிலைன்",
+      "எகிப்தின் நன்கொடை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 15,
+    "q": "1878 ஆம் ஆண்டு ஆப்பிரிக்க கண்டத்க இருண்ட கண்டம் என்று மு ன்முதலில் அழைத்த வர் ________.",
+    "o": [
+      "தென்றி எம் ஸ்டான்லி",
+      "டேவிட் லிவிங்ஸ்டோன்",
+      "கேப்டன் ஜேம்ஸ்குக்",
+      "வெஸ்புகி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 16,
+    "q": "ஆப்பிரிக்கா கண்டமானது அரசியல் பிரிவுகளின் அடிப்படையில் ________ நாடுகைள உள்ளடக்கியது ________.",
+    "o": [
+      "64",
+      "54",
+      "53",
+      "63"
+    ],
+    "a": 1
+  },
+  {
+    "id": 17,
+    "q": "ஆப்பிரிக்கா கண்டமானது புவியியல் அமைவிட அடிப்படையில் ________ பிரிவுகளாக உள்ளன",
+    "o": [
+      "8",
+      "7",
+      "6",
+      "5"
+    ],
+    "a": 3
+  },
+  {
+    "id": 18,
+    "q": "பொருத்து ல். i. கென்யா - 1. காலநிலை ii. கிழக்கு ஆப்பிரிக்கா - 2. வடிகாலமைப்பு iii. சவானா - 3. இயற்கை அமைப்பு iv. கநல் - 4. அமைவிடம் v. மத்திய கரக்டைல் - 5. அரசியல் i ii iii iv v",
+    "o": [
+      "5 4 3 2 1",
+      "1 2 3 4 5",
+      "3 4 5 1 2",
+      "2 3 4 5 1"
+    ],
+    "a": 0
+  },
+  {
+    "id": 19,
+    "q": "வட மேற்கு ஆப்பிரிக்க நாடுகளான மொராக்கோ, அல்ஜுரியா, லிபியா, மோரிடானியா மற்றும் துனிசியா ஆகிய நாடுகளின் குழு ________ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "வட ஆப்பிரிக்கா",
+      "மத்திய ஆப்பிரிக்கா",
+      "கிழக்கு ஆப்பிரிக்கா",
+      "மேக்ரெப்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 20,
+    "q": "'மேக்ரெப்' என்ப ற்கு ________ மொழியில் 'மேற்கு' என்று பொருள்.",
+    "o": [
+      "மிழ்",
+      "ஆங்கிலம்",
+      "அரபிக்",
+      "ஜுலு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 21,
+    "q": "பொருந்தா ஒன்றை வெளியேற்று.",
+    "o": [
+      "ஆப்பிரிக்கா கண்டம் 54 நாடுகைள உள்ளடக்கியது.",
+      "ஆப்பிரிக்க நாடுகள் புவியியல் அமைவிட அடிப்படையில் 5 பிரிவுகளாக பிரிக்கப்பட்டுள்ளது.",
+      "ஆப்பிரிக்காவின் இயற்கை அமைப்பு 10 பெரும் பிரிவுகளாக பிரிக்கப்பட்டுள்ளன.",
+      "ஆப்பிரிக்க கண்டமானது 6 முக்கிய காலநிலை மண்டலங்களாக பிரிக்கப்பட்டுள்ளது."
+    ],
+    "a": 2
+  },
+  {
+    "id": 22,
+    "q": "ஆப்பிரிக்காவின் இயற்கை அமைப்பு ________ பெரும் பிரிவுகளாகப் பிரிக்கப்பட்டுள்ளது.",
+    "o": [
+      "10",
+      "9",
+      "8",
+      "7"
+    ],
+    "a": 2
+  },
+  {
+    "id": 23,
+    "q": "சகாரா, சாரெல், சவானா, பெரியபிளவு பள்ளத்தாக்கு மற்றும் ஆப்பிரிக்காவின் பெரிய ஏரிகள், கிழக்கு ஆப்பிரிக்க உயர்நிலங்கள், சுவாலி கடற்கைர, காங்கோ வடிநிலம் / கஜயர் வடிநிலம், தென் ஆப்பிரிக்க பீடபூமி ஆகியன ஆப்பிரிக்கா கண்டத்தின் ________ பிரிவுகளாகும்.",
+    "o": [
+      "அரசியல்",
+      "அமைவிடம்",
+      "இயற்கை அமைப்பு",
+      "காலநிலை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 24,
+    "q": "உலகின் மிகப்பெரிய வெப்பமண்டல பாலைவனம் ________.",
+    "o": [
+      "சகாரா",
+      "அட்டகாமா",
+      "தார்",
+      "பெரிய விக்டோரியா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 25,
+    "q": "ஆப்பிரிக்காவின் ________ பகுதியில் உலகப்புகழ்பெற்ற சகாரா பாலைவனம் அமைந்துள்ளது.",
+    "o": [
+      "வடக்கு",
+      "கிழக்கு",
+      "தெற்கு",
+      "மேற்கு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 26,
+    "q": "பொருத்து ல். சகாரா பாமலவனத்தின் எல்மலகள்: i. வடக்கு - 1. அட்லாண்டிக் பெருங்டைல் ii. கிழக்கு - 2. சாரெல் iii. தெற்கு - 3. செங்டைல் iv. மேற்கு - 4. மத்திய கரக்டைல்",
+    "o": [
+      "i - 1 ii - 2 iii - 3 iv - 4",
+      "i - 4 ii - 3 iii - 2 iv - 1",
+      "i - 3 ii - 4 iii - 1 iv - 2",
+      "i - 2 ii - 3 iii - 4 iv - 1 வினா எண்கள் 27 முதல் 33 : கீழ்க்காணும் கூற்றுகள் டற்றும் நிலவமபேடங்மைள பகாண்டு விமடயளிக்க: கூற்றுமைள ஆராய்க. கூற்று 1: ஆப்பிரிக்கா 37° 21' வட அட்சம் முதல் 34° 51' தென் அட்சம் வரையிலும் 17° 33' மேற்கு தீர்க்கம் முதல் 51° 27' கிழக்கு தீர்க்கம் வரையிலும் பரவி அமைந்துள்ளது. கூற்று 2: ஆப்பிரிக்காவின் வட பகுதியில் அமைந்துள்ள சகாரா, உலகின் மிகப் பெரிய வெப்ப மண்டல பாலைவனமாகும். கூற்று 3: சகாரா பாலைவனம், ஆப்பிரிக்காவின் அல்ஜுரியா, சாட், எகிப்து, லிபியா, மாலி, மோரிடானியா, மொராக்கோ, கநஜர், மேற்கு சொரா, சூடான் மற்றும் துனிசியா ஆகிய 11 நாடுகளில் பரவியுள்ளது. கூற்று 4: சகாராவின் வடக்கே மத்திய கரக்டைலும், கிழக்கே செங்டைலும், தெற்கே சாரெலும், மேற்கே அட்லாண்டிக் பெருங்டைலும் எல்லைகளாக அமைந்துள்ளன."
+    ],
+    "a": 1
+  },
+  {
+    "id": 27,
+    "q": "",
+    "o": [
+      "கூற்றுகள் 1, 2, 3 மற்றும் 4 வறு",
+      "கூற்று 1, 2, 3 மற்றும் 4 சரி",
+      "கூற்று 1, 2, 3 சரி மேலும் கூற்று 4 வறு",
+      "கூற்று 1, 2, 3 வறு மேலும் கூற்று 4 சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 28,
+    "q": "",
+    "o": [
+      "கூற்று 1, 2, 3, 4 களுக்கிடையே தொடர்பு ஏதும் இல்லை.",
+      "கூற்று 1, 2, 3 களுக்கிடையே தொடர்பு உள்ளது மேலும் கூற்று 4 ற்கு தொடர்பு இல்லை.",
+      "கூற்று 1, 2 களுக்கிடையேயும் மற்றும் கூற்று 3, 4 களுக்கிடையேயும் தொடர்பு உள்ளன.",
+      "கூற்று 1, 2, 3, 4 களுக்கிடையே தொடர்பு உள்ளது."
+    ],
+    "a": 3
+  },
+  {
+    "id": 29,
+    "q": "நிலவகபேடம் - 1 னது எந்தெந் கூற்றை சரிபார்த்து விவணேம் (Interpretation) செய்ய உ வுகிறது.",
+    "o": [
+      "கூற்று 1, 2, 4",
+      "கூற்று 1, 2, 3, 4",
+      "கூற்று 1, 2, 3",
+      "கூற்று 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": 30,
+    "q": "நிலவகபேடம் - 2 னது எந்தெந் கூற்றை சரிபார்த்து விவணேம் (Interpretation) செய்ய உ வுகிறது.",
+    "o": [
+      "கூற்று 1, 2, 4",
+      "கூற்று 1, 2, 3, 4",
+      "கூற்று 2, 3, 4",
+      "கூற்று 1, 2, 3"
+    ],
+    "a": 1
+  },
+  {
+    "id": 31,
+    "q": "நிலவகபேடம் - 1 (ஆப்பிரிக்க இயற்கை அமைப்பு) எந்தெந் கூற்றிற்கு னித்துவம் வாய்ந் நிலவகபேடமாகும்?",
+    "o": [
+      "கூற்று 2 மற்றும் 4",
+      "கூற்று 1 மற்றும் 3",
+      "கூற்று 1 மற்றும் 2",
+      "கூற்று 3 மற்றும் 4"
+    ],
+    "a": 0
+  },
+  {
+    "id": 32,
+    "q": "நிலவகபேடம் - 2 (ஆப்பிரிக்க அரசியல் பிரிவுகள்) எந்தெந் கூற்றிற்கு னித்துவம் வாய்ந் நிலவகபேடமாகும்?",
+    "o": [
+      "கூற்று 2 மற்றும் 4",
+      "கூற்று 1 மற்றும் 3",
+      "கூற்று 1 மற்றும் 2",
+      "கூற்று 3 மற்றும் 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": 33,
+    "q": "நிலவகபேடங்கள் (ஆப்பிரிக்கா இயற்கை அமைப்பு மற்றும் அரசியல் பிரிவுகள்) 1 மற்றும் 2 ஆகிய இரண்டையும் ஒப்பிட்டு சரிபார்த்து விவணேம் செய்ய வேண்டிய கூற்று.",
+    "o": [
+      "கூற்று 1",
+      "கூற்று 2",
+      "கூற்று 3",
+      "கூற்று 4"
+    ],
+    "a": 2
+  },
+  {
+    "id": 34,
+    "q": "மலைகள், பீடபூமிகள், எர்க்ஸ், பாலைவனச் சோலை , மணல் மற்றும் சகேள மூடிய சமவெளிகள், உப்பு ஏரி , ஆற்றுக் கொப்பககேள் மற்றும் ஊது பள்ளங்கள் போன்ற நிலத்தோற்றங்கைள கொண்ட ஆப்பிரிக்காவின் இயற்கை அமைப்பு பிரிவு எது?",
+    "o": [
+      "சாரெல்",
+      "சவானா",
+      "சகாரா",
+      "சுவாலி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 35,
+    "q": "சகாரா பாலைவனத்தின் மிக உயமோன சிரைம் _________.",
+    "o": [
+      "கிளிமஞ்சாரோ",
+      "பனாநிட் லியானா",
+      "மெௌண்ட் கெௌசி",
+      "டோப்கல்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 36,
+    "q": "ஆப்பிரிக்காவின் சாட் நாட்டில் அமைந்துள்ள செயலிழந் எரிமலையான மெௌண்ட் கெௌசி ________ உயதேகொண்ட சகாரா பாலைவன பகுதியில் மிக உயமோன சிகமோகும்.",
+    "o": [
+      "0 மீட்டர் கடல்மட்டத்திலிருந்து 3445 மீட்டர் (மேலாக)",
+      "0 மீட்டர் கடல்மட்டத்திலிருந்து 3482 மீட்டர் (மேலாக)",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து 5895 மீட்டர்(மேலாக)",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து 4167 மீட்டர்(மேலாக)"
+    ],
+    "a": 0
+  },
+  {
+    "id": 37,
+    "q": "ஆப்பிரிக்க கண்டத்தின் சகாரா பாலைவன பகுதியின் எகிப்து நாட்டில் அமைந்துள்ள ________ சகாராவின் மிக ஆழமான பகுதியாகும்.",
+    "o": [
+      "கட்டாரா ஊது பள்ளம்",
+      "மரியானா பேகேழி",
+      "கநல் பள்ளத்தாக்கு",
+      "பெரிய பிளவு பள்ளத்தாக்கு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 38,
+    "q": "ஆப்பிரிக்க கண்டத்தின் சகாரா பாலைவனத்தின் மிக ஆழமான பகுதியான எகிப்து நாட்டில் அமைந்துள்ள கட்டாரா ஊதுபள்ளம் ________ ஆழம் கொண்டதாகும்.",
+    "o": [
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து கீழாக 133 மீட்டர்",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து கீழாக 10,984 மீட்டர்",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து கீழாக 11 மீட்டர்",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து கீழாக 300 மீட்டர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 39,
+    "q": "ஆப்பிரிக்க கண்டத்தின் சகாரா பாலைவனத்தின் வழியே பாயும் ஆறுகள் ________.",
+    "o": [
+      "கநல் மற்றும் கநஜர்",
+      "சாம்பசி மற்றும் காங்கோ",
+      "கஜயர் மற்றும் கநஜர்",
+      "கநல் மற்றும்ஜையர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 40,
+    "q": "அட்லஸ் மலை, ஆப்பிரிக்காவின் ________ பகுதியில் அமைந்துள்ளது.",
+    "o": [
+      "வடகிழக்கு",
+      "தென்கிழக்கு",
+      "தென்மேற்கு",
+      "வட மேற்கு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 41,
+    "q": "ஆப்பிரிக்காவின் வடமேற்குப் பகுதியில் அமைந்துள்ள அட்லஸ் மலை ஒரு ________ ஆகும்.",
+    "o": [
+      "இளம் மடிப்பு மலை",
+      "உருமாறிய பாறை",
+      "செயலிழந் எரிமலை",
+      "படிவுப்பாறை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 42,
+    "q": "ஆப்பிரிக்காவின் வடமேற்கு பகுதியில் அமைந்துள்ள அட்லஸ் மலையின் உயர்ந் சிரைம்",
+    "o": [
+      "கிளிமாஞ்சாரோ",
+      "பனாநிட் லியோனா",
+      "மெௌன்ட் கெௌசி",
+      "டோப்கல்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 43,
+    "q": "சாரெல், கிழக்கு மேற்காக ________ பரப்பளவை கொண்டது.",
+    "o": [
+      "4000 கி.மீ தொலைவிற்கு நீண்டு 3 மில்லியன் சதுர கிலோ மீட்டர்",
+      "3000 கி.மீ தொலைவிற்கு நீண்டு 3 மில்லியன் சதுர கிலோ மீட்டர்",
+      "4000 கி.மீ தொலைவிற்கு நீண்டு 4 மில்லியன் சதுர கிலோ மீட்டர்",
+      "3000 கி.மீ தொலைவிற்கு நீண்டு 4 மில்லியன் சதுர கிலோ மீட்டர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 44,
+    "q": "ஆப்பிரிக்காவின் இயற்கை அமைப்பு பிரிவுகளில் ஒன்றான சாரெல் ________ இடையே அமைந்துள்ளது.",
+    "o": [
+      "சொரா மற்றும் சவானா",
+      "சவானா மற்றும் தென்ஆப்பிரிக்கா",
+      "காங்கோ வடிநிலம் மற்றும் சவானா",
+      "பெரிய பிளவு பள்ளதாக்கு - பெரிய ஏரிகள் மற்றும் காங்கோ வடிநிலம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 45,
+    "q": "சாரெல் என்பது ________.",
+    "o": [
+      "பவேலான மரங்கைள கொண்ட வெப்ப மண்டல வறண்ட புல்வெளிகள்",
+      "அகதேவறண்ட, வெப்ப மண்டல சவானா பகுதி",
+      "வெப்ப மண்டல பாலைவனம்",
+      "புவிநடுக்கோட்டின் இருபுறங்களிலும் அமைந்துள்ள வடிநிலப்பகுதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 46,
+    "q": "சவானா என்பது ________.",
+    "o": [
+      "பவேலான மரங்கைள கொண்ட வெப்பமண்டல வறண்ட புல்வெளிகள்",
+      "அகதேவறண்ட, வெப்ப மண்டல சவானா பகுதி",
+      "வெப்ப மண்டல பாலைவனம்",
+      "புவிநடுக்கோட்டின் இருபுறங்களிலும் அமைந்துள்ள வடிநிலப்பகுதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 47,
+    "q": "சவானா புல்வெளிகள் எனும் ஆப்பிரிக்காவின் இயற்கை அமைப்பு பிரிவுகளில் ஒன்றான நிலப்பரப்பானது, ஆப்பிரிக்காவின் ஒட்டுமொத்த நிலப்பரப்பில் ________ பங்கிற்கும் மேற்பட்டு காணப்படுகிறது.",
+    "o": [
+      "1/4",
+      "3/4",
+      "1/2",
+      "1/3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 48,
+    "q": "பபாருத்துதல். i. சவானா - 1. டோப்கல் ii. செரன்கேட்டி - 2. வெப்பமண்டல பாலைவனம் iii. சாரெல் - 3. எல்லை / விளிம்பு iv. சகாரா - 4. திறந் வெளி மிருககாட்சி சாலை v. அட்லஸ் - 5. பவேலான மரங்கைள கொண்ட வெப்ப மண்டல வறண்ட புல்வெளி i ii iii iv v",
+    "o": [
+      "5 4 3 2 1",
+      "1 2 3 4 5",
+      "3 4 5 1 2",
+      "5 1 2 3 4"
+    ],
+    "a": 1
+  },
+  {
+    "id": 49,
+    "q": "பெரிய பிளவு பள்ளத்தாக்கு மற்றும் ஆப்பிரிக்காவின் பெரிய ஏரிகள். வெறான இமணமய கண்டறி. i. பெரிய பள்ளத்தாக்கு - புவியின் உட்பகுதியில், மேற்பரப்பிற்கு அருகில் நிலவியல் ட்டுகளின் நகர்வுகளால் உருவாகும் பெரிய பிளவு. ii. ஆப்பிரிக்காவின் பெரிய ஏரிகள் - பெரிய பிளவு பள்ளத்தாக்கு பகுதியின் தொடர்ச்சியாக காணப்படும். புவியில் காணப்படும் உறையா மேற்பரப்பு நன்னீரில் 25% இங்கு காணப்படுகிறது. iii. விக்டோரியா ஏரி - ஆப்பிரிக்காவின் மிகப்பெரிய நன்னீர் ஏரி iv. சுப்பீரியர் ஏரி - ஆப்பிரிக்காவில் உள்ள உலகின் மிகப்பெரிய ஏரி",
+    "o": [
+      "i",
+      "ii",
+      "iii",
+      "iv"
+    ],
+    "a": 3
+  },
+  {
+    "id": 50,
+    "q": "ஆப்பிரிக்காவின் பெரிய பிளவு பள்ளதாக்கில் , தொடர்ச்சியாக உள்ள 7 பெரிய நன்னீர் ஏரிகள், புவியில் காணப்படும் உறையா மேற்பரப்பு நன்னீர் அளவில் ________ கொண்டுள்ளது.",
+    "o": [
+      "90%",
+      "75%",
+      "50%",
+      "25%"
+    ],
+    "a": 3
+  },
+  {
+    "id": 51,
+    "q": "ஆப்பிரிக்காவின் பெரிய பிளவு பள்ளதாக்கில் தொடர்ச்சியாக ________ நன்னீர் ஏரிகள் உள்ளன.",
+    "o": [
+      "9",
+      "8",
+      "7",
+      "6"
+    ],
+    "a": 2
+  },
+  {
+    "id": 52,
+    "q": "புவியின் உட்பகுதியில் , மேற்பரப்பிற்கு அருகில் நிலவியல் ட்டுகளின் நகர்வுகளால் ஆப்பிரிக்காவில் உருவாகிய பெரிய பிளவு பள்ளதாக்குப் பகுதியில் தொடர்ச்சியாக காணப்படும் நன்னீர் ஏரிகளில் ________ ஆப்பிரிக்காவின் மிகப்பெரிய நன்னீர் ஏரியாகும்.",
+    "o": [
+      "விக்டோரியா",
+      "டாங்கானிக்கா",
+      "ஆல்பர்ட்",
+      "எட்வர்ட்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 53,
+    "q": "உலகின் மிகப் பெரிய நன்னீர் ஏரி ________.",
+    "o": [
+      "விக்டோரியா",
+      "டாங்கானிக்கா",
+      "சுப்பீரியர்",
+      "துர்கானா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 54,
+    "q": "உலகின் இரண்டாவது பெரிய நன்னீர் ஏரி ________.",
+    "o": [
+      "விக்டோரியா",
+      "டாங்கானிக்கா",
+      "சுப்பீரியர்",
+      "துர்கானா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 55,
+    "q": "உலகின் ஆழமான மற்றும் அதிக நீளம் கொண்ட நன்னீர் ஏரி ________.",
+    "o": [
+      "விக்டோரியா",
+      "டாங்கானிக்கா",
+      "சுப்பீரியர்",
+      "மாலாவி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 56,
+    "q": "ஆப்பிரிக்காவின் பெரிய பிளவு பள்ளதாக்குப் பகுதியில் அமைந்துள்ள 7 பெரிய ஏரிகளுள் ஒன்றான ஆப்பிரிக்காவின் மிகப்பெரிய உலகின் இரண்டாவது பெரிய ஏரியாக உள்ள விக்டோரியா ஏரியில் இருந்து உருவாகும் ஆறு ________ ஆகும்.",
+    "o": [
+      "காங்கோ ஆறு",
+      "கநஜர் ஆறு",
+      "சாம்பசி ஆறு",
+      "கநல் நதி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 57,
+    "q": "கிழக்கு ஆப்பிரிக்க உயர்நிலப்பகுதியில் அமைந்துள்ள மிக உயர்ந் சிரைம் ________.",
+    "o": [
+      "கிளிமஞ்சாரோ",
+      "பனாநிட் லியானா",
+      "மெௌண்ட் கெளசி",
+      "டோப்கல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 58,
+    "q": "கிழக்கு ஆப்பிரிக்க உயர்நிலப் பகுதியில் அமைந்துள்ள மிக உயர்ந் சிகமோன கிளிமஞ்சரோ , 0 மீட்டர் கடல் மட்டத்திலிருந்து ________ உயரத்தில் உள்ளது.",
+    "o": [
+      "3445 மீட்டர்",
+      "3482 மீட்டர்",
+      "5895 மீட்டர்",
+      "4167 மீட்டர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 59,
+    "q": "கென்ய மற்றும் ருவான்சோரி மலைத்தொடர்களின் அமைவிடம் ________.",
+    "o": [
+      "தென் ஆப்பிரிக்கா",
+      "காங்கோ வடிநிலம்",
+      "கிழக்கு ஆப்பிரிக்க உயர்நிலங்கள்",
+      "சவானா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 60,
+    "q": "கிழக்கு ஆப்பிரிக்க உயர்நிலப்பகுதியின் கென்ய மற்றும் ருவான்சோரி மலைத்தொடருக்கு பொருந்தா க நீக்குக.",
+    "o": [
+      "அதிகமான மக்கள்தொகை",
+      "வளமான புல்வெளிகள்",
+      "காடுகள்",
+      "நீரோடைகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 61,
+    "q": "சுவாலி கடற்கையோனது ________ கடற்கைதேநெடுகிலும் அமைந்துள்ளது.",
+    "o": [
+      "கிழக்கு ஆப்பிரிக்கா",
+      "சுவாெிலி",
+      "இந்திய பெருங்டைல்",
+      "அட்லாண்டிக் பெருங்டைல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 62,
+    "q": "சுவாலி கடற்கையோனது சோமாலியா முதல் மொசாம்பிக் வரை ________ ஒட்டி சுமார் 1610 கிலோ மீட்டர் நீளத்க கொண்டுள்ளது.",
+    "o": [
+      "கிழக்கு ஆப்பிரிக்க கடற்கைர",
+      "சுவாெிலி கடற்கைர",
+      "இந்திய பெருங்டைல்",
+      "அட்லாண்டிக் பெருங்டைல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 63,
+    "q": "சுவாலி கடற்கையோனது சோமாலியா முதல் மொசாம்பிக் வரை இந்திய பெருங்டைலை ஒட்டி ஏறக்குறைய ________ கிலோ மீட்டர் நீளத்க க் கொண்டுள்ளது.",
+    "o": [
+      "1610",
+      "1510",
+      "1710",
+      "1410"
+    ],
+    "a": 0
+  },
+  {
+    "id": 64,
+    "q": "சுவாலி கடற்கைரப் பகுதி ________ மக்களின் இணைவால் உருவான னித்துவமான சுவாலி கலாச்சாரத்க க் கொண்டுள்ளது.",
+    "o": [
+      "ஆப்பிரிக்க மற்றும் அரேபிய",
+      "ஆப்பிரிக்க மற்றும் ஆஸ்திரேலிய",
+      "ஆஸ்திரேலிய மற்றும் அரேபிய",
+      "ஆப்பிரிக்க மற்றும் இந்திய"
+    ],
+    "a": 0
+  },
+  {
+    "id": 65,
+    "q": "சுவாலி கடற்கையோனது ________ இந்தியப் பெருங்டைலை ஒட்டி ஏறக்குறைய 1610 கிலோ மீட்டர் நீளத்க கொண்டுள்ளது.",
+    "o": [
+      "சோமாலியா முதல் கென்யா வரை",
+      "சோமாலியா முதல் மொசாம்பிக் வரை",
+      "சோமாலியா முதல் தென் ஆப்பிரிக்கா வரை",
+      "சோமாலியா முதல் டான்சானியா வரை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 66,
+    "q": "ஆப்பிரிக்க மற்றும் அரேபிய மக்களின் இணைவால் உருவானது , னித்துவமான ________ கலாச்சாரம் ஆகும்.",
+    "o": [
+      "காங்கோ",
+      "கநல்",
+      "கநஜர்",
+      "சுவாலி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 67,
+    "q": "________ மலை உச்சியிலுள்ள பனிப்படிவுகள் இருபதாம் நூற்றாண்டிலிருந்து மறைந்து வரும் நிலை தொடர்ந்தால் 2025 ஆம் ஆண்டிற்குள் அப்பகுதியில் பனிப்படிவுகள் இல்லா நிலை உருவாகும்.",
+    "o": [
+      "கிளிமஞ்சாரோ",
+      "பனாசிட் லியானா",
+      "மெௌண்ட்கெௌசி",
+      "டோப்கல் காங்கோ வடிநிலம் /"
+    ],
+    "a": 0
+  },
+  {
+    "id": 68,
+    "q": "காங்கோ வடிநிலம் மேற்கு மத்திய ஆப்பிரிக்காவில் ________ அமைந்துள்ளது.",
+    "o": [
+      "கடகரேகையின் (23.300 வட அட்சம்) இரு புறங்களிலும்",
+      "மகதேரேகையின் (23.300 தென் அட்சம்) இருபுறங்களிலும்",
+      "புவிநடுக்கோட்டின் (0° அட்சம்) இருபுறங்களிலும்",
+      "கடக ரேகை மற்றும் புவிநடுக்கோட்டின் இடையில்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 69,
+    "q": "காங்கோ வடிநிலம் ________ பகுதியில் புவிநடுகோட்டின் இருபுறங்களிலும் அமைந்துள்ளது.",
+    "o": [
+      "கிழக்கு ஆப்பிரிக்க",
+      "தென் ஆப்பிரிக்க",
+      "மேற்கு மத்திய ஆப்பிரிக்க",
+      "வட மேற்கு ஆப்பிரிக்க"
+    ],
+    "a": 2
+  },
+  {
+    "id": 70,
+    "q": "காங்கோ வடிநிலம் 3.4 சதுர கிலோ மீட்டர் பரப்பளவைக் கொண்டு ________ சூழப்பட்டுள்ளது.",
+    "o": [
+      "அடர்ந் பசுமை மாறா மழைக்காடுகளால்",
+      "அகவேறண்ட, வெப்பமண்டல சவானா பகுதிகளால்",
+      "பவேலான மரங்கைள கொண்ட வெப்ப மண்டல வறண்ட புல்வெளிகளால்",
+      "வெப்ப மண்டல பாலைவனத்தில்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 71,
+    "q": "காங்கோ வடிநிலம் ________ சதுர கிலோமீட்டர் பரப்பளவைக் கொண்டு அடர்ந் பசுமை மாறா மழைக்காடுகளால் சூழப்பட்டுள்ளது.",
+    "o": [
+      "5.4",
+      "4.4",
+      "3.4",
+      "2.4"
+    ],
+    "a": 2
+  },
+  {
+    "id": 72,
+    "q": "காங்கோ வடிநிலம் / கஜயர் வடிநிலமானது ________ மில்லியன் மக்களுக்கு உணவு , மருந்துப்பொருட்கள், நீர், வனப்பொருட்கள் மற்றும் உறைவிடத்க அளிக்கிறது.",
+    "o": [
+      "10.5",
+      "9.5",
+      "8.5",
+      "7.5"
+    ],
+    "a": 3
+  },
+  {
+    "id": 73,
+    "q": "உலகின் மிகப்பெரிய ஆற்று வடிநிலப்பகுதி ________.",
+    "o": [
+      "அமேசான்",
+      "காங்கோ",
+      "மிஸிஸிப்பி",
+      "ஃபாக்ஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 74,
+    "q": "உலகின் இரண்டாவது பெரிய ஆற்று வடிநிலப்பகுதி ________.",
+    "o": [
+      "அமேசான்",
+      "காங்கோ",
+      "மிஸிஸிப்பி",
+      "ஃபாக்ஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 75,
+    "q": "உலகின் மிகப்பெரிய ஆற்றுவடிநிலப்பகுதியான அமேசான் அமைந்துள்ள கண்டம் ________.",
+    "o": [
+      "வட அமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 76,
+    "q": "உலகின் இரண்டாவது மிகப்பெரிய ஆற்று வடிநிலப்பகுதியான காங்கோ அமைந்துள்ள கண்டம் ________.",
+    "o": [
+      "வட அமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 77,
+    "q": "தென் ஆப்பிரிக்காவின் பெரும்பகுதி நிலத்தோற்றம் ________.",
+    "o": [
+      "பீடபூமி",
+      "பாலைவனம்",
+      "ஆற்றுவடிநிலம்",
+      "கடற்கைர"
+    ],
+    "a": 0
+  },
+  {
+    "id": 78,
+    "q": "தென் ஆப்பிரிக்க பீடபூமியின் ________ மலைத்தொடரானது வன் சரிவுடைய கிழக்குப் பகுதியில் அமைந்துள்ளது.",
+    "o": [
+      "ட்ராகன்ஸ்பெர்க்",
+      "கென்யா",
+      "ருவான்சேரி",
+      "கிரேட் டிவைடிங் மலைத்தொடர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 79,
+    "q": "தென் ஆப்பிரிக்காவின் ட்ராகன்ஸ்பெர்க் மலைத்தொடரானது வட கிழக்கிலிருந்து தென் மேற்காக ________ கிலோ மீட்டர், தூரம் நீண்டுள்ளது",
+    "o": [
+      "1325",
+      "1225",
+      "1125",
+      "1025"
+    ],
+    "a": 2
+  },
+  {
+    "id": 80,
+    "q": "தென் ஆப்பிரிக்காவின் ட்ராகன்ஸ்பெர்க் மலைத்தொடரின் மிக உயர்ந் சிரைம் ________.",
+    "o": [
+      "கிளிமஞ்சாரோ",
+      "பனாநிட்லியானா",
+      "மெௌன்ட் கெௌசி",
+      "டோப்கல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 81,
+    "q": "தென் ஆப்பிரிக்காவின் ட்ராகன்ஸ் பெர்க் மலைத்தொடரின் மிக உயர்ந் சிகமோன பனநிட் லியானா ________ மீட்டர் உயரம் கொண்டது.",
+    "o": [
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து மேலாக 3482",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து மேலாக 3445",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து மேலாக 5895",
+      "0 மீட்டர் கடல் மட்டத்திலிருந்து மேலாக 4167"
+    ],
+    "a": 0
+  },
+  {
+    "id": 82,
+    "q": "பொருத்துக. i. வெல்டு – 1. சிேடம் ii. நமீப் பாடேவனம் – 2. செம்மறி ஆடு வளர்ப்பு iii. ேடோரி – 3. வறண்ட முட்புெர் (ஆடஞ்சு (ம) ஜாம்பசி நெிேளுக்கு இடேகே) iv. ோருஸ் – 4. தென் ஆப்பிரிக்ே தென் கமற்கு ேடற்ேடே v. ெபனாநிட் டிோனா – 5. புல்வெளி i ii iii iv v",
+    "o": [
+      "5 4 3 2 1",
+      "1 2 3 4 5",
+      "3 4 5 1 2",
+      "4 5 1 2 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": 83,
+    "q": "'வெல்டு' எனப்படும் புல்வெளிகள் அமைந்துள்ள சிரைம் ________.",
+    "o": [
+      "கிளிமஞ்சாரோ",
+      "பனாநிட்லியானா",
+      "மெௌன்ட்கெௌசி",
+      "டோப்கல் ஆப்பிரிக்காவின் வடிகாலமடப்பு:"
+    ],
+    "a": 1
+  },
+  {
+    "id": 84,
+    "q": "கூற்றே ஆடாய்ே. கூற்று: கநல் நதி எகிப்தின் நன்கொடை என்று அழைக்கப்படுகிறது காணேம்: கநல் நதி எகிப்தின் வாழ்வாதாமோக விளங்குகிறது. கநல் நதி எகிப்தில் இல்லை என்றால், அந்நாடு பாலைவனமாக இருந்திருக்கும்",
+    "o": [
+      "கூற்று மற்றும் காணேம் சரி, கூற்றிற்கும் காணேத்திற்கும் தொடர்பு உண்டு",
+      "கூற்று மற்றும் காணேம் வறு, கூற்றிற்கும் காணேத்திற்கும் தொடர்பு இல்லை",
+      "கூற்று மற்றும் காணேம் சரி கூற்றிற்கும் காணேத்திற்கும் தொடர்பு இல்லை",
+      "கூற்று சரி, காணேம் வறு, கூற்றிற்கும் காணேத்திற்கும் தொடர்பு உண்டு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 85,
+    "q": "பொருத்துக i. புருண்டி – 1. கநல் நதி இறுதியாக கலக்குமிடம் ii. எத்தியோப்பியா – 2. கநல் நதி தோற்றுவிக்கப்படும் இடம் iii. வெள்ளை கநல் மற்றும் நீல கநல் – 3. கநல் நதியின் துணை ஆறுகள் iv. கார்ட்டும் (சூடான்) – 4. நீலநைல் v. மத்திய கரக்டைல் – 5. வெள்ளை கநல் i ii iii iv v",
+    "o": [
+      "5 4 3 2 1",
+      "1 2 3 4 5",
+      "4 5 1 2 3",
+      "5 1 2 3 4"
+    ],
+    "a": 0
+  },
+  {
+    "id": 86,
+    "q": "உலகின் மிக நீளமான நதி ________.",
+    "o": [
+      "காங்கோ",
+      "கநல்",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 87,
+    "q": "உலகின் மிக நீளமான நதியான கநல் அமைந்திருக்கும் கண்டம் ________.",
+    "o": [
+      "வட அமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 88,
+    "q": "உலகின் மிக நீளமான நதியான கநல் நதி ________ மீட்டர் நீளம் கொண்டதாகும்.",
+    "o": [
+      "4700",
+      "4184",
+      "2574",
+      "6650"
+    ],
+    "a": 3
+  },
+  {
+    "id": 89,
+    "q": "ஆப்பிரிக்க ஆறுகளின் ந்க என அழைக்கப்படுவது ________.",
+    "o": [
+      "காங்கோ",
+      "கநல்",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 90,
+    "q": "ஆப்பிரிக்காவின் மிகப்பெரிய ஆறு ________.",
+    "o": [
+      "காங்கோ",
+      "கநல்",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 91,
+    "q": "ஆப்பிரிக்காவின் இரண்டாவது மிகப்பெரிய ஆறு ________.",
+    "o": [
+      "காங்கோ",
+      "கநல்",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 92,
+    "q": "ஆப்பிரிக்காவின் இரண்டாவது பெரிய ஆறான காங்கோவின் நீளம் ஏறக்குறைய ________ கிலோ மீட்டர்.",
+    "o": [
+      "6650",
+      "4700",
+      "4184",
+      "2574"
+    ],
+    "a": 1
+  },
+  {
+    "id": 93,
+    "q": "காங்கோ ஆறு, ஜாம்பியாவின் வடகிழக்கு உயர் நிலங்களில் அமைந்துள்ள ________ ஏரிகளுக்கு இடையே உற்பத்தியாகிறது.",
+    "o": [
+      "டாங்கானிகா மற்றும் கநயாசா",
+      "விக்டோரியா மற்றும் துர்கானா",
+      "ஆல்பர்ட் மற்றும் எட்வர்ட்",
+      "கிவ் மற்றும் மாலாவி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 94,
+    "q": "காங்கோ ஆறு மேற்கு மத்திய ஆப்பிரிக்காவின் வழியாக ________ கலக்கிறது.",
+    "o": [
+      "இந்தியப்பெருங்டைலில்",
+      "மத்திய கரக்டைலில்",
+      "அட்லாண்டிக் பெருங்டைலில்",
+      "செங்டைலில்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 95,
+    "q": "காங்கோ ஆறு ________ வழியாக அட்லாண்டிக் பெருங்டைலில் கலக்கிறது.",
+    "o": [
+      "மேற்கு மத்திய ஆப்பிரிக்கா",
+      "தென் அமெரிக்கா",
+      "கிழக்கு ஆப்பிரிக்கா",
+      "வட"
+    ],
+    "a": 0
+  },
+  {
+    "id": 96,
+    "q": "மேற்கு ஆப்பிரிக்காவின் முக்கிய நதிகளில் ஒன்றான ________ ஆறு கினியாவின் உயர்நிலங்களில் உற்பத்தியாகிறது.",
+    "o": [
+      "கநஜர்",
+      "காங்கோ",
+      "கநல்",
+      "சாம்பசி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 97,
+    "q": "________ ஆப்பிரிக்காவின் முக்கிய நதிகளில் ஒன்றான கநஜர் ஆறு , கினியாவின் உயர்நிலங்களில் உற்பத்தியாகிறது.",
+    "o": [
+      "தென்",
+      "கிழக்கு",
+      "மேற்கு",
+      "மத்திய"
+    ],
+    "a": 2
+  },
+  {
+    "id": 98,
+    "q": "மேற்கு ஆப்பிரிக்காவின் முக்கிய நதிகளில் ஒன்றான கநஜர் , ________ உயர்நிலங்களில் உற்பத்தியாகிறது.",
+    "o": [
+      "மோர்டானியா",
+      "மொராக்கோ",
+      "கினியா",
+      "மாலி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 99,
+    "q": "மேற்கு ஆப்பிரிக்காவின் முக்கிய நதிகளில் ஒன்றான கநஜர் , கினியாவின் உயர்நிலங்களில் உற்பத்தியாகி ஏறக்குறைய ________ கிலோ மீட்டர் நீளம் பாய்ந்து இறுதியாக அட்லாண்டிக் பெருங்டைலில் உள்ள கினியா வளைகுடாவில் கலக்கிறது.",
+    "o": [
+      "6650",
+      "4700",
+      "4184",
+      "2574"
+    ],
+    "a": 2
+  },
+  {
+    "id": 100,
+    "q": "கநஜர் ஆறு, கினியாவின் உயர்நிலங்களில் உற்பத்தியாகி ________ கலக்கிறது.",
+    "o": [
+      "அட்லாண்டிக் பெருங்டைலில் உள்ள கினியா வளைகுடாவில்",
+      "செங்டைல் இந்திய பெருங்டைலில் உள்ள ஏடன் வளைகுடாவில்",
+      "அட்லாண்டிக் பெருங்டைலில் உள்ள ஜிப்ரால்டர் நீர் சந்தியில்",
+      "மத்திய கரக்டைலில் சாம்பசி ஆறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 101,
+    "q": "ஆப்பிரிக்காவின் நான்காவது நீளமான ஆறு ________.",
+    "o": [
+      "கநல்",
+      "காங்கோ",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 102,
+    "q": "சாம்பசி ஆறு ________ உற்பத்தியாகிறது.",
+    "o": [
+      "வடமேற்கு ஜாம்பியாவில்",
+      "ஜாம்பியாவின் வடகிழக்கு உயர்நிலங்களில்",
+      "கினியாவில் உயர்நிலங்களில்",
+      "சூடானில் உள்ள கார்ட்டும் எனும் இடத்தில்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 103,
+    "q": "சாம்பசி ஆறு ________ மீட்டர் நீளம் கொண்டது.",
+    "o": [
+      "6650",
+      "4700",
+      "4184",
+      "2574"
+    ],
+    "a": 2
+  },
+  {
+    "id": 104,
+    "q": "ஆப்பிரிக்காவின் நான்காவது நீளமான (4184 மீட்டர் நீளம் கொண்ட) ஆறான சாம்பசி, வடமேற்கு ஜாம்பியாவில் உற்பத்தியாகி ________ கலக்கிறது.",
+    "o": [
+      "இந்திய பெருங்டைலில்",
+      "மத்திய கரக்டைலில்",
+      "அட்லாண்டிக் பெருங்டைல்",
+      "செங்டைலில்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 105,
+    "q": "உலகப் புகழ் பெற்ற விக்டோரியா நீர்வீழ்ச்சியின் உயரம் ________.",
+    "o": [
+      "109 மீட்டர்",
+      "108 மீட்டர்",
+      "107 மீட்டர்",
+      "106 மீட்டர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 106,
+    "q": "உலகப் புகழ்பெற்ற 108 மீட்டர் உயரம் கொண்ட நீர்வீழ்ச்சியை உருவாக்கும் ஆறு ________.",
+    "o": [
+      "கநல்",
+      "காங்கோ",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 107,
+    "q": "தென் ஆப்பிரிக்காவின் 'வாழ்வாதாதேநதி' என அழைக்கப்படுவது ________.",
+    "o": [
+      "கநல்",
+      "காங்கோ",
+      "கநஜர்",
+      "சாம்பசி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 108,
+    "q": "பின்வருவனவற்றுள் ஆப்பிரிக்க கண்டத்தில் பாயா நதி எது?",
+    "o": [
+      "சாம்பசி",
+      "லிம்போபோ",
+      "ஆரஞ்சு",
+      "மிஸிஸிப்பி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 109,
+    "q": "ஆப்பிரிக்க கண்டமானது ________ முக்கிய காலநிலை மண்டலங்களாக பிரிக்கப்பட்டுள்ளது",
+    "o": [
+      "ஆறு",
+      "ஐந்து",
+      "நான்கு",
+      "மூன்று"
+    ],
+    "a": 0
+  },
+  {
+    "id": 110,
+    "q": "வட மற்றும் தென் ஆப்பிரிக்க பகுதிகளில் நிலவும் காலநிலை ________.",
+    "o": [
+      "வறண்ட மற்றும் அரை வறண்ட காலநிலை",
+      "வெப்ப மண்டல சவானா காலநிலை",
+      "புவிநடுக்கோட்டு காலநிலை",
+      "மித வெப்பமண்டல காலநிலை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 111,
+    "q": "வறண்ட மற்றம் அகதேவறண்ட காலநிலை பகுதிகளில் ________ குறைந்து காணப்படுகிறது.",
+    "o": [
+      "மழைப்பொழிவு",
+      "உறைப்பனி",
+      "வெப்பம்",
+      "குளிர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 112,
+    "q": "ஆப்பிரிக்காவில் புவிநடுக்கோட்டின் இருபுறமும் 100C முதல் 200C (வடக்கு மற்றும் தெற்கு) அட்சத்திற்கு இடைப்பட்ட பகுதிகளில் நிலவும் கால நிலை",
+    "o": [
+      "வறண்ட மற்றும் அகதேவறண்ட காலநிலை",
+      "வெப்ப மண்டல சவானா காலநிலை",
+      "புவிநடுக்கோட்டு காலநிலை",
+      "மி வெப்ப மண்டல காலநிலை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 113,
+    "q": "வெப்ப மண்டல சவானா காலநிலை ________.",
+    "o": [
+      "வெப்பமண்டல ஈதேமற்றும் வறண்ட காலநிலை",
+      "கடலோரப் பகுதியில் அமைந்துள்ள சமச்சீர் காலநிலை",
+      "மழைப்பொழிவு குறைந்து காணப்படுகிறது",
+      "குளிர்காலத்தில் மழைப்பொழிவும் கோடைகாலத்தில் வெப்ப மிகுந்தும் காணப்படுகிறது."
+    ],
+    "a": 0
+  },
+  {
+    "id": 114,
+    "q": "புவி நடுக்கோட்டு காலநிலை",
+    "o": [
+      "வெப்ப மண்டல ஈதேமற்றும் வறண்ட காலநிலை",
+      "ஆண்டு முழுவதும் வெப்பம் மற்றும் மழைப்பொழிவு மிகுந்து காணப்படும்.",
+      "கடலோரப் பகுதியில் அமைந்துள்ள சமச்சீர் காலநிலை",
+      "கோடைக்காலத்தில் வெப்பமாகவும் பருவக்காற்றின் மூலம் அதிமைழைப் பொழிவும் குளிர்காலம் வெப்பம் குறைந்தும் காணப்படும்."
+    ],
+    "a": 1
+  },
+  {
+    "id": 115,
+    "q": "காங்கோ வடிநிலம் மற்றும் கிழக்கு ஆப்பிரிக்க உயர்நிலங்களில் உள்ள புவிநடுக்கோட்டு மண்டலம் ________.",
+    "o": [
+      "வறண்ட மற்றும் அகதேவறண்ட காலநிலை",
+      "வெப்பமண்டல சவானா காலநிலை",
+      "புவிநடுக்கோட்டு காலநிலை",
+      "வெப்பமண்டல"
+    ],
+    "a": 2
+  },
+  {
+    "id": 116,
+    "q": "தென் ஆப்பிரிக்காவின் தென் பகுதிகளில் உள்ள கடலோரப் பகுதிகள் ________.",
+    "o": [
+      "புவிநடுக்கோட்டு காலநிலை",
+      "மி வெப்ப மண்டல காலநிலை",
+      "மத்திய கரக்டைல் காலநிலை",
+      "வெப்பமண்டல பருவக்காற்று காலநிலை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 117,
+    "q": "மி வெப்ப மண்டல காலநிலை ________.",
+    "o": [
+      "சமச்சீர் வெப்ப காலநிலை",
+      "வெப்பமண்டல ஈதேமற்றும் வறண்ட காலநிலை",
+      "குளிர்காலத்தில் மழைப்பொழிவை பெற்று கோடைக்காலத்தில் வெப்பம் மிகுந்து வறண்டு காணப்படும்.",
+      "ஆண்டு முழுவதும் வெப்பம் மற்றும் மழைப்பொழிவு இரண்டு மிகுந்து காணப்படும்."
+    ],
+    "a": 1
+  },
+  {
+    "id": 118,
+    "q": "மத்திய கரக்டைல் காலநிலை ________.",
+    "o": [
+      "சமச்சீர் வெப்ப காலநிலை",
+      "குளிர்காலத்தில் மழைப்பொழிவை பெற்று கோடைக்காலத்தில் வெப்பம் மிகுந்து வறண்டு காணப்படும்.",
+      "ஆண்டு முழுவதும் வெப்பம் மற்றும் மழைப்பொழிவு இரண்டும் மிகுந்து காணப்படும்.",
+      "வெப்பமண்டல ஈதேமற்றும் வறண்ட காலநிலை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 119,
+    "q": "ஆப்பிரிக்காவின் வட மற்றும் தென்மேற்கு முனைப்பகுதிகள் ________.",
+    "o": [
+      "புவிநடுக்கோட்டு காலநிலை",
+      "மி வெப்ப மண்டல காலநிலை",
+      "மத்திய கரக்டைல் காலநிலை",
+      "வெப்பமண்டல"
+    ],
+    "a": 2
+  },
+  {
+    "id": 120,
+    "q": "ஆப்பிரிக்காவின் கிழக்கு கடற்கைரப் பகுதிகள் ________.",
+    "o": [
+      "புவிநடுக்கோட்டு காலநிலை",
+      "மி வெப்ப மண்டல காலநிலை",
+      "மத்திய கரக்டைல் காலநிலை",
+      "வெப்ப மண்டல பருவக்காற்று காலநிலை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 121,
+    "q": "வெப்ப மண்டல பருவக்காற்று காலநிலை ________.",
+    "o": [
+      "கோடைக்காலத்தில் வெப்பமாகவும் பருவக்காற்றின் மூலம் அதிக மழைப்பொழிவும் குளிர்காலத்தில் வெப்பம் குறைந்தும் காணப்படும்.",
+      "வெப்ப மண்டல ஈதேமற்றும் வறண்ட காலநிலை",
+      "ஆண்டு முழுவதும் வெப்பம் மற்றும் மழைப்பொழிவு இரண்டும் மிகுந்து காணப்படும்.",
+      "குளிர்காலத்தில் மழைப்பொழிவை பெற்று கோடை யில் வெப்பம் மிகுந்து வறண்டு காணப்படும்."
+    ],
+    "a": 0
+  },
+  {
+    "id": 122,
+    "q": "வெப்ப பாலைவனங்கள் ________.",
+    "o": [
+      "வியாபாரக் காற்று வீசும் மண்டலம்",
+      "பருவக்காற்று வீசும் மண்டலம்",
+      "சூறாவளி காற்று வீசும் மண்டலம்",
+      "லக்காற்று வீசும் மண்டலம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 123,
+    "q": "வடகோளத்தில் வடகிழக்கில் இருந்தும் தென்கோளத்தில் தென்கிழக்கில் இருந்தும் வீசும் காற்று ________.",
+    "o": [
+      "பருவக்காற்று",
+      "லக்காற்று",
+      "வியாபாரக் காற்று",
+      "சூறாவளி காற்று"
+    ],
+    "a": 2
+  },
+  {
+    "id": 124,
+    "q": "கண்டங்களின் கிழக்கு விளிம்புகளில் அதிக மழைப்பொழிவை ஏற்படுத்தி மேற்கு பகுதியை அடையும் பொழுது ஈரப்ப த்க இழந்து வறண்ட காற்றாக வீசுவது ________.",
+    "o": [
+      "சூறாவளிக் காற்று",
+      "லக்காற்று",
+      "பருவக்காற்று",
+      "வியாபாரக் காற்று"
+    ],
+    "a": 3
+  },
+  {
+    "id": 125,
+    "q": "வியாபாரக் காற்று கண்டங்களின் கிழக்கு விளிம்புகளில் அதிக மழைப்பொழிவை ஏற்படுத்தி மேற்கு பகுதியை அடையும் பொழுது ஈரப்ப த்க இழந்து வறண்ட காற்றாக வீசுவ ன் விளைவாக கண்டங்களின் மேற்கு பகுதிகள் ________ ஆக உள்ளன.",
+    "o": [
+      "வெப்ப பாலைவனம்",
+      "ஆற்றுவடிநிலப்பகுதி",
+      "சவானா புல்வெளி",
+      "உறைப்பனி பகுதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 126,
+    "q": "சகாரா பலைவனத்தில் இருந்து கினியா கடற்கைகேய நோக்கி வீசும் வறண்ட வெப்ப புழுதி லக்காற்று ________ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "சிராக்கோ",
+      "ொர்மாட்டான்",
+      "ஃபான்",
+      "சினூக்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 127,
+    "q": "சகாரா பாலைவனத்திலிருந்து மத்திய கரக்டைல் நோக்கி வீசும் வெப்ப லக்காற்று ________ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "காம்சின்",
+      "சிமூம்",
+      "பிளாக்ரோலர்",
+      "சிராக்கோ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 128,
+    "q": "பொருந்தா க நீக்கு. தாவதேவகைகள் ஓரிடத்திலுள்ள ________ போன்றவற்றிற்கு ஏற்ப உருவாகி உள்ளன.",
+    "o": [
+      "வெப்பநிலை",
+      "நிலத்தோற்றம்",
+      "மழைபொழிவு",
+      "கல்வியறிவு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 129,
+    "q": "ஆப்பிரிக்க கண்டத்தின் மொத்த நிலப்பரப்பில் ஏறக்குறைய ________ காடுகளால் சூழப்பட்டுள்ளது.",
+    "o": [
+      "40%",
+      "30%",
+      "20%",
+      "10%"
+    ],
+    "a": 2
+  },
+  {
+    "id": 130,
+    "q": "ற்போது ஆப்பிரிக்காவில் காணப்படும் தாவதேமற்றும் விலங்கினங்கள் ________ காலத்தில் கண்டங்கள் பிரிந் போது இருந் தாவதேமற்றும் விலங்கினங்களிலிருந்து தோன்றியவையாகும்",
+    "o": [
+      "லாரேசியா",
+      "கோண்டுவானா",
+      "டெத்திஸ்",
+      "பந் சாலா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 131,
+    "q": "பொருந்தா க நீக்குக. ஆப்பிரிக்காவின் முக்கிய மதேவகைகள்",
+    "o": [
+      "பாபோ",
+      "பீவர்",
+      "சவ்சேச்",
+      "மெல்லுக்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 132,
+    "q": "வெப்ப மண்டல மழைக்காடுகள் ________ என்றும் உலகின் பெரும் மருந் கம் என்றும் அழைக்கப்படுகிறது",
+    "o": [
+      "புவியின் அணிலைன்",
+      "புவியின் பெட்டகம்",
+      "புவியின் அற்பு ம்",
+      "புவியின் கொடை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 133,
+    "q": "ஆப்பிரிக்காவில் ________ அதிகமான விலங்கின வகைகள் காணப்படுகின்றன.",
+    "o": [
+      "1 மில்லியன் (பத்துலட்சம்)",
+      "1 பில்லியன் (நூறு கோடி)",
+      "1 லட்சம்",
+      "1 கோடி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 134,
+    "q": "பொருந்தா க நீக்குக. ஆப்பிரிக்க கண்டத்திற்கு உரித்தான சில விலங்கினங்கள்",
+    "o": [
+      "போனபோ",
+      "லெமூர்",
+      "கழுக புலி",
+      "நீர்யானை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 135,
+    "q": "பின்வருவனவற்றுள் ஆப்பிரிக்காவில் கோதுமை பயிரிடப்படா பகுதி ________.",
+    "o": [
+      "மி வெப்ப மண்டல புல்வெளிகள்",
+      "மத்திய கரக்டைல் பகுதிகள்",
+      "கநல் பள்ளத்தாக்கு பகுதிகள்",
+      "குயின்ஸ்லாந்து பகுதிகள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 136,
+    "q": "பின்வரும் பகுதிகளில், ஆப்பிரிக்காவில் நெல் பயிரிடப்படா பகுதி ________.",
+    "o": [
+      "கினியா கடற்கைர",
+      "மொசாம்பிக்",
+      "மடகாஸ்கர்",
+      "டாஸ்மேனியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 137,
+    "q": "ஆப்பிரிக்காவின் முக்கிய பயிர் வகைகளான கரும்பு , இரப்பர், சணல், புகையிலை ஆகியவை பெரும்பாலும் ________ நாடுகளில் பயிரிடப்படுகின்றன.",
+    "o": [
+      "மேற்கு ஆப்பிரிக்கா",
+      "வட ஆப்பிரிக்கா",
+      "தென் ஆப்பிரிக்கா",
+      "கிழக்கு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 138,
+    "q": "பொருத்துக. i. ஆப்பிரிக்ோவின் ேனிம வளங்ேள் நிறேந்ெ பகுெிேள் – 1. ேிம்பர்டி ii. ஆப்பிரிக்ோவின் வேட சுடங்ேங்ேள் – 2. தென் ஆப்பிரிக்ோ, நமீபிோ, கமற்கு ஆப்பிரிக்ோ மற்றும் ோனா iii. ஆப்பிரிக்ோவின் அெிே எண்தெய் - 3. அங்கோடா, நேஜீரிோ, ோபன வள நாடுேள் மற்றும் ோங்கோ நாடுேள் iv. ஆப்பிரிக்ோவின் ெங்ே சுடங்ேங்ேள் – 4. தென் ஆப்பிரிக்ோ, ோங்கோ, கபாஸ்ட்னா சிேடாடிகோன் மற்றும் அங்கோடா v. ஆப்பிரிக்ோவின் முக்ேிே வேட – 5. சோடாவின் தென் பகுெி மற்றும் உற்பத்ெி ரமேம் ஆப்பிரிக்ேபீடபூமி பகுெிேள் i ii iii iv v",
+    "o": [
+      "1 2 3 4 5",
+      "4 5 1 2 3",
+      "3 4 5 1 2",
+      "5 4 3 2 1"
+    ],
+    "a": 3
+  },
+  {
+    "id": 139,
+    "q": "வறானக நீக்குக. நிலவழிப் போக்குவரத்தான சாலை மற்றும் இருப்புப் பாக போக்குவரத்துகள் ஆப்பிரிக்க கண்டத்தில் ஓளேவு வளர்ச்சி பெற்றுள்ள நாடுகள்",
+    "o": [
+      "தென் ஆப்பிரிக்கா",
+      "எகிப்து",
+      "மொராக்கோ",
+      "மேற்கு சகாரா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 140,
+    "q": "வறானக நீக்குக. ஆப்பிரிக்காவின் நீர்வழிப்போக்குவரத்தான கடல் வழி வணிக பாக கள்",
+    "o": [
+      "ஆசியாவிற்கு கிழக்கு பகுதி",
+      "ஆஸ்திரேலியாவிற்கு தெற்கு பகுதி",
+      "ஐரோப்பாவிற்கு வடக்கு பகுதி",
+      "அமெரிக்காவிற்கு மேற்கு பகுதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 141,
+    "q": "வறானக நீக்குக. ஆப்பிரிக்காவின் நீர்வழிப்போக்குவரத்துகளில் இந்திய பெருங்டைலில் உள்ள முக்கிய துறைமுகங்கள்",
+    "o": [
+      "டர்பன்",
+      "ர்-இ-சலாம்",
+      "மொொபு",
+      "போர்ட்சைடு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 142,
+    "q": "ஆப்பிரிக்காவின் நீர்வழிப் போக்குவரத்துகளில் மத்திய கரக்டைலில் உள்ள முக் கிய துறைமுகங்கள்",
+    "o": [
+      "போர்ட்சைடு மற்றும் அலெக்சாந்திரியா",
+      "டர்பன் மற்றும் ர்-இ-சலாம்",
+      "கேப்டவுடன் மற்றும் அல்ஜியஸ்",
+      "மொொபு மற்றும் அபிட்ஜன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 143,
+    "q": "வறானக நீக்குக. ஆப்பிரிக்காவின் நீர்வழிப் போக்குவரத்துகளில் அட்லாண்டிக் பெருங்டைலில் உள்ள முக்கிய துறைமுகங்கள்",
+    "o": [
+      "கேப்டவுன்",
+      "அல்ஜியஸ்",
+      "அபிட்ஜன்",
+      "டர்பன்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 144,
+    "q": "ஆப்பிரிக்க கண்டத்தில் அமைந்துள்ள முக்கிய பன்னாட்டு விமான நிலையங்கள் உள்ள இடங்கைளயும் மற்றும் கலநரைங்கைளயும் நாடுகளின் பெயர்கைளயும் பொருத்துக. i. கெய்ரோ – 1. தென் ஆப்பிரிக்கா ii. கநரோபி – 2. மொரோக்கா iii. அடிஸ்அபாபா – 3. எத்தியோப்பியா iv. காஸாபிளாங்கா – 4. கென்யா v. ஜோகன்ஸ்பர்க் மற்றும் டர்பன் – 5. எகிப்து i ii iii iv v",
+    "o": [
+      "5 4 3 2 1",
+      "1 2 3 4 5",
+      "4 5 1 2 3",
+      "3 4 5 1 2"
+    ],
+    "a": 0
+  },
+  {
+    "id": 145,
+    "q": "ஆப்பிரிக்க கண்டத்தில் அமைந்துள்ள பின்வரும் பன்னாட்டு விமான நிலையங்களுள் நாட்டின் கலநகரில் அமையா விமான நிலையம் ________.",
+    "o": [
+      "கெய்ரோ (எகிப்து)",
+      "கநரோபி (கென்யா)",
+      "அடிஸ்அபாபா (எத்தியோப்பியா)",
+      "காஸாபிளாங்கா (மொராக்கோ)"
+    ],
+    "a": 3
+  },
+  {
+    "id": 146,
+    "q": "ஆப்பிரிக்கா கண்டத்தில் அமைந்துள்ள பன்னாட்டு விமான நிலையங்களுள் ஒன்றான ஜோகன்ஸ்பர்க் எந் நாட்டின் முக்கிய நரைங்களாகும்?",
+    "o": [
+      "எகிப்து",
+      "கென்யா",
+      "எத்தியோப்பியா",
+      "தென்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 147,
+    "q": "உலகின் இரண்டாவது அதிக மக்கள் தொகை கொண்ட கண்டம் ________.",
+    "o": [
+      "ஆசியா",
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா",
+      "வட அமெரிக்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 148,
+    "q": "உலகின் மிக அதிக மக்கள்தொகை கொண்ட கண்டம் ________.",
+    "o": [
+      "ஆசியா",
+      "ஆப்பிரிக்கா",
+      "ஐரோப்பா",
+      "வடஅமெரிக்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 149,
+    "q": "2019 ஆம் ஆண்டின் ஐக்கிய நாட்டு சபையின் மதிப்பீட்டின்படி ஆப்பிரிக்க கண்டத்தின் மக்கள் தொகை ________.",
+    "o": [
+      "431 கோடி",
+      "331 கோடி",
+      "231 கோடி",
+      "131 கோடி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 150,
+    "q": "ஆப்பிரிக்க கண்டத்தின் சமச்சீரற்ற மக்கள்தொகை பவேலுக்கான காணேம்",
+    "o": [
+      "இயற்கை நிலத்தோற்ற கடகள்",
+      "ஆப்பிரிக்காவின் சராசரி மக்கள் அடர்த்தி = 45 நபர்கள் / 1 சதுர கிலோ மீட்டர்",
+      "கண்டத்தின் மொத்த மக்கள் தொகையில் 41% மக்கள் நகர்புறங்களிலும் 59% மக்கள் கிராமப்புறங்களிலும் வசிக்கின்றனர்",
+      "கநல் டெல்டா மற்றும் தென் ஆப்பிரிக்க பகுதிகள் ஆப்ரிக்காவின் மக்ளைடர்த்தி மிகுந் பகுதிகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 151,
+    "q": "ஆப்பிரிக்காவின் அதிக மக்கள் தொகை கொண்ட நாடு ________.",
+    "o": [
+      "எத்தியோப்பியா",
+      "கநஜீரியா",
+      "தென் ஆப்பிரிக்கா",
+      "அல்ஜீரியா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 152,
+    "q": "ஆப்பிரிக்காவின் இரண்டாவது அதிக மக்கள் தொகை கொண்ட நாடு ________.",
+    "o": [
+      "கநஜீரியா",
+      "தென் ஆப்பிரிக்கா",
+      "லிபியா",
+      "எத்தியோப்பியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 153,
+    "q": "ஆப்பிரிக்காவின் சராசரி மக்ளைடர்த்தி 1 சதுர கிலோ மீட்டருக்கு எத்த கன நபர்கள் வீ ம்?",
+    "o": [
+      "65",
+      "55",
+      "45",
+      "35"
+    ],
+    "a": 2
+  },
+  {
+    "id": 154,
+    "q": "ஆப்பிரிக்க கண்டத்தின் மொத்த மக்கள் தொகையில் (100%) ________ மக்கள் நகர்புறங்களில் வசிக்கின்றனர்.",
+    "o": [
+      "41%",
+      "59%",
+      "51%",
+      "49%"
+    ],
+    "a": 0
+  },
+  {
+    "id": 155,
+    "q": "ஆப்பிரிக்க கண்டத்தின் மொத்த மக்கள் தொகையில் ( 100%) ________ மக்கள் கிராமபுறங்களில் வசிக்கின்றனர்.",
+    "o": [
+      "41%",
+      "59%",
+      "51%",
+      "49%"
+    ],
+    "a": 1
+  },
+  {
+    "id": 156,
+    "q": "ஆப்பிரிக்க கண்டத்தின் மொத்த மக்கள் தொகையில் (100%) நகர்புறங்களிலும் கிராமப்புறங்களிலும் முறையே ________ மக்கள் வசிக்கின்றனர்.",
+    "o": [
+      "41% மற்றும் 59%",
+      "51% மற்றும் 49%",
+      "31% மற்றும் 69%",
+      "61% மற்றும் 39%"
+    ],
+    "a": 0
+  },
+  {
+    "id": 157,
+    "q": "ஆப்பிரிக்க கண்டத்தின் மக்ளைடர்த்தி மிகுந் பகுதிகள் ________.",
+    "o": [
+      "சகாரா மற்றும் சாரெல் பகுதிகள்",
+      "சவானா மற்றும் பெரிய பிளவு பள்ளத்தாக்கு ஏரி பகுதிகள்",
+      "கிழக்கு ஆப்பிரிக்க உயர் நிலங்கள் மற்றும் சுவாலி கடற்கைதேபகுதிகள்",
+      "கநல் வடிநிலப் பகுதி(டெல்டா) மற்றும் தென் ஆப்பிரிக்கா பகுதிகள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 158,
+    "q": "வறானக நீக்குக. நிலம், மொழி மற்றும் பண்பாட்டு சார் னித்துவ அடையாளத்க கொண்டு விளங்கும் உலகில் காணப்படும் தொல்குடி இன மக்களுள் , பின்வரும் ஆப்பிரிக்காவின் தொல்குடி இனங்கள் முக்கியமானவை.",
+    "o": [
+      "அபர்",
+      "பாட்வா",
+      "புஷ்மன்",
+      "அபாரிஜின்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 159,
+    "q": "பின்வருவனவற்றுள் எது ஆப்பிரிக்க கண்டத்தின் தொல்குடி இனங்களுடன் தொடர்பற்றது",
+    "o": [
+      "டிங்கா",
+      "மசாய்",
+      "பிக்மீஸ்",
+      "எஸ்கிமோஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 160,
+    "q": "ஜீலு, அபர், பாட்வா, புஷ்மன், டிங்கா, மசா, பிக்மீஸ் ஆகிய உலகின் முக்கிய தொல்குடி இனங்கள் (பூர்வக்குடி இனங்கள்) எந் கண்டத்க சார்ந் கவ?",
+    "o": [
+      "ஆசியா",
+      "ஆப்பிரிக்கா",
+      "ஐரோப்பா",
+      "அஸ்திரேலியா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 161,
+    "q": "உலகின் பிற பகுதிகளிலிருந்து தொலைதூரத்தில் னித்து அமைந்துள்ளதால் இறுதியாக கண்டறியப்பட்ட கண்டம் ________.",
+    "o": [
+      "ஆசியா",
+      "ஆப்பிரிக்கா",
+      "அண்டார்டிகா",
+      "ஆஸ்திரேலியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 162,
+    "q": "ஆஸ்திரேலியா கண்டம் இறுதியாக கண்டறியப்பட்ட ற்கான காணேம்",
+    "o": [
+      "உலகின் பிற பகுதிகளிலிருந்து தொலைதூரத்தில் னித்து அமைந்துள்ளது.",
+      "உலகின் மிகப்பெரிய தீவாக உள்ளது.",
+      "உலகின் மிகச் சிறிய கண்டமாக உள்ளது.",
+      "கண்டப்பகுதி முழுவதும் ஒரதேநாடாக கரு ப்படும் ஒரதேகண்டமாக உள்ளது."
+    ],
+    "a": 0
+  },
+  {
+    "id": 163,
+    "q": "உலகின் மிகப்பெரிய தீவாக உள்ள கண்டம் ________.",
+    "o": [
+      "வடஅமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ஐரோப்பா",
+      "ஆஸ்திரேலியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 164,
+    "q": "உலகின் மிகச் சிறிய கண்டம்",
+    "o": [
+      "அண்டார்டிகா",
+      "ஆஸ்திரேலியா",
+      "ஆசியா",
+      "ஐரோப்பா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 165,
+    "q": "கண்டப்பகுதி முழுவதும் ஒரதேநாடாக கரு ப்படும் அரசியல் எல்லை கொண்ட ஒரதேகண்டம் ________.",
+    "o": [
+      "வட அமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ஆசியா",
+      "ஆஸ்திரேலியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 166,
+    "q": "1770 ல் கேப்டன் ஜேம்ஸ்குக் என்ற மாலுமியால் கண்டறியப்பட்ட கண்டம் ________.",
+    "o": [
+      "வடஅமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ஆஸ்திரேலியா",
+      "ஆசியா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 167,
+    "q": "ஆஸ்திரேலியா உலக நிலவகபேடத்தில் அமைந்துள்ள அமைவிடம் ________.",
+    "o": [
+      "100 4′ த - 390 08′ த அட்சம் மற்றும் 1130 9′ கி - 1530 39′ கி தீர்க்கம்",
+      "70 வ - 840 வ அட்சம் மற்றும் 530 மே - 1800தீர்க்கம்",
+      "37° 21' வ - 340 51′ த அட்சம் மற்றும் 170 33′ மே - 51° 27' மே தீர்க்கம்",
+      "தென் துருவப்பகுதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 168,
+    "q": "ஆஸ்திரேலியா கண்டத்க ஏறத்தாழ இரண்டு சம பகுதிகளாக பிரிப்பது ________.",
+    "o": [
+      "கடகரேகை",
+      "மகரேகேக",
+      "நிலநடுக்கோடு",
+      "கிரீன்விச்கோடு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 169,
+    "q": "ஆஸ்திரேலியா கண்டம் / நாட்டின் பரப்பளவு ________ சதுரகிலோ மீட்டர்.",
+    "o": [
+      "30.36",
+      "14",
+      "24.7",
+      "7.68"
+    ],
+    "a": 3
+  },
+  {
+    "id": 170,
+    "q": "ஆஸ்திரேலியா ________ மாநிலங்கைள கொண்டு உள்ளது.",
+    "o": [
+      "8",
+      "7",
+      "6",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "id": 171,
+    "q": "ஆஸ்திரேலியா ________ ஒன்றிய பகுதிகைள (யூனியன் பிரதேசங்கைள) கொண்டு உள்ளது.",
+    "o": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "a": 3
+  },
+  {
+    "id": 172,
+    "q": "ஆஸ்திரேலிய கண்டம் / ஒன்றியத்தின் கலநகர் ஒன்றிய பகுதி (யூனியன் பிரதேசம்)",
+    "o": [
+      "குயின்ஸ்லாந்து",
+      "விக்டோரியா",
+      "நியூசவுத்வேல்ஸ்",
+      "கான்பெரா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 173,
+    "q": "பிழையை நீக்குக ஆஸ்திரேலிய கண்டம் / ஒன்றியத்தின் மாநிலங்கள் ________.",
+    "o": [
+      "குயின்ஸ்லாந்து",
+      "விக்டோரியா",
+      "நியூசவுத்வேல்ஸ்",
+      "வடக்கு ஒன்றிய பகுதி (யூனியன் பிரதேசம்)"
+    ],
+    "a": 3
+  },
+  {
+    "id": 174,
+    "q": "ஆஸ்திரேலிய கண்டம் / ஒன்றியத்தில் உள்ள ஒவ்வொரு மாநிலமும் னித்த னியான ________ சட்டங்கைளக் கொண்டுள்ளன.",
+    "o": [
+      "குடியுரிமை",
+      "கல்வி உரிமை",
+      "சொத்துரிமை",
+      "அரசியல் அமைப்பு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 175,
+    "q": "ஆஸ்திரேலிய கண்டம் ________ தீவுகைள கொண்டுள்ளது.",
+    "o": [
+      "9222",
+      "8222",
+      "7222",
+      "6222"
+    ],
+    "a": 1
+  },
+  {
+    "id": 176,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலிய கண்டத்தில் உள்ள முக்கிய தீவுகள் ________.",
+    "o": [
+      "ரோட்னெஸ்ட்",
+      "மேக்னடிக்",
+      "பிட்ஸ்ராய்",
+      "மடகாஸ்கர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 177,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலிய கண்டத்தில் உள்ள முக்கிய தீவுகள் ________.",
+    "o": [
+      "ப்ரேசர்",
+      "பிலிப்",
+      "லார்ட்ரொவ்",
+      "ஃபாக்லாந்து"
+    ],
+    "a": 3
+  },
+  {
+    "id": 178,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலிய கண்டத்தில் உள்ள முக்கிய தீவுகள் ________.",
+    "o": [
+      "கங்காரு",
+      "ஒய்ட் சன்டே",
+      "ரோட்னெஸ்ட்",
+      "ஜமைக்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 179,
+    "q": "ஆஸ்திரேலிய கண்டமானது அதிக வேறுபாடற்ற நிலை அமைப்புகைள கொண்டுள்ளது. நிலத்தோற்ற அமைப்பின் அடிப்படையில் ________ இயற்கை பிரிவுகளாக பிரிக்கப்படுகிறது.",
+    "o": [
+      "நான்கு",
+      "மூன்று",
+      "ஐந்து",
+      "ஆறு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 180,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியாவின் இயற்கை பிரிவுகள் ________.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "மத்திய தாழ் நிலங்கள்",
+      "கிழக்கு உயர் நிலங்கள்",
+      "சாரெல்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 181,
+    "q": "ஆஸ்திரேலியாவின் ________ அமைந்துள்ள பீடபூமி ஒரு மிகப்பெரிய இயற்கையமைப்பு பிரிவாகும்.",
+    "o": [
+      "கிழக்கில்",
+      "மேற்கில்",
+      "வடக்கில்",
+      "தெற்கில்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 182,
+    "q": "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி ஆஸ்திரேலிய கண்டத்தின் ________ பகுதியை உள்ளடக்கியுள்ளது.",
+    "o": [
+      "1/3",
+      "1/2",
+      "3/4",
+      "1/4"
+    ],
+    "a": 0
+  },
+  {
+    "id": 183,
+    "q": "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி ________ மில்லியன் சதுர கிலோ மீட்டர் பரப்பளவு கொண்டதாகும்.",
+    "o": [
+      "4.7",
+      "3.7",
+      "2.7",
+      "1.7"
+    ],
+    "a": 2
+  },
+  {
+    "id": 184,
+    "q": "பிழையை நீக்குக. மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி ________ ஆகியவற்றின் பெரும்பகுதியை உள்ளடக்கிய ஒரு வறண்ட நிலமாக உள்ளது.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலியா",
+      "தெற்கு ஆஸ்திரேலியா",
+      "வடக்கு ஒன்றிய பகுதி",
+      "குயின்ஸ்லாந்து"
+    ],
+    "a": 3
+  },
+  {
+    "id": 185,
+    "q": "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி ________ சமமான மேற்பரப்பை உடையது",
+    "o": [
+      "மணல் மற்றும் பாறைகளாலான",
+      "சதுப்பு நிலங்களாலான",
+      "வண்டல் மண்ணாலான",
+      "செம்மண்ணாலான"
+    ],
+    "a": 0
+  },
+  {
+    "id": 186,
+    "q": "உலகின் மிகப்பெரிய ஒற்றை சிற்ப பாறையான அயர்ஸ் பாறை அல்லது உலுரு பாறையானது ________ யின் வறண்ட பகுதியின் கமயத்தில் அமைந்துள்ளது.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "மத்திய தாழ் நிலங்கள்",
+      "கிழக்கு உயர் நிலங்கள்",
+      "சகாரா பாலைவனம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 187,
+    "q": "உலகின் மிகப்பெரிய ஒற்றை சிற்ப பாறையான அயர்ஸ் பாறை அல்லது உலுரு பாறையானது 0 மீட்டர் கடல் மட்டத்திலிருந்து மேலாக ________ மீட்டர் உயரம் கொண்டது.",
+    "o": [
+      "1063",
+      "963",
+      "863",
+      "763"
+    ],
+    "a": 2
+  },
+  {
+    "id": 188,
+    "q": "உலகின் மிகப்பெரிய ஒற்றைசிற்ப பாறையான அயர்ஸ் பாறை அல்லது உலுரு பாறையானது ________ வின் இயற்கை அதிசயங்களுள் ஒன்றாகும்.",
+    "o": [
+      "ஆஸ்திரேலியா",
+      "ஆப்பிரிக்கா",
+      "அண்டார்டிகா",
+      "ஐரோப்பா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 189,
+    "q": "'பின்னாக்கல்' என்று அழைக்கப்படும் சுண்ணாம்பு பாறைத்த தூண்கள் ________ பகுதியில் அதிகம் காணப்படுகிறது.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "மத்திய தாழ்நிலங்கள்",
+      "கிழக்கு உயர் நிலங்கள்",
+      "சவானா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 190,
+    "q": "மெக்டோனல் மற்றும் மஸ்கிரேவ் மலைத்தொடர்கள் ________ பகுதியில் அமைந்துள்ளன.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "மத்திய தாழ் நிலங்கள்",
+      "கிழக்கு உயர்நிலங்கள்",
+      "பெரிய பிளவுபள்ளத்தாக்கு ஏரிகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 191,
+    "q": "மரங்ளைற்ற நல்லார்பார் சமவெளி மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமியின் ________ பகுதியில் அமைந்துள்ளது.",
+    "o": [
+      "வடக்கு",
+      "தெற்கு",
+      "கிழக்கு",
+      "மேற்கு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 192,
+    "q": "ஆஸ்திரேலியாவின் மிகப்பெரிய பாலைவனமான பெரிய விக்டோரியா பாலைவனம் ________ பகுதிகளில் அமைந்துள்ளது",
+    "o": [
+      "மேற்கு மற்றும் தெற்கு ஆஸ்திரேலியா",
+      "வடக்கு மற்றும் தெற்கு ஆஸ்திரேலியா",
+      "குயின்ஸ்லாந்து மற்று நியூசவுத்வேல்ஸ்",
+      "டாஸ்மேனியா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 193,
+    "q": "ஆஸ்திரேலியாவின் வடக்கில் கார்பெண்டாரியா வளைகுடாவிலிருந்து தெற்கே இந்திய பெருங்டைல் வகதேநீண்டுள்ள இயற்கை அமைப்பு",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "ஆஸ்திரேலிய மத்திய தாழ் நிலங்கள்",
+      "ஆஸ்திரேலிய கிழக்கு உயர் நிலங்கள்",
+      "சுவாலி கடற்கைர"
+    ],
+    "a": 1
+  },
+  {
+    "id": 194,
+    "q": "________ மத்தியில் ஆஸ்திரேலியாவின் பெரிய உள்நாட்டு வடிகால் படுகை அமைந்துள்ளது.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "ஆஸ்திரேலியா மத்திய தாழ் நிலங்கள்",
+      "ஆஸ்திரேலிய கிழக்கு உயர்நிலங்கள்",
+      "காங்கோ வடிநிலம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 195,
+    "q": "ஆஸ்திரேலிய மத்திய தாழ்நிலப்பகுதியில் அமைந்துள்ள மிகப்பெரிய உவர் நீர் ஏரி ________.",
+    "o": [
+      "ஐர் ஏரி",
+      "விக்டோரியா",
+      "சுப்பீரியர்",
+      "ஆல்பர்ட்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 196,
+    "q": "ஆஸ்திரேலிய மத்திய தாழ் நிலப் பகுதியின் தென்கிழக்கில் ________ அமைந்துள்ளது.",
+    "o": [
+      "ஐர் ஏரி",
+      "முர்ரே - டார்லிங் ஆற்று தொகுப்பு",
+      "கார்பெண்டாரியா வளைகுடா",
+      "பெரிய ஆர்ட்டீசியன் படுகை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 197,
+    "q": "ஆஸ்திரேலிய மத்திய தாழ் நிலப் பகுதியின் தெற்கே ________ அமைந்துள்ளது.",
+    "o": [
+      "ஐர் ஏரி",
+      "முர்ரே - டார்லிங் ஆற்று தொகுப்பு",
+      "பெரிய ஆர்ட்டீசியன் படுகை",
+      "பெரிய"
+    ],
+    "a": 2
+  },
+  {
+    "id": 198,
+    "q": "ஆஸ்திரேலியாவின் கிழக்கு எல்லை பகுதியில் காணப்படுவது ________.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலியே பெரிய பீடபூமி",
+      "ஆஸ்திரேலிய மத்திய தாழ் நிலங்கள்",
+      "ஆஸ்திரேலிய கிழக்கு உயர்நிலங்கள்",
+      "கநல் நதி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 199,
+    "q": "ஆஸ்திரேலிய கிழக்கு உயர் நிலங்கள் ஏறக்குறைய ________ கிலோ மீட்டர் நீளத்திற்கு ஆஸ்திரேலியாவின் கிழக்கு எல்லை பகுதியில் காணப்படுகிறது.",
+    "o": [
+      "5860",
+      "4860",
+      "3860",
+      "2860"
+    ],
+    "a": 2
+  },
+  {
+    "id": 200,
+    "q": "ஆஸ்திரேலியாவின் வடக்கே உள்ள யார்க் முனையிலிருந்து தெற்கே உள்ள டாஸ்மேனியா வகதேநீண்டுள்ள இயற்கை அமைப்பு ________.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலிய பெரிய பீடபூமி",
+      "ஆஸ்திரேலிய மத்திய தாழ் நிலங்கள்",
+      "ஆஸ்திரேலிய கிழக்கு உயர் நிலங்கள்",
+      "காங்கோ / கஜயர் ஆறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 201,
+    "q": "ஆஸ்திரேலியாவின் மிக உயமோன மலைத்தொடர் ________.",
+    "o": [
+      "ஆல்பஸ்",
+      "அயர்ஸ்",
+      "பின்னாக்கல்",
+      "மெக்டோனல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 202,
+    "q": "ஆல்ப்ஸ் மலைத்தொடரின் மிக உயமோன சிரைம் ________.",
+    "o": [
+      "கிளிமஞ்சாரோ",
+      "மெௌன்ட் கெௌசி",
+      "கோசியஸ்கோ",
+      "டோப்கல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 203,
+    "q": "ஆஸ்திரேலியாவின் மிக உயமோன மலைத்தொடரான ஆல்ப்ஸ் மலைத்தொடரின் மிக உயமோன சிகமோன கோசியஸ்கோ 0 மீட்டர் கடல் மட்டத்திலிருந்து மேலே ________ மீட்டர் உயரத்தில் அமைந்துள்ளது.",
+    "o": [
+      "5230",
+      "4230",
+      "3230",
+      "2230"
+    ],
+    "a": 3
+  },
+  {
+    "id": 204,
+    "q": "புவியினுள் இருந்து வேகமாக வெளியேறும் நீரூற்றுகள் ________ எனப்படுகின்றன.",
+    "o": [
+      "ஆறுகள்",
+      "நீர்வீழ்ச்சிகள்",
+      "ஏரிகள்",
+      "ஆர்டீசியன் நீருற்றுகள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 205,
+    "q": "புவியினுள் இருந்து வேகமாக வெளியேறும் நீருற்றுகளான ஆர்ட்டீசியன் நீருற்றுகைள கொண்ட புவிப்பகுதி ________.",
+    "o": [
+      "வெந்நீர் ஊற்று பகுதி",
+      "ஆர்டீசியன் வடிநிலம்",
+      "ஆற்று வடிநிலம்",
+      "தாழ்நிலப் பகுதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 206,
+    "q": "உலகின் மிகப் பெரிய மற்றும் ஆழமான ஆர்டீசியன்படுகை ________.",
+    "o": [
+      "சொரா பாலைவனச்சோலை, ஆர்ட்டீசியன் நீர் ஊற்று",
+      "அமெரிக்காவின் வடக்கு மற்றும் தெற்கு டகோடா ஆர்ட்டீசியன் ஊற்று",
+      "அமெரிக்காவின் ராக்கி மலைத்தொடர் ஆர்ட்டீசியன் ஊற்று",
+      "ஆஸ்திரேலியாவின் பெரிய ஆர்ட்டீசியன் வடிநிலப்பகுதி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 207,
+    "q": "ஆஸ்திரேலியாவின் பெரும்பிரிப்பு மலைத்தொடருக்கு மேற்கே ________ அமைந்துள்ளது.",
+    "o": [
+      "பெரிய பவளத்திட்டு தொடர்",
+      "மத்திய தாழ்நிலங்கள்",
+      "மேற்கு ஆஸ்திரேலிய பீடபூமி",
+      "பெரிய ஆர்ட்டீசியன் வடிநிலப்பகுதி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 208,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலிய பெரிய ஆர்ட்டீசியன் வடிநிலப்பகுதிகள்",
+    "o": [
+      "குயின்ஸ்லாந்து மற்றும் நியூசவுத்வேல்ஸ்",
+      "தெற்கு ஆஸ்திரேலியா",
+      "மேற்கு ஆஸ்திரேலியா",
+      "வடக்கு ஆஸ்திரேலிய ஒன்றிய பகுதி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 209,
+    "q": "ஆஸ்திரேலியாவின் பகுதியளவு முக்கிய நீர் ஆதாமோக விளங்கும் பெரிய ஆர்ட்டீசியன் வடிநிலப்பகுதியான ________ மில்லியன் சதுர கிலோமீட்டர் பரப்பில் அமைந்துள்ளது",
+    "o": [
+      "4.7",
+      "3.7",
+      "2.7",
+      "1.7"
+    ],
+    "a": 3
+  },
+  {
+    "id": 210,
+    "q": "பசிபிக் பெருங்டைல் பகுதியில் குயின்ஸ்லாந்தின் கிழக்கு கடற்கைகேய ஒட்டிய வடகிழக்கு பகுதியில் காணப்படுவது ________.",
+    "o": [
+      "சுவாலி கடற்கைர",
+      "ஆஸ்திரேலிய பெரிய பவளத்திட்டு தொடர்",
+      "பெரிய ஆர்ட்டீசியன் வடிநிலப்பகுதி",
+      "அண்டார்டிகா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 211,
+    "q": "சிறிய பவள நுண்ணுயிர்களால் உருவானது. ________.",
+    "o": [
+      "பெரிய பவளத்திட்டுதொடர்",
+      "பெரிய ஆர்ட்டீசியன் வடிநிலப்பகுதி",
+      "அயர்ஸ் பாறை",
+      "பின்னாக்கல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 212,
+    "q": "சிறிய பவள நுண்ணுயிர்களால் உருவான ஆஸ்திரேலிய பெரிய பவளத்திட்டு தொடரானது ஏறக்குறைய ________ கிலோ மீட்டர் நீளம் கொண்டது.",
+    "o": [
+      "4300",
+      "3300",
+      "2300",
+      "1300"
+    ],
+    "a": 2
+  },
+  {
+    "id": 213,
+    "q": "ஆஸ்திரேலியாவின் முக்கிய ஆறுகளான , முக்கிய வடிகாலமைப்பான முர்ரதேமற்றும் அ ன் துணை ஆறுகள் ________ உட்பகுதியில் அமைந்துள்ளது.",
+    "o": [
+      "ஆஸ்திரேலியாவின் மத்திய தாழ்நிலங்கள்",
+      "மேற்கு ஆஸ்திரேலியாவின் பெரிய பீடபூமி",
+      "ஆஸ்திரேலிய கிழக்கு உயர்நிலங்கள்",
+      "ஆஸ்திரேலிய ஆர்ட்டீசியன் வடிநிலப்பகுதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 214,
+    "q": "முர்ரதேமற்றும் அ னுடைய துணை ஆறுகைள கொண்ட ஆஸ்திரேலியாவின் வடிநிலப்பகுதி ஏறக்குறைய ________ மில்லியன் சதுர கிலோ மீட்டருக்கும் அதிகமான பரப்பளவை கொண்டது.",
+    "o": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "a": 3
+  },
+  {
+    "id": 215,
+    "q": "முர்ரதேமற்றும் அ னுடைய துணை ஆறுகைள கொண்ட ஆஸ்திரேலியாவின் வடிகாலமைப்பானது ஆஸ்திரேலியாவின் மொத்த நிலப்பரப்பில் ________ பரப்பளவை உள்ளடக்கியுள்ளது.",
+    "o": [
+      "34%",
+      "24%",
+      "14%",
+      "4%"
+    ],
+    "a": 2
+  },
+  {
+    "id": 216,
+    "q": "ஆஸ்திரேலியாவின் மிக நீளமாக நதி ________.",
+    "o": [
+      "முர்ரே",
+      "டார்லிங்",
+      "அலெக்சாண்டிரியா",
+      "லாச்லன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 217,
+    "q": "முர்ரதேநதியின் நீளம் ________ கிலோ மீட்டர்.",
+    "o": [
+      "4508",
+      "3508",
+      "2508",
+      "1508"
+    ],
+    "a": 2
+  },
+  {
+    "id": 218,
+    "q": "ஆஸ்திரேலியாவின் ஆல்ப்ஸ் மலைத்தொடரிலிருந்து இந்தியப் பெருங்டைல்வரை 2508 கிலோ மீட்டர் தொலைவிற்கு பாயும் ஆறு ________.",
+    "o": [
+      "முர்ரம் பிட்ஜ்",
+      "முர்ரே",
+      "டார்லிங்",
+      "லாச்லன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 219,
+    "q": "உலகின் இரண்டாவது பெரிய மிக வறண்ட நிலப்பரப்பைக் கொண்ட கண்டம் ________.",
+    "o": [
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா",
+      "ஐரோப்பா",
+      "வட அமெரிக்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 220,
+    "q": "கூற்று: ஆஸ்திரேலியாவின் வட பகுதி வெப்பமான அயண மண்டலத்தில் அமைந்துள்ளது. இ ன் தென் பகுதி குளிர்ந் மி வெப்ப மண்டலத்தில் அமைந்துள்ளது. காணேம்: ஆஸ்திரேலியாவை மகரேகேக இரு சம பாகங்களாக பிரிக்கிறது.",
+    "o": [
+      "கூற்று மற்றும் காணேம் சரி, இரண்டிற்கும் தொடர்பு உள்ளது.",
+      "கூற்று மற்றும் காணேம் வறு, இரண்டிற்கும் தொடர்பு இல்லை.",
+      "கூற்று சரி, காணேம் வறு இரண்டிற்கும் தொடர்பு இல்லை.",
+      "கூற்று வறு, காணேம் வறு இரண்டிற்கும் தொடர்பு உள்ளது."
+    ],
+    "a": 0
+  },
+  {
+    "id": 221,
+    "q": "ஆஸ்திரேலியாவில் அதிபைட்ச வெப்ப நிலையாக 530C பதிவான இடம் ________.",
+    "o": [
+      "பெௌர்க்கி (மத்திய தாழ் நிலங்கள்)",
+      "கான்பெரா ( கலநகர் ஒன்றிய பகுதி)",
+      "டார்வின் (வடக்கு ஒன்றிய பகுதி)",
+      "பெர்த்த (மேற்கு ஆஸ்திரேலியா)"
+    ],
+    "a": 0
+  },
+  {
+    "id": 222,
+    "q": "ஆஸ்திரேலியாவில் குறைந் பட்ச வெப்பநிலையாக 22^0C பதிவான இடம் ________.",
+    "o": [
+      "பெௌர்க்கி (மத்திய தாழ் நிலங்கள்)",
+      "கான்பெரா ( கலநகர் ஒன்றிய பகுதி)",
+      "குயின்ஸ்லாந்து (ஆர்ட்டீசியன் ஊற்று)",
+      "மெல்பெர்ன் (விக்டோரியா)"
+    ],
+    "a": 1
+  },
+  {
+    "id": 223,
+    "q": "மத்திய தாழ்நிலங்களில் அமைந்துள்ள பெௌர்க்கி என்னும் இடத்தில் ஆஸ்திரேலிய கண்டத்தில் அதிபைட்ச வெப்பநிலையாக பதிவாகி உள்ள வெப்ப அளவு ________ செல்சியஸ்.",
+    "o": [
+      "630",
+      "530",
+      "430",
+      "330"
+    ],
+    "a": 1
+  },
+  {
+    "id": 224,
+    "q": "ஆஸ்திரேலியாவின் கலநகரான கான்பெராவில் குறைந் பட்ச வெப்பநிலையாக பதிவாகியுள்ள வெப்பஅளவு ________ செல்சியஸ்.",
+    "o": [
+      "−420",
+      "−320",
+      "−220",
+      "−120"
+    ],
+    "a": 2
+  },
+  {
+    "id": 225,
+    "q": "ஆஸ்திரேலியா கண்டம் ________ காலநிலை பகுதியாகும்.",
+    "o": [
+      "சவானா",
+      "ஆற்று வடிநிலம்",
+      "அகவேறண்ட",
+      "உறை நிலை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 226,
+    "q": "ஆஸ்திரேலியா ஒரு அகதேவறண்ட காலநிலை பகுதி என்பதால் , தாவதேவகைகள் ________ ஆகியவற்றுடன் காணப்படுகிறது.",
+    "o": [
+      "மரங்ளைற்ற, பவேலான பு ர் மற்றும் சிறு செடிகள்",
+      "கொட்டை மரம், ஓக், நெட்டிலிங்கம்",
+      "ரப்பர், சீமைத்தேக்கு, கருங்காலி, லாக்வுட்",
+      "பாசிகள், மரப்பாசிகள் மற்றும் குள்ளமான வில்லோ மரங்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 227,
+    "q": "ஆஸ்திரேலியாவின் மேற்கு பகுதியில் அதிகம் காணப்படக் கூடிய மவேகை வறட்சியை தாங்கி வளரக்கூடிய ________ ஆகும்.",
+    "o": [
+      "ஓக்",
+      "ரப்பர்",
+      "யூக்கலிப்ட்ஸ்",
+      "பாசிகள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 228,
+    "q": "ஆஸ்திரேலிய கண்டத்தின் மொத்த பரப்பளவில் ________ காடுகைள கொண்டுள்ளன.",
+    "o": [
+      "36",
+      "23",
+      "16",
+      "6"
+    ],
+    "a": 2
+  },
+  {
+    "id": 229,
+    "q": "வறானக நீக்ககு. ஆஸ்திரேலியாவின் முக்கிய மதேவகைகள்",
+    "o": [
+      "யூக்கலிப்ட்ஸ்",
+      "அகேசியா",
+      "மெல்லுக்கா (சதுப்புநிலக்காடுகள்)",
+      "ஓக்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 230,
+    "q": "________ கண்டத்தில் காணப்படும் 80% விலங்கினங்கள் உலகின் பிற பகுதிகளில் காணப்படுவதில்லை.",
+    "o": [
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா",
+      "வட அமெரிக்கா",
+      "தென் அமெரிக்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 231,
+    "q": "ஆஸ்திரேலிய கண்டத்தில் காணப்படும் ________ விலங்கினங்கள் உலகின் பிற பகுதிகளில் காணப்படுவதில்லை.",
+    "o": [
+      "60%",
+      "70%",
+      "80%",
+      "90%"
+    ],
+    "a": 2
+  },
+  {
+    "id": 232,
+    "q": "ஆஸ்திரேலியாவில் ஏறக்குறைய ________ வகை பாலூட்டி இனங்கள் உள்ளன.",
+    "o": [
+      "100",
+      "200",
+      "300",
+      "400"
+    ],
+    "a": 3
+  },
+  {
+    "id": 233,
+    "q": "ஆஸ்திரேலியாவில் ஏறக்குறைய ________ வகை வயிற்றில் கபயுடைய பாலூட்டி இனங்கள் உள்ளன.",
+    "o": [
+      "440",
+      "340",
+      "240",
+      "140"
+    ],
+    "a": 3
+  },
+  {
+    "id": 234,
+    "q": "குட்டிகைள ங்களுடைய வயிற்றில் உள்ள கபகளில் சுமந்து செல்லும் பாலூட்டி இன விலங்குகளுன் ஒன்றான ________ ஆஸ்திரேலியாவின் தேசிய விலங்காகும்.",
+    "o": [
+      "கோலா",
+      "கங்காரு",
+      "பிலேட்டிபஸ்",
+      "வாலபி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 235,
+    "q": "ஆஸ்திரேலியாவில் உள்ள பறவைகளுள் சிரிக்கும் பறவை ________.",
+    "o": [
+      "கூக்காபரா",
+      "ஈமு",
+      "ரெயின்போ",
+      "லோலிகிட்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 236,
+    "q": "ஆஸ்திரேலியாவில் உள்ள செம்மறி ஆட்டு பண்ணைகளில் பணிபுரியும் மக்கள் ________ என்று அழைக்கப்படுகின்றனர்.",
+    "o": [
+      "ஜாகருஸ்",
+      "பிக்மீஸ்",
+      "ஜீலு",
+      "டிங்கா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 237,
+    "q": "ஆஸ்திரேலியாவின் தொல்குடிஇன மக்கள் ________.",
+    "o": [
+      "மசாய்",
+      "அபர்",
+      "பாட்வா",
+      "அபாரிஜின்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 238,
+    "q": "ஜாகருஸ் என்பவர்கள்________. ஆவர்.",
+    "o": [
+      "செம்மறி ஆட்டு பண்ணைகளில் பணிபுரிவோர்",
+      "ஜெர்சி மாட்டு பண்ணைகளில் பணிபுரிவோர்",
+      "கோழி பண்ணைகளில் பணிபுரிவோர்",
+      "வேளாண் காடுகளில் பணிபுரிவோர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 239,
+    "q": "ஆஸ்திரேலியாவின் பணப்பயிர் ________.",
+    "o": [
+      "ஆட்டு உரோமம்",
+      "கங்காரு உரோமம்",
+      "கோலா உரோமம்",
+      "பிலேட்டிபஸ் உரோமம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 240,
+    "q": "ஆஸ்திரேலியாவின் முதன்மை தானியப் பயிர் ________.",
+    "o": [
+      "நெல்",
+      "கரும்பு",
+      "கோதுமை",
+      "மக்காச்சோளம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 241,
+    "q": "பிழை நீக்குக. மத்திய கரக்டைல் வகைப் பழங்களான திராட்சை , ஆரஞ்சு மற்றும் வாதாம் பழம் , ஆஸ்திரேலியாவின் ________ ஐ சுற்றியுள்ள பகுதிகளில் உற்பத்தி செய்யப்படுகின்றன.",
+    "o": [
+      "பெர்த்த",
+      "அடிலைட்",
+      "மெல்பெர்ன்",
+      "சிட்னி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 242,
+    "q": "ஆஸ்திரேலியாவில் 'ஆப்பிள் தீவு' என அழைக்கப்படுவது ________.",
+    "o": [
+      "மேற்கு ஆஸ்திரேலியா",
+      "குயின்ஸ்லாந்து",
+      "நியூசவுத்வேல்ஸ்",
+      "டாஸ்மேனியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 243,
+    "q": "ஆஸ்திரேலியாவில் ________ வடக்கு பகுதியில் நெல் , பருத்தி, புகையிலை போன்றவை பயிரிடப்படுகின்றன.",
+    "o": [
+      "வடக்கு ஆஸ்திரேலியா (ஒன்றிய பகுதி)",
+      "விக்டோரியா",
+      "தெற்கு ஆஸ்திரேலியா",
+      "டாஸ்மேனியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 244,
+    "q": "ஆஸ்திரேலியாவின் வெப்பம் மிகுந் பகுதிகளில் வேளாண்மையுடன் சேர்த்து ________ மேற்கொள்ளப்படுகிறது.",
+    "o": [
+      "மீன்பிடித்த ல்",
+      "உற்பத்தி தொழிலகங்கள்",
+      "வளம் சார்ந் தொழில்கள்",
+      "செம்மறி ஆடு வளர்ப்பு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 245,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியாவில் ________ ஆகியவை ஓளேவிற்கு பயிரிடப்படுகின்றன.",
+    "o": [
+      "ஓட்ஸ்",
+      "மக்காச்சோளம்",
+      "பார்லி",
+      "கம்பு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 246,
+    "q": "ஆஸ்திரேலிய ________ மற்றும் பழத்தோட்டங்களுக்கு பெயர் பெற்றதாகும்.",
+    "o": [
+      "திராட்சை",
+      "ஸ்ட்ராபெரி",
+      "லிச்சி",
+      "மங்குஸ்தான்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 247,
+    "q": "ஆஸ்திரேலியாவின் வெப்ப மண்டல சவானா புல்வெளிகளில் ________ வளர்ப்பு மிகுதியாக காணப்படுகின்றன.",
+    "o": [
+      "கால்நடை",
+      "ஈமு",
+      "ஆடு",
+      "மீன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 248,
+    "q": "ஆஸ்திரேலியாவின் மி வெப்ப மண்டல புல்வெளிகளில் ________ வளர்ப்பு மிகுதியாக காணப்படுகின்றன.",
+    "o": [
+      "கால்நடை",
+      "ஈமு",
+      "ஆடு",
+      "மீன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 249,
+    "q": "________ வகை செம்மறி ஆடுகள் தெற்கு ஆஸ்திரேலியா, டாஸ்மேனியா, விக்டோரியா மற்றும் நியூசவுத்வேல்ஸ் ஆகிய பகுதிகளில் வளர்க்கப்படுகின்றன.",
+    "o": [
+      "கீழக்கரிசல்",
+      "செவியட்",
+      "லீசெஸ்டர்",
+      "மெரினோ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 250,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியாவில் ________ மாநிலங்களில் மெரினோ வகை செம்மறி ஆடுகள் வளர்க்கப்படுகின்றன.",
+    "o": [
+      "வடக்கு ஆஸ்திரேலிய ஒன்றிய பகுதி",
+      "டாஸ்மேனியா",
+      "விக்டோரியா",
+      "நியூசவுத்த வேல்ஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 251,
+    "q": "________ உற்பத்திக்கான கால்நடை பண்ணைகள் கிழக்கு மற்றும் தெற்கு கடற்கைரக்கு அருகிலுள்ள நரைங்களுக்கு அருகில் வளர்க்கப்படுகின்றன.",
+    "o": [
+      "பால்",
+      "ப னிடப்பட்ட தோல் அணிகள்",
+      "வேளாண் காடுகள்",
+      "ஒருங்கிணைந் பண்ணைகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 252,
+    "q": "பால் உற்பத்திக்கான கால்நடை பண்ணைகள் ________ கடற்கைரக்கு அருகிலுள்ள நரைங்களுக்கு அருகில் வளர்க்கப்படுகின்றன.",
+    "o": [
+      "கிழக்கு மற்றும் தெற்கு",
+      "வடக்கு மற்றும் தெற்கு",
+      "கிழக்கு மற்றும் மேற்கு",
+      "வடக்கு மற்றும் மேற்கு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 253,
+    "q": "பிழையை நீக்குக. ஆஸ்திரேலியாவில் புகழ்பெற்ற மாட்டு வகைகள்",
+    "o": [
+      "ஜெர்சி",
+      "இல்லவர்ரா",
+      "அயர்டையர்",
+      "காங்கேயம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 254,
+    "q": "ஆஸ்திரேலிய ஒன்றியத்தின் அனைத்து மாநிலங்கள் மற்றும் ஒன்றிய பகுதிகளிலும் நன்கு நடைபெறும் தொழில்",
+    "o": [
+      "மீன்பிடிப்பு",
+      "மெரினோ செம்மறி ஆடுவளர்ப்பு",
+      "பால்உற்பத்திக்கான மாடு வளர்ப்பு",
+      "பருத்தி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 255,
+    "q": "ஆஸ்திரேலியாவின் முக்கிய ஏற்றுமதி பொருள்",
+    "o": [
+      "மீன்",
+      "பால்",
+      "பருத்தி",
+      "கனிமங்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 256,
+    "q": "ஆஸ்திரேலியாவின் முக்கிய ஏற்றுமதி பொருளான கனிமங்கள் நாட்டின் மொத்த உள்நாட்டு உற்பத்தியில் ஏறக்குறைய ________ பங்களிப்பை அளிக்கின்றன.",
+    "o": [
+      "40%",
+      "30%",
+      "20%",
+      "10%"
+    ],
+    "a": 3
+  },
+  {
+    "id": 257,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியா உலகின் முன்னணி உற்பத்தியாளர்",
+    "o": [
+      "பாக்சைட்",
+      "லிமோனைட்",
+      "சிர்கான்",
+      "துத்த நாகம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 258,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியா உலகின் இரண்டாவது முன்னணி உற்பத்தியாளர்",
+    "o": [
+      "ங்கம்",
+      "ஈயம்",
+      "லித்தியம்",
+      "ரூட்டில்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 259,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியா உலகின் இரண்டாவது முன்னணி உற்பத்தியாளர்",
+    "o": [
+      "மாங்கனீசு",
+      "தாது",
+      "துத்த நாகம்",
+      "சிர்கான்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 260,
+    "q": "ஆஸ்திரேலியா உலகின் மூன்றாவது முன்னணி உற்பத்தியாளர்",
+    "o": [
+      "இரும்புத்தாது மற்றும் யுரேனியம்",
+      "மாங்கனீசு மற்றும் ங்கம்",
+      "லிமோனைட் மற்றும் பாக்சைட்",
+      "ங்கம் மற்றும் ஈயம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 261,
+    "q": "ஆஸ்திரேலியா உலகின் நான்காவது முன்னணி உற்பத்தியாளர்",
+    "o": [
+      "நிலக்கரி",
+      "தாது",
+      "ரூட்டில்",
+      "யுரேனியம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 262,
+    "q": "ரூட்டில் கனிம வள உற்பத்தியின் முன்னணியில் உள்ள நாடு",
+    "o": [
+      "ஆப்பிரிக்கா",
+      "ஆஸ்திரேலியா",
+      "ஐரோப்பா",
+      "ஆசியா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 263,
+    "q": "ஆஸ்திரேலியாவின் மேற்கு மற்றும் தெற்கு பகுதிகளின் தென்கிழக்கு கடற்கைதேபகுதிகளில் நியூகேஸ்டல் முதல் சிட்னி வகதேநீண்டு காணப்படும் கனிமவளம்",
+    "o": [
+      "ங்கம்",
+      "துத்த நாகம்",
+      "நிலக்கரி",
+      "இரும்புதாது"
+    ],
+    "a": 2
+  },
+  {
+    "id": 264,
+    "q": "ஆஸ்திரேலியாவின் மேற்கு மற்றும் தெற்கு ஆஸ்திரேலிய பகுதிகளில் காணப்படும் கனிமவளம்",
+    "o": [
+      "இரும்புத்தாது",
+      "லிமோனைட்",
+      "யுரேனியம்",
+      "துத்த நாகம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 265,
+    "q": "ஆஸ்திரேலியாவில் கார்ப்பென்டீரியா வளைகுடா , பெர்த், மற்றும் டாஸ்மேனியாவை சுற்றியுள்ள பகுதிகளிலிருந்து எடுக்கப்படும் கனிம வளம்",
+    "o": [
+      "ங்கம்",
+      "ஈயம்",
+      "பாக்சைட்",
+      "லிமோனைட்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 266,
+    "q": "ஆஸ்திரேலியாவில் பாஸ்நீர்சந்தி மற்றும் மேற்கு பிரிஸ்பேன் பகுதிகளில் கிடைக்கும் கனிமவளம்",
+    "o": [
+      "பெட்ரோலியம் மற்றும் இயற்கை எரிவாயு",
+      "பாக்சைட் மற்றும் லிமோனைட்",
+      "ரூட்டில் மற்றும் சிர்கான்",
+      "லித்தியம் மற்றும் மாங்கனீசு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 267,
+    "q": "ஆஸ்திரேலியாவில் வட ஆஸ்திரேலியா ஒன்றிபகுதியில் உள்ள ராம் காடுகள் மற்றும் குயின்ஸ்லாந்து பகுதிகளில் இருந்து பெறப்படும் கனிமவளம்",
+    "o": [
+      "யுரேனியம்",
+      "பாக்சைட்",
+      "லிமோனைட்",
+      "மாங்கனீசு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 268,
+    "q": "ஆஸ்திரேலியாவின் மேற்கு பாலைவனப்பகுதியில் உள்ள கால்கூர்லி மற்றும் கூல் கார்லி பகுதிகளில் கிடைக்கும் கனிமவளம்",
+    "o": [
+      "ங்கம்",
+      "ஈயம்",
+      "லித்தியம்",
+      "மாங்கனீசு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 269,
+    "q": "பிழை நீக்குக ஆஸ்திரேலியாவின் சில பகுதிகளிலிருந்து பெறப்படும் கனிமவளம்",
+    "o": [
+      "காரியம்",
+      "வெள்ளி",
+      "டங்ஸ்டன்",
+      "கவரம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 270,
+    "q": "ஆஸ்திரேலியாவின் முதன்மையான தொழிற்சாலைகள்",
+    "o": [
+      "உணவு மற்றும் பானம்",
+      "கப்பல் கட்டுமானம்",
+      "கவல் மற்றும் தொழில்நுட்பம்",
+      "சுரங்கம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 271,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியாவின் முக்கிய தொழில்கள்",
+    "o": [
+      "நிதி",
+      "கப்பல் கட்டுமானம்",
+      "சுரங்கம்",
+      "தோல் ப னிடும் தொழிற்சாலை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 272,
+    "q": "பிழை நீக்குக. ஆஸ்திரேலியாவின் முக்கிய தொழில்கள்",
+    "o": [
+      "கவல் மற்றும் தொழிற்நுட்பம்",
+      "காப்பீட்டுத்துறை",
+      "விமானம் மற்றும் தொலைத்தொடர்பு",
+      "இரும்பு உருக்காலை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 273,
+    "q": "ஆஸ்திரேலியாவில் உள்ள மி வெப்பமண்டல புல்வெளிகள்",
+    "o": [
+      "டவுன்ஸ்",
+      "சவானா",
+      "ஸ்டெபி",
+      "வெல்டு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 274,
+    "q": "ஆஸ்திரேலியா பெரிதும் நாடும் போக்குவரத்து",
+    "o": [
+      "சாலை வழி போக்குவரத்து",
+      "நீர் வழி போக்குவரத்து",
+      "இருப்பு பாக போக்குவரத்து",
+      "வான்வழி போக்குவரத்து"
+    ],
+    "a": 0
+  },
+  {
+    "id": 275,
+    "q": "ஆஸ்திரேலியா ________ மேற்பட்ட நல்ல மோன ஓடு ளங்களுடன் கூடிய விமான நிலையங்கைள கொண்டுள்ளது.",
+    "o": [
+      "50",
+      "40",
+      "30",
+      "20"
+    ],
+    "a": 2
+  },
+  {
+    "id": 276,
+    "q": "ஆஸ்திரேலியாவில் வளர்ச்சி அடைந்துள்ள இருப்புப்பாக தொடர் வண்டி போக்குவரத்து (இரயில் போக்குவரத்து) டங்கள்",
+    "o": [
+      "உள் நகதேபோக்குவரத்து",
+      "நரைங்களுக்கிடையிலான போக்குவரத்து",
+      "மாநிலங்களுக்கிடையிலான போக்குவரத்து",
+      "பன்னாட்டு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 277,
+    "q": "2019 ஆம் ஆண்டின் கணக்கெடுப்பின்படி ஆஸ்திரேலியாவின் மக்கள் தொகை ________ மில்லியன்கள்.",
+    "o": [
+      "45.2",
+      "35.2",
+      "25.2",
+      "15.2"
+    ],
+    "a": 2
+  },
+  {
+    "id": 278,
+    "q": "2019 ஆம் ஆண்டின் கணக்கெடுப்பின்படி ஆஸ்திரேலியாவின் மக்கள் தொகையான 25.2 மில்லியன்கள் என்பது உலக மக்கள் தொகையில் ________ ஆகும்.",
+    "o": [
+      "33%",
+      "3.3%",
+      "0.33%",
+      "0.03%"
+    ],
+    "a": 2
+  },
+  {
+    "id": 279,
+    "q": "ஆஸ்திரேலியாவின் மக்ளைடத்தி ஒரு சதுர கிலோமீட்டருக்கு ________ நபர்கள் ஆகும்.",
+    "o": [
+      "3000",
+      "300",
+      "30",
+      "3"
+    ],
+    "a": 3
+  },
+  {
+    "id": 280,
+    "q": "ஆஸ்திரேலிய கண்டம் / ஒன்றியத்தின் நகர்புற மக்கள்தொகை ________.",
+    "o": [
+      "85.7%",
+      "75.7%",
+      "65.7%",
+      "55.7%"
+    ],
+    "a": 0
+  },
+  {
+    "id": 281,
+    "q": "பிழை நீக்குக அண்டார்டிகா கண்டம்",
+    "o": [
+      "னித்துவம் வாய்ந் கண்டம்",
+      "தொல்குடி மக்கள் (பூர்வகுடி மக்கள்) கொண்டிருக்கவில்லை",
+      "எந் ஒரு நாடும் இல்லை",
+      "உலகின் 4 வது பெரிய கண்டம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 282,
+    "q": "உலகின் ________ வது பெரிய கண்டம்.",
+    "o": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "a": 0
+  },
+  {
+    "id": 283,
+    "q": "அண்டார்டிகா ________ பகுதியில் அமைந்துள்ள கண்டம்.",
+    "o": [
+      "புவிநடுக்கோட்டு",
+      "வெப்பமண்டல",
+      "மி வெப்பமண்டல",
+      "தென் துருவ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 284,
+    "q": "அண்டார்டிகா, கண்டம் உறைநிலை காலநிலையுடன் நிரந் தேபனியுடன் மிக குளிர்ந் பகுதியாக உள்ள ற்கான காணேம் ________ யில் அமைந்துள்ளது.",
+    "o": [
+      "புவிநடுக்கோட்டு பகுதி",
+      "வெப்பமண்டல பகுதி",
+      "மி வெப்பமண்டல பகுதி",
+      "துருவப்பகுதி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 285,
+    "q": "அண்டார்டிகா கண்டத்க இரண்டு பகுதிகளாகப் பிரிப்பது ________.",
+    "o": [
+      "டிரான்ஸ் அண்டார்டிகா மலைத்தொடர்",
+      "இந்திய பெருங்டைல்",
+      "ஆர்டிக் பெருங்டைல்",
+      "அட்லாண்டிக் பெருங்டைல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 286,
+    "q": "அண்டார்டிக் கண்டத்க இரண்டு பகுதிகளாக பிரிக்கும் டிரான்ஸ் அண்டார்டிகா மலைத்தொடர் ________ கிலோமீட்டர் நீளம் கொண்டது.",
+    "o": [
+      "5200",
+      "4200",
+      "3200",
+      "2200"
+    ],
+    "a": 2
+  },
+  {
+    "id": 287,
+    "q": "________ பகுதி பசிபிக் பெருங்டைலை நோக்கி அமைந்துள்ளது.",
+    "o": [
+      "மேற்கு அண்டார்டிகா",
+      "கிழக்கு அண்டார்டிகா",
+      "வடக்கு அண்டார்டிகா",
+      "தெற்கு அண்டார்டிகா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 288,
+    "q": "________ பகுதி, அட்லாண்டிக் மற்றும் இந்திய பெருங்டைல்கைள நோக்கி அமைந்துள்ளது",
+    "o": [
+      "மேற்கு அண்டார்டிகா",
+      "கிழக்கு அண்டார்டிகா",
+      "வடக்கு அண்டார்டிகா",
+      "தெற்கு அண்டார்டிகா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 289,
+    "q": "தென் அமெரிக்காவை நோக்கியுள்ள அண்டார்டிக் தீபகற்பம் ________ மலைத்தொடரின் நீட்சி என்பக உணர்த்துகிறது.",
+    "o": [
+      "ஆண்டிஸ்",
+      "அகான்காகுவா",
+      "அலாஸ்கா",
+      "ப்ருக்ஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 290,
+    "q": "கிழக்கு அண்டார்டிகா பகுதியின் ரோஸ்தீவில் அமைந்துள்ள மவுண்ட் எரிபஸ் ஒரு ________ ஆகும்.",
+    "o": [
+      "செயல்படும் எரிமலை",
+      "செயலிழந் எரிமலை",
+      "உறங்கும் எரிமலை",
+      "உருமாறிய எரிமலை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 291,
+    "q": "அண்டார்டிகா கண்டம் ________ என்று அழைக்கப்படும் ஒரதேகண்டமாகும்.",
+    "o": [
+      "இருண்ட கண்டம்",
+      "வெள்ளைக் கண்டம்",
+      "தீவு கண்டம்",
+      "தென் கண்டம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 292,
+    "q": "அண்டார்டிகா கண்டத்தின் சில இடங்களில் பனிக்கட்டிகள் ________ மீட்டர் ஆழம் வரை காணப்படுகிறது.",
+    "o": [
+      "6000",
+      "5000",
+      "4000",
+      "3000"
+    ],
+    "a": 2
+  },
+  {
+    "id": 293,
+    "q": "புவிநடுக்கோட்டிற்கு வெகு தொலைவில் அமைந்துள்ளதால் அண்டார்டிகாவின் காலநிலையானது ________ காலநிலையில் காணப்படுகிறது.",
+    "o": [
+      "உறை நிலைக்",
+      "வறண்ட மற்றும் அகதேவறண்ட",
+      "மி வெப்ப மண்டல",
+      "புவிநடுக்கோட்டு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 294,
+    "q": "________ மா ங்களில் அண்டார்டிகாவின் குளிர் காலத்தில் சூரியன் ஒரு போதும் அண்டார்டிகாவில் எங்கும் உதிப்பது இல்லை.",
+    "o": [
+      "பிப்வேரி - ஏப்ரல்",
+      "மே - ஜுலை",
+      "ஆகஸ்டு - நவம்பர்",
+      "டிசம்பர், ஜனவரி, பிப்வேரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 295,
+    "q": "தென்துருவமான அண்டார்டிகா கண்டத்தில் மே , ஜுன் மற்றும் ஜுலை மா ங்கள் குளிர் காலத்தில் சூரியன் ஒருபோதும் கண்டப்பகுதியில் எங்கும் உதிக்கா நிலையில் வெப்பநிலை ________ செல்சியஸ் ஆக உள்ளது.",
+    "o": [
+      "−1000",
+      "−900",
+      "−800",
+      "−700"
+    ],
+    "a": 1
+  },
+  {
+    "id": 296,
+    "q": "அண்டார்டிக் கண்டத்தின் கோடை காலமான ________ மா ங்களில் சூரியன் ஒரு போதும் மறைவது இல்லை.",
+    "o": [
+      "டிசம்பர், ஜனவரி, பிப்வேரி",
+      "பிப்வேரி - ஏப்ரல்",
+      "மே - ஜுலை",
+      "ஆகஸ்டு - நவம்பர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 297,
+    "q": "டிசம்பர், ஜனவரி, பிப்வேரி மா ங்களில் அண்டார்டிகா கண்டத்தில் கோடை காலத்தில் சூரியன் ஒரு போது மறையா நிலையில் உறை நிலை காலநிலை மண்டலத்தில் வெப்பநிலை ________ செல்சியஸ் ஆகும்.",
+    "o": [
+      "30",
+      "20",
+      "10",
+      "00"
+    ],
+    "a": 3
+  },
+  {
+    "id": 298,
+    "q": "அண்டார்டிகா கண்டத்தில் குளிர்காலத்தில் −900 செல்சியஸ் வெப்பநிலையும் (மே - ஜுலை மா ங்களில்), கோடை காலத்தில் 00 செல்சியஸ் வெப்பநிலையும் (டிசம்பர், ஜனவரி, பிப்வேரி மா ங்களில்) இருப்பதால் ஆண்டு முழுவதும் ________ காலநிலை நிலவுகிறது.",
+    "o": [
+      "கடும் குளிரும் பனிபுயல் காற்றும் வீசும் உறைநிலை",
+      "வெப்ப மண்டல சவானா",
+      "வெப்ப மண்டல பருவக்காற்று",
+      "மத்திய கரக்டைல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 299,
+    "q": "அண்டார்டிகா கண்டம் புவியின் மேற்பரப்பில் காணப்படும்",
+    "o": [
+      "பனித்தொகுப்பு",
+      "நிலத்தொகுப்பு",
+      "வனத்தொகுப்பு",
+      "உயிர்தொகுப்பு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 300,
+    "q": "அண்டார்டிகா கண்டம் புவியில் காணப்படும் நன்னீரில் ________ இக்கண்டத்தில் பனிக்குமிழ்களாக உள்ளது.",
+    "o": [
+      "90%",
+      "80%",
+      "70%",
+      "60%"
+    ],
+    "a": 2
+  },
+  {
+    "id": 301,
+    "q": "கூற்று: அண்டார்டிகா கண்டம் அறிவியல் கண்டம் என அழைக்கப்படுகிறது. காணேம்: உலகின் எந் ஒரு நாட்டின் அறிவியல் ஆராய்ச்சியாளர்களும் அண்டார்டிகாவில் ஆய்வுகள் மேற்கொள்ளவும் ரவுகள் சேகரிக்கவும் அனுமதிக்கப்படுகிறார்கள்",
+    "o": [
+      "கூற்று மற்றும் காணேம் சரி, இரண்டிற்குமிடையே தொடர்பு உள்ளது",
+      "கூற்று மற்றும் காணேம் வறு, இரண்டிற்குமிடையே தொடர்பு இல்லை",
+      "கூற்று காணேம் வறு, இரண்டிற்குமிடையே தொடர்பு உள்ளது",
+      "கூற்று வறு, காணேம் சரி,"
+    ],
+    "a": 0
+  },
+  {
+    "id": 302,
+    "q": "அண்டார்டிகாவின் உயமோன சிரைம் ________.",
+    "o": [
+      "வின்சன் மாஸிப்",
+      "மெௌண்ட் கெௌசி",
+      "டோப்கல்",
+      "கிளிமஞ்சாரோ"
+    ],
+    "a": 0
+  },
+  {
+    "id": 303,
+    "q": "அண்டார்டிகாவின் உயமோன சிகமோன வின்சன் மாஸிப் ________ மீட்டர் உயரம் கொண்டு சென்டினல் மலைத்தொடரின் தென்பகுதியில் அமைந்துள்ளது.",
+    "o": [
+      "5140",
+      "3445",
+      "4167",
+      "5895"
+    ],
+    "a": 0
+  },
+  {
+    "id": 304,
+    "q": "அண்டார்டிகாவின் உயமோன சிகமோன வின்சன்மாஸிப் 5140 மீட்டர் உயரம் கொண்டு ________ மலைத்தொடரின் தென் பகுதியில் அமைந்துள்ளது.",
+    "o": [
+      "ஆண்டிஸ்",
+      "அகான்காகுவா",
+      "அலாஸ்கா",
+      "சென்டினல்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 305,
+    "q": "________ கண்டத்திலுள்ள லாம்பர்ட் பனியாறு உலகின் மிகப்பெரிய பனியாறாகும்.",
+    "o": [
+      "ஆப்பிரிக்கா",
+      "அண்டார்டிகா",
+      "ஆஸ்திரேலியா",
+      "வடஅமெரிக்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 306,
+    "q": "அண்டார்டிகா கண்டத்தின் கடல் வாழ் உயிரினங்களுக்கு உணவாக பயன்படுவது ________.",
+    "o": [
+      "சிறிய வகை செம்மீன்களான கிரில்கள்",
+      "பழங்கள்",
+      "தினைகள்",
+      "காய்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 307,
+    "q": "அண்டார்டிகா கண்டத்தில் கடல் வாழ் உயிரினமான நீலத்திமிங்லைம் ________ களை உணவாக உட்கொள்கிறது.",
+    "o": [
+      "கிரில்கள்",
+      "பழங்கள்",
+      "தினைகள்",
+      "பிளாங்டன்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 308,
+    "q": "நீலத்திமிங்லைம், கடற்பசு, பென்குவின், அல்பட்ராஸ், போலார் ஸ்குவா , ஸ்டவுட் போன்ற அண்டார்டிகா கண்டத்தின் விலங்குகள் மற்றும் பறவைகள் உறைநிலை குளிரை எதிர்கொள்ள ங்கள் உடலில் ________ எனப்படும் அடர்த்தியான கொழுப்பு அடுக்கினை கொண்டுள்ளன.",
+    "o": [
+      "புளுபர்",
+      "கொலஸ்டிரால்",
+      "கிளிசரால்",
+      "கொழுமியம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 309,
+    "q": "பறக்க இயலா நிலையில் நீந்துவற்கு உ வும் மற்றும் தோலிலை பொதியுடைய அலைமான பா ங்கைளக் கொண்ட அண்டார்டிகா கண்டத்தின் பறவை ________.",
+    "o": [
+      "பென்குயின்",
+      "அல்பர்ட்ரோஸ்",
+      "துருவப்பருந்து",
+      "ஸ்டவுட்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 310,
+    "q": "அண்டார்டிகாவில் உள்ள மிகப்பெரிய ஆராய்ச்சி நிலையமான மெக்முர்டோ ________ அமைக்கப்பட்டுள்ளது.",
+    "o": [
+      "ஆஸ்திரேலியாவால்",
+      "அமெரிக்க ஐக்கிய நாடுகளால்",
+      "சீனாவால்",
+      "இந்தியாவால்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 311,
+    "q": "அண்டார்டிகாவில் உள்ள ட்சின் கங்கோத்ரி என்பது ________ நாட்டினால் அமைக்கப்பட்ட முதல் அறிவியல் ஆராய்ச்சி நிலையம் ஆகும்.",
+    "o": [
+      "இந்திய",
+      "சீன",
+      "ரஷ்ய",
+      "ஜப்பான்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 312,
+    "q": "ஆங்கில மற்றும் நார்வே நாட்டுக் குழுவினர் தென்துருவமான அண்டார்டிகா கண்டத்க ஆய்வு மேற்கொள்ள அடைந் ஆண்டு ________.",
+    "o": [
+      "1942",
+      "1932",
+      "1922",
+      "1912"
+    ],
+    "a": 3
+  },
+  {
+    "id": 313,
+    "q": "21 உறுப்பினர்கைள கொண்ட ________ நாட்டின் பயனக்குழு டாக்டர் எஸ்.இஸட்.காசிம் அவர்களின் கலமையில் அண்டார்டிகாவிற்கு பயணம் மேற்கொண்டு 06.12.1981 அன்று கோவாவிலிருந்து புறப்பட்டு , 09.01.1 982 அன்று அண்டார்டிகாவை சென்றடைந்து அந்நாட்டின் முதல் அறிவியல் ஆராய்ச்சி நிலையம் ட்சின் கங்கோத்ரி நிறுவப்பட்டது.",
+    "o": [
+      "ஆஸ்திரேலிய",
+      "இந்திய",
+      "ரஷ்ய",
+      "சீன"
+    ],
+    "a": 1
+  },
+  {
+    "id": 314,
+    "q": "வடதுருவத்திற்கு அருகில் இயற்கையில் தோன்றும் பிகோசமான இளஞ்சிவப்பு, சிவப்பு நிற மற்றும் பச்சை நிற ஒளியின் கலவை ________ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "அரோரா",
+      "அரோரா பொரியாலிஸ்",
+      "பெரியாலிஸ்",
+      "அரோரா அஸ்ட்ராலிஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 315,
+    "q": "தென் துருவத்திற்கு அருகில் இயற்கையில் தோன்றும் பிகோசமான இளஞ்சிவப்பு , சிவப்பு நிற மற்றும் பச்சை நிற ஒளியின் கலவை ________ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "அரோரா",
+      "அரோராபொரியாலிஸ்",
+      "அஸ்ட்ராலிஸ்",
+      "அரோரா அஸ்ட்ராலிஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 316,
+    "q": "அரோரா பெரியாலிஸ் எனப்படும் வட துருவ ஜோதி தோன்றும் இடம்",
+    "o": [
+      "அலாஸ்கா",
+      "பாக்லாந்து(நியூசிலாந்து)",
+      "குயின்ஸ்லாந்து",
+      "மெல்பெர்ன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 317,
+    "q": "அரோரா அஸ்ட்ராலீஸ் எனப்படும் தென் துருவ ஜோதி தோன்றும் இடம்",
+    "o": [
+      "அலாஸ்கா",
+      "பாக்லாந்து(நியூசிலாந்து)",
+      "குயின்ஸ்லாந்து",
+      "மெல்பெர்ன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 318,
+    "q": "பிழையை நீக்கு. அண்டார்டிகாவில் இந்தியாவால் அமைக்கப்பட்ட இந்திய அறிவியல் ஆராய்ச்சி நிலையம்",
+    "o": [
+      "ட்சின் கங்கோத்ரி",
+      "கமத்ரேயி",
+      "பாரதி",
+      "டெராடூன்"
+    ],
+    "a": 3
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "8th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS 8th சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS 8th சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 8 - புவியியல் - பாடம் 7: கண்டங்களை ஆராய்தல் (ஆப்பிரிக்கா, ஆஸ்திரேலியா & அண்டார்டிகா)', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_8Geo_L7_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS 8-ஆம் வகுப்பு குடிமையியல் - பாடம் 4: மனித உரிமைகளும் ஐக்கிய நாடுகள் சபையும்</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏛️ NMMS 8th சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social8.html" class="icon-btn" style="text-decoration:none;" title="அனைத்து பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 8 • குடிமையியல் • அலகு 4</span>
+    <h1>4. மனித உரிமைகளும் ஐக்கிய நாடுகள் சபையும்</h1>
+    <p class="subtitle">மொத்தம் 113 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (மாதிரித் தேர்வு)</option>
+          <option value="113">அனைத்து 113 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 113)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+      <div id="cloudSyncStatus" style="display:none; font-size:0.85rem; font-weight:700; margin-bottom:12px; padding:8px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 8 • குடிமையியல் • பாடம் 4: மனித உரிமைகளும் ஐக்கிய நாடுகள் சபையும்";
+const LESSON_SHORT = "8-ஆம் வகுப்பு குடிமையியல் - பாடம் 4: மனித உரிமைகளும் ஐக்கிய நாடுகள் சபையும்";
+const STORAGE_KEY = "nmms_8civ_u4_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "மனித உரிமை என்ற கருத்து ஆரம்பித்த இடம் ________.",
+    "o": [
+      "இந்தியா",
+      "தமிழ்நாடு",
+      "ஐரோப்பா",
+      "சீனா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 2,
+    "q": "மனித உரிமை ஆவணங்களின் முன்னோடியாகக் கருதப்படும் ஆவணம் ________.",
+    "o": [
+      "அரசியல் சட்டங்கள்",
+      "மேக்ன கார்ட்டா",
+      "ஆங்கில உரிமைகள் மசோதா",
+      "ஐ.நா. மனித உரிமை ஆவணம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 3,
+    "q": "மனித உரிமைகளுக்கான உலகளாவிய அறிவிப்பினை வெளியிட்ட அமைப்பு எது?",
+    "o": [
+      "அமெரிக்க ஐக்கிய நாடுகள்",
+      "சார்க் நாடுகள்",
+      "ஐரோப்பிய ஒன்றியம்",
+      "ஐக்கிய நாடுகள் சபை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 4,
+    "q": "மனித உரிமைகளுக்கான உலகளாவிய அறிவிப்பு எந்த ஆண்டு வெளியிடப்பட்டது?",
+    "o": [
+      "1945",
+      "1936",
+      "1949",
+      "1948"
+    ],
+    "a": 3
+  },
+  {
+    "id": 5,
+    "q": "உலக மனித உரிமைகள் தினம் கொண்டாடப்படும் நாள் ________.",
+    "o": [
+      "மார்ச் 8",
+      "டிசம்பர் 1",
+      "மே 1",
+      "டிசம்பர் 10"
+    ],
+    "a": 3
+  },
+  {
+    "id": 6,
+    "q": "உலகிலேயே அதிகமாக மொழிபெயர்க்கப்பட்ட ஆவணம் ________.",
+    "o": [
+      "அமெரிக்க அரசியல் சட்டம்",
+      "மனித உரிமைகளுக்கான உலகளாவிய அறிவிப்பு",
+      "அனைத்துலக வர்த்தக ஒப்பந்தம்",
+      "ஹமுராபியின் தண்டனைச் சட்டங்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 7,
+    "q": "ஐக்கிய நாடுகள் சபை உருவாக்கப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1917",
+      "1939",
+      "1945",
+      "1950"
+    ],
+    "a": 2
+  },
+  {
+    "id": 8,
+    "q": "மனித உரிமைப் பிரகடனத்திலுள்ள சட்டப்பிரிவுகளின் எண்ணிக்கை ________.",
+    "o": [
+      "20",
+      "36",
+      "40",
+      "30"
+    ],
+    "a": 3
+  },
+  {
+    "id": 9,
+    "q": "மனித உரிமையின் அடிப்படை மதிப்புகளாகக் கூறப்படுபவை ________.",
+    "o": [
+      "நீதி, நேர்மை, சட்டம்",
+      "சமூகநீதி, சகோதரத்துவம், சமதர்மம்",
+      "சமத்துவம், சமதர்மம், நேர்மை",
+      "கண்ணியம், நீதி, சமத்துவம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 10,
+    "q": "பின்வருவனவற்றுள் மனித உரிமையின் அடிப்படைப் பண்புகளில் சேராதது எது?",
+    "o": [
+      "இவை அரசால் வழங்கப்படுபவை",
+      "மாற்ற முடியாதவை",
+      "உலகளாவியவை",
+      "சார்புடையவை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 11,
+    "q": "கீழ்க்காணும் கூற்றுகளில் தவறானது எது?",
+    "o": [
+      "மனித உரிமைகள் எப்போதும் தனிநபரிடமிருந்து பறிக்க முடியாதவை",
+      "ஒருவர் தான் விரும்பிய மதத்தைப் பின்பற்றுவதற்கு அரசின் அனுமதி வேண்டும்",
+      "ஒருவர் பேசும் கருத்து மற்றொருவரின் நலனுக்குத் தீங்கு விளைவிப்பதாக இருந்தால், அதனை மறுத்துப்பேச நமக்கு உரிமை உண்டு",
+      "குடும்பங்களில் ஆண் குழந்தைக்கு மட்டும் சிறப்புக் கவனம் செலுத்துவது மனித உரிமைக்கும் சமத்துவத்துக்கும் எதிரானது"
+    ],
+    "a": 1
+  },
+  {
+    "id": 12,
+    "q": "பின்வருவனவற்றுள் மனித உரிமைக்கு எதிரானது ________.",
+    "o": [
+      "கண்ணியமாக வாழ்தல்",
+      "சாதியின் பெயரால் இழிவுபடுத்துதல்",
+      "கருத்துச் சுதந்திரம்",
+      "பாகுபாடின்மை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 13,
+    "q": "நாடுகளுக்கும், அரசுகளின் கொள்கைகளுக்கும் ஏற்ப மனித உரிமைகள் ________.",
+    "o": [
+      "அவ்வப்போது மாறுபவை",
+      "மாறாதவை",
+      "நீக்கப்படுபவை",
+      "நாட்டுக்கு நாடு வேறுபடுபவை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 14,
+    "q": "The full form of 'UNIFEM' is ________.",
+    "o": [
+      "United Nations Development Fund for Wild animals",
+      "United Nations Development Fund for Windmills",
+      "United Nations Development Fund for Women",
+      "United Nations Development Fund for Wolves"
+    ],
+    "a": 2
+  },
+  {
+    "id": 15,
+    "q": "மனித உரிமை என்ற கருத்துக்குள் பொருந்தாதது ________.",
+    "o": [
+      "பேச்சுரிமை",
+      "வாழ்வதற்கான உரிமை",
+      "குற்றத்துக்கு ஏற்ற தண்டனை",
+      "கட்டாயத் தொழிலாளர் முறை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 16,
+    "q": "சரியான கூற்றைத் தேர்ந்தெடு:",
+    "o": [
+      "மனித உரிமைகளின் வரையறை நாட்டுக்கு நாடு வேறுபடுகிறது",
+      "அதிகாரத்தில் உள்ளோர் தம் விருப்பத்துக்கேற்ப வழங்குவதே சாமானியர்களின் வாழ்வுரிமை ஆகும்",
+      "குற்றம் சாட்டப்படும் ஒருவருக்குத் தன்மேல் சுமத்தப்பட்ட குற்றச்சாட்டின் மேல் நேர்மையான விசாரணை நடத்துமாறு கோர உரிமை உண்டு",
+      "காவல்துறையால் கைது செய்யப்படுபவர்கள் அனைவரும் குற்றவாளிகளே"
+    ],
+    "a": 2
+  },
+  {
+    "id": 17,
+    "q": "தேர்தலில் வாக்களிக்கும் உரிமை என்பது ________.",
+    "o": [
+      "கருத்துரிமை",
+      "வாழ்வதற்கான உரிமை",
+      "அரசியல் உரிமை",
+      "புரட்சிக்கான உரிமை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 18,
+    "q": "மனித உரிமைகள் ஆணையத்தின் தலைவராக இருந்த எலினார் அம்மையாரின் கணவர் யார்?",
+    "o": [
+      "தியோடர் ரூஸ்வெல்ட்",
+      "பிராங்க்ளின் டி. ரூஸ்வெல்ட்",
+      "ரூதர்போர்டு",
+      "பராக் ஒபாமா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 19,
+    "q": "சிவில் அல்லது வாழ்வியல் உரிமைகள் ________.",
+    "o": [
+      "நாட்டுக்கு நாடு வேறுபடும்",
+      "நாடுகளுக்கிடையே ஒப்பந்தங்கள் மூலம் நிர்ணயிக்கப்படும்",
+      "உலகம் முழுவதும் ஒரே மாதிரியானவை",
+      "இயற்கையாக அமையப் பெற்றவை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 20,
+    "q": "UDHR என்பது ________.",
+    "o": [
+      "பெண்களுக்கான ஐக்கிய நாடுகளின் மேம்பாட்டு நிதி அமைப்பு",
+      "உலக மனித உரிமைகள் பிரகடனம்",
+      "மாநில மனித உரிமைகள் ஆணையம்",
+      "தேசிய மனித உரிமைகள் ஆணையம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 21,
+    "q": "மனித உரிமையில் அடங்காதது ________.",
+    "o": [
+      "வழிபடும் உரிமை",
+      "பொருளாதார உரிமை",
+      "அனுமதியின்றி நாடுகளுக்கிடையே பயணிப்பது",
+      "வாக்களிக்கும் உரிமை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 22,
+    "q": "இந்தியாவில் தேசிய மனித உரிமைகள் ஆணையம் நிறுவப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1991",
+      "1993",
+      "1965",
+      "1998"
+    ],
+    "a": 1
+  },
+  {
+    "id": 23,
+    "q": "தேசிய மனித உரிமைகள் ஆணையத்தின் தலைவர் மற்றும் உறுப்பினர்கள் ________.",
+    "o": [
+      "மக்களால் தேர்ந்தெடுக்கப்படுகிறார்கள்",
+      "குடியரசுத் தலைவரால் நியமிக்கப்படுகிறார்கள்",
+      "ஐ.நா. சபையால் நியமிக்கப்படுகிறார்கள்",
+      "அரசு அதிகாரிகளால் நியமிக்கப்படுகிறார்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 24,
+    "q": "SHRC என்பது ________.",
+    "o": [
+      "பெண்களுக்கான ஐக்கிய நாடுகளின் மேம்பாட்டு நிதி அமைப்பு",
+      "உலக மனித உரிமைகள் பிரகடனம்",
+      "மாநில மனித உரிமைகள் ஆணையம்",
+      "தேசிய மனித உரிமைகள் ஆணையம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 25,
+    "q": "இந்தியாவில் தேசிய மனித உரிமைகள் ஆணையத்தின் தலைவராக யார் தேர்ந்தெடுக்கப்படுகிறார்?",
+    "o": [
+      "மனித உரிமை செயற்பாட்டாளர்",
+      "ஓய்வுபெற்ற உச்சநீதிமன்றத் தலைமை நீதிபதி",
+      "குடியரசுத்தலைவர் விரும்பிய யாரேனும் ஒருவர்",
+      "ஓய்வு பெற்ற உயர்நீதிமன்ற நீதிபதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 26,
+    "q": "குழந்தைத் தொழிலாளர் முறையைத் தடை செய்யும் இந்திய அரசியலமைப்புச் சட்டப் பிரிவு ________.",
+    "o": [
+      "பிரிவு 246",
+      "பிரிவு 356",
+      "பிரிவு 24",
+      "பிரிவு 45"
+    ],
+    "a": 2
+  },
+  {
+    "id": 27,
+    "q": "மனித உரிமைகளைப் பாதுகாக்கவும், மனித உரிமை மீறல்களை முடிவுக்குக் கொண்டுவரவும் முயற்சிக்கும் அரசு சாரா நிறுவனம் ________.",
+    "o": [
+      "யுனெஸ்கோ",
+      "செஞ்சிலுவைச் சங்கம்",
+      "பீட்டா",
+      "ஆம்னஸ்டி இன்டர் நேஷனல்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 28,
+    "q": "பொருந்தாததைக் கண்டுபிடி:",
+    "o": [
+      "குழந்தைகள் பாதுகாப்பு நிதியம்",
+      "உலக சுகாதார நிறுவனம்",
+      "மனித உரிமைகள் கண்காணிப்பகம்",
+      "ஆம்னஸ்டி இன்டர்நேஷனல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 29,
+    "q": "குழந்தை என்ற வரையறைக்குள் வருபவர்கள் ________.",
+    "o": [
+      "0 - 18 வயதுடையோர்",
+      "0 - 14 வயதுடையோர்",
+      "0 - 10 வயதுடையோர்",
+      "0 - 21 வயதுடையோர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 30,
+    "q": "ஐ.நா. சபையால் சர்வதேசக் குழந்தைகள் ஆண்டாக அறிவிக்கப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1979",
+      "1989",
+      "2009",
+      "2019"
+    ],
+    "a": 0
+  },
+  {
+    "id": 31,
+    "q": "கீழ்க்கண்டவற்றில் எந்த அமைப்பின் தலைவர் தேசிய மனித உரிமை ஆணையத்தில் நேரிணை உறுப்பினராக இல்லை?",
+    "o": [
+      "சிறுபான்மையினருக்கான தேசிய ஆணையம்",
+      "பட்டியல் சமூகத்திற்கான தேசிய ஆணையம்",
+      "பழங்குடியினருக்கான தேசிய ஆணையம்",
+      "மாற்றுத் திறனாளிகளுக்கான தேசிய ஆணையம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 32,
+    "q": "6 முதல் 14 வயது வரையிலான அனைத்துக் குழந்தைகளுக்கும் இலவசக் கட்டாயக்கல்வி வழங்க வகை செய்யும் சட்டம் ________.",
+    "o": [
+      "குழந்தைத் தொழிலாளர் தடைச் சட்டம்",
+      "தொழிலாளர் நல உரிமைச் சட்டம்",
+      "கல்வி உரிமைச் சட்டம்",
+      "சிறார் நீதிச்சட்டம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 33,
+    "q": "பாலியல் குற்றங்களிலிருந்து குழந்தைகளைப் பாதுகாக்க இயற்றப்பட்ட சட்டம் ________.",
+    "o": [
+      "இந்திய தண்டனைச் சட்டம்",
+      "சிறார் நலன் சட்டம்",
+      "தொழிலாளர் மேம்பாட்டுச் சட்டம்",
+      "போக்சோ சட்டம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 34,
+    "q": "எந்த வயதுக்குக் கீழுள்ள குழந்தைகளைப் பணிக்கு அமர்த்துவது சட்டப்படிக் குற்றம்?",
+    "o": [
+      "10",
+      "18",
+      "15",
+      "16"
+    ],
+    "a": 2
+  },
+  {
+    "id": 35,
+    "q": "குழந்தைகளுக்கு எதிரான அநீதிகளைப் புகாரளிக்க உருவாக்கப்பட்ட உதவி மையத்தின் தொலைபேசி எண் ________.",
+    "o": [
+      "108",
+      "101",
+      "1008",
+      "1098"
+    ],
+    "a": 3
+  },
+  {
+    "id": 36,
+    "q": "தமிழ்நாடு மனித உரிமைகள் ஆணையத் தலைமையகம் அமைந்துள்ள இடம் ________.",
+    "o": [
+      "புதுடெல்லி",
+      "சென்னை",
+      "மும்பை",
+      "கொல்கத்தா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 37,
+    "q": "தேசிய மனித உரிமைகள் ஆணையம் குறித்த தவறான கூற்றைக் கண்டறியவும்:",
+    "o": [
+      "ஒரு சட்ட ரீதியான அமைப்பு",
+      "ஓர் அரசியலமைப்பு சார்ந்த அமைப்பு",
+      "ஒரு சுதந்திரமான அமைப்பு",
+      "பலதரப்பு நிறுவனங்களைக் கொண்டது"
+    ],
+    "a": 1
+  },
+  {
+    "id": 38,
+    "q": "தேசிய மனித உரிமைகள் ஆணையத் தலைவரின் பதவிக்காலம் என்ன?",
+    "o": [
+      "5 ஆண்டுகள் அல்லது 62 வயது வரை",
+      "5 ஆண்டுகள் அல்லது 65 வயது வரை",
+      "6 ஆண்டுகள் அல்லது 65 வயது வரை",
+      "5 ஆண்டுகள் அல்லது 70 வயது வரை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 39,
+    "q": "பெண்களின் திருமண வயது 21 என நிர்ணயித்த சட்டம் ________.",
+    "o": [
+      "பெண்கள் சொத்துரிமைச்சட்டம்",
+      "இந்து திருமணச்சட்டம்",
+      "குழந்தைத் தொழிலாளர் சட்டம்",
+      "கல்வி உரிமைச் சட்டம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 40,
+    "q": "பெண்களைப் பாதுகாக்கும் வகையில் குடும்ப வன்முறைத் தடுப்புச்சட்டம் இயற்றப்பட்ட ஆண்டு ________.",
+    "o": [
+      "2002",
+      "2005",
+      "2015",
+      "1995"
+    ],
+    "a": 1
+  },
+  {
+    "id": 41,
+    "q": "உலக மனித உரிமைகள் தினம் டிசம்பர் 10-ல் கொண்டாடப்படுவதற்கான காரணம் ________.",
+    "o": [
+      "ஐ.நா. சபை உருவான நாள்",
+      "இரண்டாம் உலகப்போர் முடிவுற்ற நாள்",
+      "எலினார் ரூஸ்வெல்ட் பிறந்த நாள்",
+      "ஐ.நா. சபை மனித உரிமைப் பிரகடனத்தை வெளியிட்ட நாள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 42,
+    "q": "பின்வரும் கூற்றுகளை ஆராய்க:\n(i) மனித உரிமைகள் என்பவை ஒவ்வொரு மனிதருக்குமான சமத்துவம் மற்றும் கண்ணியம் பற்றியதாகும்.\n(ii) பெற்றோரின் பூர்வீகச் சொத்துகளில் பெண் குழந்தைகளுக்கும் சம உரிமை உண்டு.\n(iii) தேசிய மனித உரிமைகள் ஆணையத்தின் தலைவர் பொறுப்பினை இந்தியப் பிரதமரே ஏற்றுள்ளார்.\n(iv) வயதான பெற்றோரைப் பராமரித்துக் காப்பாற்றுவது அவர்களது பிள்ளைகளின் கடமையாகும்.",
+    "o": [
+      "i, ii சரி; iii, iv தவறு",
+      "i, ii, iii சரி; iv தவறு",
+      "i, ii, iv சரி; iii தவறு",
+      "i, ii தவறு; iii, iv சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "கீழ்க்காணும் கூற்றுகளில் தவறான கூற்றுகள் எவை?\ni. மனித உரிமைகள் மற்றும் வாழ்வியல் உரிமைகள் ஒரே மாதிரியானவை.\nii. மனித உரிமைகள் - பிறப்பின் அடிப்படையில் இயற்கையாக அமையப் பெற்ற உரிமைகள்.\niii. மனித உரிமைகளின் பாதுகாப்பை உறுதி செய்வதற்காகத் தேசிய, மாநில அளவிலான மனித உரிமைகள் ஆணையம் நிறுவப்பட்டுள்ளது.\niv. பாதிக்கப்பட்டவர்களுக்குத் தண்டனை வழங்க தேசிய மனித உரிமைகள் ஆணையம் அதிகாரம் பெற்றுள்ளது.",
+    "o": [
+      "i, iv",
+      "i, iii",
+      "ii, iv",
+      "i, ii"
+    ],
+    "a": 0
+  },
+  {
+    "id": 44,
+    "q": "சிவில் அல்லது வாழ்வியல் உரிமைகள் ________ அடிப்படையில் அமையப் பெற்றவை ஆகும்.",
+    "o": [
+      "அதிகாரத்தின்",
+      "அரசியல் அமைப்புச் சட்டத்தின்",
+      "இயற்கை நியாயத்தின்",
+      "ஆட்சி செய்வோர் விருப்பத்தின்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 45,
+    "q": "மனித உரிமை அமைப்புகள் குறித்த தவறான கூற்று எது?",
+    "o": [
+      "அரசாங்கங்களின் மனித உரிமை மீறல் நடவடிக்கைகளைக் கண்காணிக்கின்றன",
+      "மனித உரிமைகளை மதிக்கும்படி வலியுறுத்துகின்றன",
+      "மனித உரிமைகளுக்குச் சட்ட அங்கீகாரம் கிடைக்க முயற்சி செய்கின்றன",
+      "நாடுகளுக்கிடையே வர்த்தகம் செய்கின்றன"
+    ],
+    "a": 3
+  },
+  {
+    "id": 46,
+    "q": "பொருத்துக:\n(i) ஐ.நா. சபை மனித உரிமைப் பிரகடனம் - A. 1997\n(ii) இந்திய மனித உரிமைகள் ஆணையம் - B. 2012\n(iii) போக்சோ சட்டம் - C. 1993\n(iv) தமிழ்நாடு மனித உரிமைகள் ஆணையம் - D. 1948",
+    "o": [
+      "i-A, ii-C, iii-D, iv-B",
+      "i-A, ii-B, iii-D, iv-C",
+      "i-C, ii-D, iii-A, iv-B",
+      "i-D, ii-C, iii-B, iv-A"
+    ],
+    "a": 3
+  },
+  {
+    "id": 47,
+    "q": "கீழ்க்காணும் கூற்றுகளில் சரியான கூற்று / கூற்றுகள் எவை?\ni. சிவில் உரிமைகள் என்பன பிறப்புடன் உள்ளார்ந்த அடிப்படை உரிமைகளாகும்.\nii. குழந்தைகள் ஒரு முக்கியமான தேசியச் சொத்தாகக் கருதப்படுகிறார்கள்.\niii. பிரிவு 39(f) குழந்தைத் தொழிலாளர் முறையைத் தடை செய்கிறது.\niv. 15 வயது பூர்த்தியடையாத எந்த ஒரு குழந்தையையும் வேலைக்கு அமர்த்தலாம்.",
+    "o": [
+      "i, iv",
+      "i, iii, iv",
+      "ii மட்டும்",
+      "i தவிர அனைத்தும்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 48,
+    "q": "கூற்று: குழந்தைகள் தேசியச் சொத்தாகக் கருதப்படுகிறார்கள்.\nகாரணம்: பெற்றோரின் சொத்துகள் குழந்தைகளுக்குச் சென்று சேர்வதால் அவர்கள் தேசியச் சொத்தாக இருக்கிறார்கள்.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று காரணம் இரண்டும் சரி",
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்று, காரணம் இரண்டும் தவறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 49,
+    "q": "18 வயதுக்குக் கீழுள்ள பெண் குழந்தைக்குத் திருமண ஏற்பாடு செய்யப்பட்டால் அது குறித்து ரகசியமாகப் புகாரளிக்க அழைக்க வேண்டிய தொலைபேசி எண் ________.",
+    "o": [
+      "1088",
+      "1098",
+      "1089",
+      "1099"
+    ],
+    "a": 1
+  },
+  {
+    "id": 50,
+    "q": "இரண்டாம் உலகப் போருக்குப் பின் மனித உரிமைகளைப் பாதுகாக்க பல நடவடிக்கைகளை எடுத்துள்ள அமைப்பு எது?",
+    "o": [
+      "ஐ.நா. சபை",
+      "சர்வதேச நீதிமன்றம்",
+      "உச்ச நீதிமன்றம்",
+      "இவைகளில் எதுவும் இல்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 51,
+    "q": "1995 ஆம் ஆண்டில் உலகம் முழுவதிலும் இருந்து பெண்கள் கூடிய இடம் ________.",
+    "o": [
+      "நியூடெல்லி",
+      "சென்னை",
+      "பெய்ஜிங்",
+      "டார்ஜிலிங்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 52,
+    "q": "மனித உரிமைகளின் 'நவீன சர்வதேச மகாசாசனம்' என அழைக்கப்படுவது ________.",
+    "o": [
+      "மனித உரிமைகளுக்கான உலகளாவிய அறிவிப்பு",
+      "தேசிய மனித உரிமைகள் ஆணையம்",
+      "மாநில மனித உரிமைகள் ஆணையம்",
+      "சர்வதேசப் பெண்கள் ஆண்டு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 53,
+    "q": "பொருத்துக: (NMMS-2016)\n(a) டிசம்பர் 10 - (i) ஐ.நா. தினம்\n(b) அக்டோபர் 24 - (ii) உலக மக்கள் தொகை தினம்\n(c) ஜூலை 11 - (iii) உலக எழுத்தறிவு தினம்\n(d) செப்டம்பர் 8 - (iv) மனித உரிமைகள் தினம்",
+    "o": [
+      "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+      "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
+      "(a)-(iv), (b)-(i), (c)-(iii), (d)-(ii)",
+      "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)"
+    ],
+    "a": 3
+  },
+  {
+    "id": 54,
+    "q": "இனம், பாலினம், தேசிய இனம், மொழி மற்றும் சமய வேறுபாடுகளின்றி அனைத்து மனிதர்களுக்குமான இயல்பான உரிமைகள் ________ ஆகும்.",
+    "o": [
+      "வாழ்வியல் உரிமை",
+      "சமூக உரிமை",
+      "மனித உரிமை",
+      "கலாச்சார உரிமைகள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 55,
+    "q": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:\nஅடிப்படை உரிமைகள் மற்றும் சுதந்திரங்களின் தொகுப்பானது ________.",
+    "o": [
+      "ஐரோப்பிய மற்றும் ஆப்பிரிக்க நாடுகளில் வேரூன்றி இருந்தது",
+      "அமெரிக்க மற்றும் இந்திய நாடுகளில் வேரூன்றி இருந்தது",
+      "ஐரோப்பிய மற்றும் அமெரிக்க நாடுகளில் வேரூன்றி இருந்தது",
+      "அமெரிக்க மற்றும் ஆஸ்திரேலிய நாடுகளில் வேரூன்றி இருந்தது"
+    ],
+    "a": 2
+  },
+  {
+    "id": 56,
+    "q": "உலகிலேயே முதன்முதலில் 'ஒரு நாட்டை ஆளும் அரசரையும் சட்டத்திற்கு உட்படுத்திச் சாசனம் எழுதிய நாடு' ________.",
+    "o": [
+      "இங்கிலாந்து",
+      "அமெரிக்கா",
+      "இந்தியா",
+      "பிரான்ஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 57,
+    "q": "உலகிலேயே முதன்முதலில் 'சட்டத்தின் முன் அனைவரும் சமம்' என்று கூறிய சாசனம் இயற்றப்பட்ட நாடு ________.",
+    "o": [
+      "இங்கிலாந்து",
+      "அமெரிக்கா",
+      "இந்தியா",
+      "பிரான்ஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 58,
+    "q": "சரியான கூற்றைத் தேர்ந்தெடுக்கவும்:",
+    "o": [
+      "மாநில மனித உரிமைகள் ஆணையம் அரசியலமைப்பின் 7 வது அட்டவணையின் கீழுள்ள சில துறைகளில் மனித உரிமை மீறல்களை விசாரிக்கும்",
+      "மாநில மனித உரிமைகள் ஆணையம் ஒரு தலைவர் மற்றும் மூன்று உறுப்பினர்களைக் கொண்டது ஆகும்",
+      "1 மற்றும் 2",
+      "எதுவுமில்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 59,
+    "q": "சரியான இணையைத் தேர்ந்தெடுக்கவும்: (NMMS-2018)",
+    "o": [
+      "ஐ.நா. தினம் - மார்ச் 8",
+      "சர்வதேச பெண்கள் தினம் - நவம்பர் 19",
+      "மனித உரிமைகள் தினம் - டிசம்பர் 10",
+      "தேசிய ஒருமைப்பாட்டு தினம் - அக்டோபர் 24"
+    ],
+    "a": 2
+  },
+  {
+    "id": 60,
+    "q": "தேசிய மனித உரிமைகள் ஆணையம் குறித்த பின்வரும் எந்தக் கூற்றுச் சரியானது அன்று?",
+    "o": [
+      "இது 1993 இல் நிறுவப்பட்டது",
+      "மனித உரிமை மீறல் வழக்குகளில் குற்றவாளியைத் தண்டிக்க எந்த உரிமையும் இல்லை",
+      "இந்த ஆணையத்தின் தலைவரும் உறுப்பினர்களும் இந்திய உச்ச நீதிமன்றத்தால் நியமிக்கப்படுகிறார்கள்",
+      "இந்த ஆணையம் தனது ஆண்டு அறிக்கையை மத்திய அரசு மற்றும் மாநில அரசுகளுக்கு அனுப்புகிறது"
+    ],
+    "a": 2
+  },
+  {
+    "id": 61,
+    "q": "சிறார் உதவித் தொடர்பு (Child helpline) எண் ________. (NMMS-2015-16)",
+    "o": [
+      "4172",
+      "1091",
+      "139",
+      "1098"
+    ],
+    "a": 3
+  },
+  {
+    "id": 62,
+    "q": "ஐக்கிய நாடுகள் சபையின் சாசனச் சட்டம் உருவாக்கப்பட்ட மாநாடு ________.",
+    "o": [
+      "வட்டமேசை மாநாடு",
+      "பிரான்ஸ் மாநாடு",
+      "சான்பிரான்சிஸ்கோ மாநாடு",
+      "இங்கிலாந்து மாநாடு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 63,
+    "q": "'உலக மனித உரிமைகள் வரலாற்றில் ஒரு மைல்கல்' என்று அழைக்கப்படுவது ________.",
+    "o": [
+      "ஐக்கிய நாடுகள் சபையின் தோற்றம்",
+      "உலக பொது நீதிமன்றம் உருவானது",
+      "உலக பொது சுகாதார நிறுவனம் ஏற்படுத்தப்பட்டது",
+      "உலக மனித உரிமைகள் அறிவிப்பு ஐ.நா.வால் ஏற்றுக் கொள்ளப்பட்டது"
+    ],
+    "a": 3
+  },
+  {
+    "id": 64,
+    "q": "உலக மனித உரிமைகள் பிரகடனம் வெளியிடப்பட்ட இடம் ________.",
+    "o": [
+      "பாரிஸ் நகரம்",
+      "புதுடில்லி",
+      "டோக்கியோ",
+      "வாஷிங்டன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 65,
+    "q": "பொருத்துக:\ni. சட்டப்பிரிவு 24 - 1. ஆரோக்கியமாகக் குழந்தைகள் வளர வழி செய்தல்\nii. சட்டப்பிரிவு 39(f) - 2. இலவசக் கட்டாயக் கல்வி (6 - 14 வயது வரை)\niii. சட்டப்பிரிவு 45 - 3. குழந்தைத் தொழிலாளர் முறையைத் தடை செய்தல்\niv. சட்டப்பிரிவு 21A - 4. 6 வயது வரை குழந்தைப் பராமரிப்பு மற்றும் கல்வி",
+    "o": [
+      "i-2, ii-4, iii-1, iv-3",
+      "i-3, ii-1, iii-4, iv-2",
+      "i-2, ii-3, iii-1, iv-4",
+      "i-3, ii-4, iii-1, iv-2"
+    ],
+    "a": 1
+  },
+  {
+    "id": 66,
+    "q": "'மக்கள் அனைவருக்கும் தங்களின் சொந்த மதத்தைத் தேர்ந்தெடுக்கும் உரிமை உண்டு' என்று கூறியவர் ________.",
+    "o": [
+      "அலெக்சாண்டர்",
+      "சாக்ரடீஸ்",
+      "மகா சைரஸ்",
+      "கன்பூசியஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 67,
+    "q": "'மகா சைரஸ்' என்ற மன்னரால் செதுக்கப்பட்ட 'சைரஸ் சிலிண்டரில்' பயன்படுத்தப்பட்ட எழுத்துக்கள் ________.",
+    "o": [
+      "சீன எழுத்துக்கள்",
+      "கியூனிபார்ம் எழுத்துக்கள்",
+      "தமிழ் எழுத்துக்கள்",
+      "ஆங்கில எழுத்துக்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 68,
+    "q": "பாரசீக மன்னர் 'மகா சைரஸ்'-ஆல் செதுக்கப்பட்ட சைரஸ் சிலிண்டரில் பயன்படுத்தப்பட்ட மொழி ________.",
+    "o": [
+      "தமிழ்",
+      "ஆங்கிலம்",
+      "பிரெஞ்சு மொழி",
+      "அக்காடியன் மொழி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 69,
+    "q": "ஐ.நா. சபையின் 6 அலுவல் மொழிகளிலும் மொழிபெயர்க்கப்பட்டுள்ள தொன்மையான ஆவணம் ________.",
+    "o": [
+      "சைரஸ் சிலிண்டர்",
+      "மனித உரிமைகளுக்கான பிரகடனம்",
+      "உலக பொது சுகாதார நிறுவனத்தின் அறிக்கைகள்",
+      "இவற்றில் எதுவும் இல்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 70,
+    "q": "கல்வி உரிமைச் சட்டம் நடைமுறைப்படுத்தப்பட்ட ஆண்டு ________. (NMMS 2019-20)",
+    "o": [
+      "2008",
+      "2009",
+      "2010",
+      "2011"
+    ],
+    "a": 1
+  },
+  {
+    "id": 71,
+    "q": "2018-ம் ஆண்டில் ஐ.நா.வின் மனித உரிமைகள் சபைக்கு அதிக வாக்குகள் வித்தியாசத்தில் தேர்ந்தெடுக்கப்பட்ட உறுப்பினர் நாடு எது? (NMMS-2018)",
+    "o": [
+      "வங்கதேசம்",
+      "நேபாளம்",
+      "சீனா",
+      "இந்தியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 72,
+    "q": "கீழ்க்கண்டவற்றுள் எது மனித உரிமையின் அடிப்படைப் பண்புகளில் ஒன்று ஆகும்?",
+    "o": [
+      "இயல்பானவை",
+      "மாற்றக்கூடியவை",
+      "பிரிக்க முடியும்",
+      "தேசியத்திற்கு சொந்தமானது"
+    ],
+    "a": 0
+  },
+  {
+    "id": 73,
+    "q": "மனித உரிமைகளில் உள்ள முதன்மைப் பிரிவுகளின் எண்ணிக்கை ________.",
+    "o": [
+      "30",
+      "5",
+      "21",
+      "18"
+    ],
+    "a": 1
+  },
+  {
+    "id": 74,
+    "q": "கீழ்க்கண்டவற்றுள் எது வாழ்வியல் உரிமைகளில் ஒன்று அன்று?",
+    "o": [
+      "சுதந்திரம்",
+      "நியாயமற்ற முறையில் கைது செய்யாமை",
+      "கருத்துச் சுதந்திரம்",
+      "அடிமைத் தளையில் இருந்து விடுபடுதல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 75,
+    "q": "கீழ்க்கண்டவற்றுள் எது அரசியல் உரிமைகளில் ஒன்று அன்று?",
+    "o": [
+      "வாக்களிக்கும் உரிமை",
+      "பேச்சுரிமை",
+      "கருத்து சுதந்திரம்",
+      "சொத்துரிமை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 76,
+    "q": "'கல்வி பெறும் உரிமை' எவ்வகையைச் சார்ந்தது?",
+    "o": [
+      "வாழ்வியல் உரிமை",
+      "அரசியல் உரிமை",
+      "சமூக உரிமைகள்",
+      "பொருளாதார உரிமைகள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 77,
+    "q": "தமிழ்நாட்டில் மாநில மனித உரிமைகள் ஆணையம் உருவாக்கப்பட்ட நாள் ________.",
+    "o": [
+      "ஏப்ரல் 17, 1996",
+      "ஏப்ரல் 17, 1997",
+      "ஏப்ரல் 17, 1998",
+      "ஏப்ரல் 17, 1999"
+    ],
+    "a": 1
+  },
+  {
+    "id": 78,
+    "q": "'தகவல்களைப் பெறும் உரிமை' என்பது எவ்வகையைச் சார்ந்தது?",
+    "o": [
+      "மனித உரிமைகள்",
+      "அரசியல் உரிமைகள்",
+      "இவை இரண்டும்",
+      "இவற்றில் எதுவுமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 79,
+    "q": "தேசிய மனித உரிமைகள் ஆணையத்தின் தலைவர் (கையேட்டின்படி) ________. (NMMS-2016)",
+    "o": [
+      "ஸ்ரீ சத்யேந்திர பால்",
+      "அருண் குமார் மிஸ்ரா",
+      "கே.ஜி. பாலகிருஷ்ணன்",
+      "ஸ்ரீ எச்.எல். தத்து"
+    ],
+    "a": 1
+  },
+  {
+    "id": 80,
+    "q": "மனித உரிமைகள் பற்றிய கீழ்க்காணும் கூற்றுகளில் எது தவறானது?",
+    "o": [
+      "இவை உலகில் உள்ள அனைத்து நாடுகளுக்கும் உரியதாகும்",
+      "எந்த ஒரு தேசமும் தனிநபருக்கான மனித உரிமைகளைப் பறிக்க முடியாது",
+      "வாக்குரிமை அடிப்படையில் இயற்கையாக அமையப் பெற்ற அடிப்படை உரிமைகள் ஆகும்",
+      "இவை இனம், மதம், வயது, மொழி போன்றவற்றைப் பொருட்படுத்தாது"
+    ],
+    "a": 2
+  },
+  {
+    "id": 81,
+    "q": "சிவில் உரிமைகள் பற்றிய கீழ்க்காணும் கூற்றுகளில் எது சரியானது?",
+    "o": [
+      "இவை குடியுரிமை பெறுவதன் மூலம் ஒருவர் அனுபவிக்கும் உரிமைகள் ஆகும்",
+      "இவற்றின் மூலம் ஒரு நாடு சுதந்திரங்களை வழங்கவோ அல்லது மறுக்கவோ முடியாது",
+      "இவை பிறப்பின் அடிப்படையில் உருவாக்கப்படுகின்றன",
+      "இவை அரசியல் சட்டம் சாராதவை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 82,
+    "q": "கீழ்க்காண்பவைகளில் எது தேசிய மனித உரிமைகள் ஆணையத்தின் 5 பிரிவுகளில் ஒன்று அன்று?",
+    "o": [
+      "சுகாதாரப் பிரிவு",
+      "சட்டப்பிரிவு",
+      "புலனாய்வுப் பிரிவு",
+      "பயிற்சி அளித்தல் பிரிவு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 83,
+    "q": "பொருத்துக:\ni. தொழிற்சாலைச் சட்டம் - 1. 1948\nii. தோட்டத் தொழிலாளர்கள் சட்டம் - 2. 1961\niii. சுரங்கச் சட்டம் - 3. 1951\niv. மகப்பேறு நலச்சட்டம் - 4. 1952",
+    "o": [
+      "i-4, ii-2, iii-1, iv-3",
+      "i-1, ii-3, iii-4, iv-2",
+      "i-1, ii-4, iii-2, iv-3",
+      "i-4, ii-1, iii-2, iv-3"
+    ],
+    "a": 1
+  },
+  {
+    "id": 84,
+    "q": "தமிழ்நாடு மனித உரிமைகள் ஆணைய உறுப்பினர்களின் மொத்த எண்ணிக்கை (தலைவர் உட்பட) ________.",
+    "o": [
+      "இரண்டு",
+      "மூன்று",
+      "நான்கு",
+      "ஐந்து"
+    ],
+    "a": 1
+  },
+  {
+    "id": 85,
+    "q": "இந்தியாவில் முதன் முதலாக அறிமுகப்படுத்தப்பட்ட 24 மணி நேர கட்டணமில்லா அவசரத் தொலைதொடர்புச் சேவை (குழந்தைகளுக்கான) எண் ________.",
+    "o": [
+      "100",
+      "108",
+      "1089",
+      "1098"
+    ],
+    "a": 3
+  },
+  {
+    "id": 86,
+    "q": "ஐ.நா. சபையின் பொதுச் செயலாளர் ________.",
+    "o": [
+      "பான் கீ மூன்",
+      "ஜோ பைடன்",
+      "அண்டோனியோ கட்டரஸ்",
+      "அமர்த்தியா சென்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 87,
+    "q": "பொருந்தாத இணையைத் தெரிவு செய்க:",
+    "o": [
+      "இந்து விதவை மறுமணச் சட்டம் - 1856",
+      "வரதட்சணைத் தடைச் சட்டம் - 1961",
+      "இந்து வாரிசுச் சட்டம் - 1986",
+      "இந்து திருமணச் சட்டம் - 1955"
+    ],
+    "a": 2
+  },
+  {
+    "id": 88,
+    "q": "'UDHR' என்பதன் விரிவாக்கம் ________.",
+    "o": [
+      "Universal Declaration of Hungry Rights",
+      "Universal Declaration of Holy Rights",
+      "Universal Declaration of Human Rights",
+      "Universal Declaration of Health Rights"
+    ],
+    "a": 2
+  },
+  {
+    "id": 89,
+    "q": "'NHRC' என்பதன் விரிவாக்கம் ________.",
+    "o": [
+      "National Heart Rights Commission",
+      "National Habitation Rights Commission",
+      "National Habits Rights Commission",
+      "National Human Rights Commission"
+    ],
+    "a": 3
+  },
+  {
+    "id": 90,
+    "q": "'SHRC' என்பதன் விரிவாக்கம் ________.",
+    "o": [
+      "State Heart Rights Commission",
+      "State Habitation Rights Commission",
+      "State Habits Rights Commission",
+      "State Human Rights Commission"
+    ],
+    "a": 3
+  },
+  {
+    "id": 91,
+    "q": "இந்தியாவின் உச்சநீதிமன்றத் தலைமை நீதிபதி (கையேட்டின்படி) யார்?",
+    "o": [
+      "M. கோபால்",
+      "N.V. இரமணா",
+      "M.K. குன்ஹா",
+      "இவர்களில் எவருமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 92,
+    "q": "யுனிபெம் (UNIFEM) என்பது ________.",
+    "o": [
+      "ஐரோப்பியப் பெண்களுக்கான நிதி அமைப்பு",
+      "தேசியப் பெண்கள் மேம்பாட்டு நிதி அமைப்பு",
+      "பெண்களுக்கான ஐக்கிய நாடுகளின் மேம்பாட்டு நிதி அமைப்பு",
+      "ஐரோப்பா மற்றும் பிரான்சில் தொடங்கப்பட்ட பெண்களுக்கான நிதி முனையம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 93,
+    "q": "ஐக்கிய நாடுகள் சபையின் மனித உரிமை ஆணையத்தின் முதல் தலைவர் ________.",
+    "o": [
+      "மகாசைரஸ்",
+      "ஜார்ஜ்புஷ்",
+      "ஜான் கென்னடி",
+      "எலினார் ரூஸ்வெல்ட்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 94,
+    "q": "அடிமைகளை விடுவித்த முதல் பாரசீக மன்னன் ________ ஆவார்.",
+    "o": [
+      "எலினார்",
+      "ரூஸ்வெல்ட்",
+      "மகாசைரஸ்",
+      "அசோகர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 95,
+    "q": "சைரஸ் சிலிண்டரின் காலம் ________.",
+    "o": [
+      "கி.பி. 539",
+      "கி.மு. 739",
+      "கி.மு. 539",
+      "கி.மு. 639"
+    ],
+    "a": 2
+  },
+  {
+    "id": 96,
+    "q": "தேசிய மனித உரிமைகள் ஆணையத் தலைமையகம் அமைந்துள்ள இடம் ________.",
+    "o": [
+      "புதுடெல்லி",
+      "சென்னை",
+      "மும்பை",
+      "கொல்கத்தா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 97,
+    "q": "NHRC என்பது ________.",
+    "o": [
+      "தேசிய மனித உரிமைகள் அமைப்பு",
+      "தேசிய மனித உரிமைகள் ஆணையம்",
+      "உலக சுகாதார நிறுவனம்",
+      "மாநில மனித உரிமைகள் அமைப்பு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 98,
+    "q": "குழந்தைகளின் உரிமைகள் தொடர்பான ஐக்கிய நாடுகளின் மாநாடு நடைபெற்ற ஆண்டு ________.",
+    "o": [
+      "1989",
+      "1999",
+      "2010",
+      "2020"
+    ],
+    "a": 0
+  },
+  {
+    "id": 99,
+    "q": "பெண்களைக் கேலி செய்வதற்கு எதிரான சட்டம் இயற்றப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1977",
+      "1967",
+      "1999",
+      "1997"
+    ],
+    "a": 3
+  },
+  {
+    "id": 100,
+    "q": "பெண்களை அநாகரிகமாகச் சித்தரித்தலுக்கெதிரான சட்டம் இயற்றப்பட்ட ஆண்டு ________.",
+    "o": [
+      "1999",
+      "2000",
+      "1950",
+      "1969"
+    ],
+    "a": 0
+  },
+  {
+    "id": 101,
+    "q": "ஐ.நா. சபை எந்த ஆண்டைச் சர்வதேசப் பெண்கள் ஆண்டாக அறிவித்துள்ளது?",
+    "o": [
+      "1969",
+      "1968",
+      "1978",
+      "1979"
+    ],
+    "a": 2
+  },
+  {
+    "id": 102,
+    "q": "பிரான்சில் குடிமக்களின் உரிமைகள் பற்றிய மசோதா எந்த ஆண்டு அறிவிக்கப்பட்டது?",
+    "o": [
+      "1989",
+      "1970",
+      "1789",
+      "1769"
+    ],
+    "a": 2
+  },
+  {
+    "id": 103,
+    "q": "அமெரிக்க அரசியலமைப்புச் சட்டம் எந்த ஆண்டு இயற்றப்பட்டது?",
+    "o": [
+      "1768",
+      "1769",
+      "1779",
+      "1791"
+    ],
+    "a": 3
+  },
+  {
+    "id": 104,
+    "q": "பொருத்துக:\ni. மகாசாசனம் - 1. 1679\nii. உரிமை மனு - 2. 1689\niii. ஹேபியஸ் கார்பஸ் சட்டம் - 3. 1215\niv. ஆங்கில உரிமை மசோதா - 4. 1628",
+    "o": [
+      "i-1, ii-3, iii-4, iv-2",
+      "i-2, ii-4, iii-3, iv-1",
+      "i-3, ii-4, iii-1, iv-2",
+      "i-3, ii-2, iii-4, iv-1"
+    ],
+    "a": 2
+  },
+  {
+    "id": 105,
+    "q": "சரியான இணையைத் தேர்வு செய்க:\n1) மகாசாசனம் - இங்கிலாந்து\n2) ஹேபியஸ் கார்பஸ் சட்டம் - இங்கிலாந்து\n3) மனிதன் மற்றும் குடிமக்கள் உரிமைகள் பற்றிய அறிவிப்பு - பிரான்சு\n4) அரசியலமைப்புச் சட்டம் மற்றும் உரிமைகள் மசோதா - அமெரிக்கா",
+    "o": [
+      "1, 2, 3 சரி",
+      "1, 2, 3, 4 அனைத்தும் சரி",
+      "1, 2 சரி மற்றும் 3, 4 தவறு",
+      "3 மட்டும் சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 106,
+    "q": "உலக மனித உரிமைகள் அறிவிப்புப் பற்றிய தவறான ஒரு கூற்றைத் தெரிவு செய்க:",
+    "o": [
+      "ஐ.நா. பொதுச் சபையால் 1948 ஆம் ஆண்டு டிசம்பர் 10 ஆம் நாள் அறிவிக்கப்பட்டது",
+      "பிரான்சு நாட்டின் பாரீஸ் நகரில் அறிவிக்கப்பட்ட இந்த அறிவிப்பு மனித உரிமைகள் வரலாற்றில் ஒரு மைல்கல் ஆகும்",
+      "1950 ஆம் ஆண்டு முதல் ஒவ்வொரு ஆண்டும் டிசம்பர் 10 ஆம் நாள் மனித உரிமைகள் தினமாக அனுசரிக்கப்படுகிறது",
+      "இது வளர்ச்சியடைந்த நாடுகளுக்கான சில சிறப்பான மனித உரிமைகளை வரையறுத்துள்ளது"
+    ],
+    "a": 3
+  },
+  {
+    "id": 107,
+    "q": "உலக மனித உரிமைகள் அறிவிப்புப் பற்றிய சரியான கூற்றைத் தெரிவு செய்:\n1. இது மனித உரிமைகளின் நவீன சர்வதேச மகாசாசனம் என்று அழைக்கப்படுகிறது.\n2. இதன் கொள்கைகள் 500-க்கும் மேற்பட்ட மொழிகளில் மொழிபெயர்க்கப்பட்டுள்ளது.\n3. இதன் கொள்கைகள் ஐரோப்பிய, அமெரிக்க நாடுகளுக்கு மட்டும் பொருந்தும் வண்ணம் உருவாக்கப்பட்டுள்ளது.\n4. இது உலகில் அதிகமாக மொழிபெயர்க்கப்பட்ட ஆவணம் ஆகும்.",
+    "o": [
+      "அனைத்தும் சரி",
+      "1, 2, 3 சரி மேலும் 4 தவறு",
+      "1, 2, 4 சரி மேலும் 3 தவறு",
+      "2, 3, 4 சரி மேலும் 1 தவறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 108,
+    "q": "கூற்று: மனித உரிமைகள் ஒன்றுக்கொன்று சார்புடையவை.\nகாரணம்: ஒரு உரிமையைப் பயன்படுத்தும் போது மற்றொன்றை உணராமல் இருக்க முடியாது.",
+    "o": [
+      "கூற்று சரி, காரணம் கூற்றை விளக்குகிறது",
+      "கூற்று சரி, காரணம் கூற்றை விளக்கவில்லை",
+      "கூற்று, காரணம் இரண்டும் தவறு",
+      "கூற்றும், காரணமும் ஒன்றுக்கொன்று தொடர்பற்றவை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 109,
+    "q": "வாழ்வியல் உரிமைகள் ________ உரிமைகள் என அழைக்கப்படுகின்றன.",
+    "o": [
+      "அரசியல்",
+      "பொருளாதார",
+      "அடிப்படை",
+      "சிவில்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 110,
+    "q": "பொருத்துக:\ni. அரசியல் உரிமை - 1. சிவில் உரிமை\nii. சமூக உரிமை - 2. பேச்சுரிமை, தகவல்களைப் பெறும் உரிமை\niii. பொருளாதார உரிமை - 3. கல்வி, சுகாதாரம், உணவு, உடை\niv. கலாச்சார உரிமை - 4. சொத்துரிமை\nv. வாழ்வியல் உரிமை - 5. சமயச்சுதந்திரம், மொழியைப் பேசுவதற்கான உரிமை",
+    "o": [
+      "i-5, ii-3, iii-1, iv-2, v-4",
+      "i-2, ii-3, iii-4, iv-5, v-1",
+      "i-5, ii-1, iii-2, iv-3, v-4",
+      "i-4, ii-3, iii-2, iv-1, v-5"
+    ],
+    "a": 1
+  },
+  {
+    "id": 111,
+    "q": "கீழ்க்கண்டவற்றுள் எது அரசு சாரா மனித உரிமை நிறுவனம் அன்று?",
+    "o": [
+      "ஆம்னஸ்டி இன்டர்நேஷனல்",
+      "குழந்தைகள் பாதுகாப்பு நிதியம்",
+      "யுனிசெஃப்",
+      "மனித உரிமைகள் கண்காணிப்பகம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 112,
+    "q": "கீழ்க்காணும் கூற்றுகளை ஆராய்க:\n(a) தேசிய மனித உரிமை ஆணையத்தில் மனித உரிமைகள் பற்றிய அறிவு, அனுபவம் கொண்டவர்கள் மூவர் இருத்தல் வேண்டும்.\n(b) தேசிய மனித உரிமைகள் ஆணையம் விசாரிக்கும் வழக்குகளை மாநில மனித உரிமைகள் ஆணையம் விசாரிக்காது.\n(c) அரசியலமைப்பின் ஏழாம் அட்டவணையில், மாநிலப் பட்டியலின் துறைகளில் உள்ள மனித உரிமை மீறல்களை மட்டும் SHRC விசாரிக்கும்.",
+    "o": [
+      "c தவிர மற்றவை தவறு",
+      "a தவிர மற்றவை தவறு",
+      "b மட்டும் சரி",
+      "அனைத்தும் தவறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 113,
+    "q": "பொருத்துக:\n(a) ஐ.நா. சபை உருவான ஆண்டு - i. 2005\n(b) வன்கொடுமை தடுப்புச் சட்டம் - ii. 1945\n(c) குடிமக்களின் உரிமைகள் பற்றிய பிரான்சின் அறிவிப்பு - iii. 1791\n(d) அமெரிக்க அரசியலமைப்புச் சட்டம் மற்றும் உரிமைகள் மசோதா - iv. 1789",
+    "o": [
+      "a-ii, b-i, c-iv, d-iii",
+      "a-iii, b-ii, c-iv, d-i",
+      "a-iv, b-iii, c-i, d-ii",
+      "a-ii, b-i, c-iii, d-iv"
+    ],
+    "a": 0
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "8th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS 8th சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS 8th சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 8 - குடிமையியல் - பாடம் 4: மனித உரிமைகளும் ஐக்கிய நாடுகள் சபையும்', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_8Civ_L4_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

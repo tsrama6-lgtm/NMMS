@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS சமூக அறிவியல் Quiz Hub - வகுப்பு 7 (பருவம் 1, 2 & 3)</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --success-bg: #064e3b;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 980px; margin: 0 auto; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+  .brand { font-weight: 900; font-size: 1.05rem; color: var(--primary); }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 700; }
+  .card { background: var(--card); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero { background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #fff; border: none; }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+  .hero h1 { font-size: 1.45rem; line-height: 1.35; margin-bottom: 6px; }
+  .hero p { font-size: 0.92rem; opacity: 0.95; }
+  .creator { margin-top: 10px; display: inline-block; background: rgba(0,0,0,0.2); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; }
+
+  /* Progress Section */
+  .prog-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .prog-title { font-weight: 800; font-size: 1rem; }
+  .prog-pct { font-weight: 900; font-size: 1.1rem; color: var(--primary); }
+  .prog-bar-wrap { width: 100%; height: 14px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .prog-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--success), var(--secondary)); transition: width 0.5s ease; border-radius: 99px; }
+  .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+  .stat-val { font-size: 1.12rem; font-weight: 900; color: var(--primary); }
+  .stat-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+  /* Filters */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Lesson Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .lesson-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.2s, border-color 0.2s; }
+  .lesson-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .lesson-card.done { border-color: var(--success); }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--bg); color: var(--primary); border: 1px solid var(--border); }
+  .badge.t2 { color: #0284c7; }
+  .badge.t3 { color: #9333ea; }
+  .badge.done-badge { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+  .lesson-title { font-size: 1rem; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
+  .lesson-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+  .start-link { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 10px 14px; border-radius: 10px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
+  .start-link:hover { filter: brightness(1.08); }
+  .lesson-card.done .start-link { background: var(--success); }
+
+  /* Leaderboard */
+  .lb-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .lb-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .lb-table th, .lb-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .lb-table th { color: var(--muted); font-size: 0.8rem; font-weight: 800; }
+  .empty-msg { text-align: center; color: var(--muted); padding: 18px; font-size: 0.9rem; }
+  .footer { text-align: center; font-size: 0.82rem; color: var(--muted); padding: 14px 6px 24px; font-weight: 700; }
+  @media (max-width: 720px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏆 ENGLISH TEACHERS HUB THENI</div>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html" class="icon-btn" style="text-decoration:none;">🏠 Master Hub</a>
+      <button class="icon-btn" onclick="resetProgress()" title="முன்னேற்றத்தை அழிக்க">🗑️ Reset</button>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <div class="card hero">
+    <span class="hero-badge">NMMS SAT • வகுப்பு 7 • முழுப் பாடத்திட்டம் (27 பாடங்கள் • 2,037 வினாக்கள்)</span>
+    <h1>சமூக அறிவியல் இணையவழிப் பயிற்சி மையம்</h1>
+    <p>பருவம் 1, 2 & 3 — பாடம் வாரியான பயிற்சித் தேர்வுகள், உடனடி விடை ஆய்வு, PNG சான்றிதழ் & PDF அறிக்கை</p>
+    <div class="creator">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+  </div>
+
+  <!-- STUDENT PROGRESS BAR -->
+  <div class="card">
+    <div class="prog-header">
+      <div class="prog-title">📊 மாணவர் நிறைவு முன்னேற்றம் (Completion Progress)</div>
+      <div class="prog-pct" id="overallPct">0% (0 / 27)</div>
+    </div>
+    <div class="prog-bar-wrap"><div class="prog-bar-fill" id="overallBar"></div></div>
+    <div style="font-size:0.79rem; color:var(--muted); font-weight:700; margin-top:8px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="statT1">0 / 10</div><div class="stat-lbl">பருவம் 1</div></div>
+      <div class="stat-box"><div class="stat-val" id="statT2">0 / 7</div><div class="stat-lbl">பருவம் 2</div></div>
+      <div class="stat-box"><div class="stat-val" id="statT3">0 / 10</div><div class="stat-lbl">பருவம் 3</div></div>
+      <div class="stat-box"><div class="stat-val" id="statAvg">0%</div><div class="stat-lbl">சராசரி மதிப்பெண்</div></div>
+      <div class="stat-box"><div class="stat-val" id="statAttempts">0</div><div class="stat-lbl">மொத்த முயற்சிகள்</div></div>
+    </div>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-bar" id="filterBar">
+    <button class="tab-btn active" onclick="setFilter('all', this)">அனைத்தும் (27)</button>
+    <button class="tab-btn" onclick="setFilter('t1', this)">பருவம் 1 (10)</button>
+    <button class="tab-btn" onclick="setFilter('t2', this)">பருவம் 2 (7)</button>
+    <button class="tab-btn" onclick="setFilter('t3', this)">பருவம் 3 (10)</button>
+    <button class="tab-btn" onclick="setFilter('வரலாறு', this)">வரலாறு (10)</button>
+    <button class="tab-btn" onclick="setFilter('புவியியல்', this)">புவியியல் (8)</button>
+    <button class="tab-btn" onclick="setFilter('குடிமையியல்', this)">குடிமையியல் (7)</button>
+    <button class="tab-btn" onclick="setFilter('பொருளியல்', this)">பொருளியல் (2)</button>
+  </div>
+
+  <!-- LESSON CARDS -->
+  <div class="lesson-grid" id="lessonGrid"></div>
+
+  <!-- COMBINED LEADERBOARD -->
+  <div class="card">
+    <div class="prog-header" style="margin-bottom:12px;">
+      <div class="prog-title">🏅 ஒருங்கிணைந்த Top 10 தரப்பட்டியல் (Combined Top 10 Leaderboard)</div>
+    </div>
+    <div class="lb-tabs">
+      <button class="tab-btn active" onclick="renderLeaderboard('students', this)">🌟 மாணவர் தரவரிசை</button>
+      <button class="tab-btn" onclick="renderLeaderboard('attempts', this)">🏆 சிறந்த மதிப்பெண்கள்</button>
+    </div>
+    <div id="leaderboardBox"></div>
+  </div>
+
+  <div class="footer">
+    ENGLISH TEACHERS HUB THENI • Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<script>
+const LESSONS = [
+  {
+    "out": "t1-history-1.html",
+    "term": 1,
+    "sub": "வரலாறு",
+    "unit": "அலகு 1",
+    "title": "இடைக்கால இந்திய வரலாற்று ஆதாரங்கள்",
+    "qs": 87,
+    "key": "nmms_hist_u1_scores"
+  },
+  {
+    "out": "t1-history-2.html",
+    "term": 1,
+    "sub": "வரலாறு",
+    "unit": "அலகு 2",
+    "title": "வட இந்தியப் புதிய அரசுகளின் தோற்றம்",
+    "qs": 69,
+    "key": "nmms_hist_u2_scores"
+  },
+  {
+    "out": "t1-history-3.html",
+    "term": 1,
+    "sub": "வரலாறு",
+    "unit": "அலகு 3",
+    "title": "தென்னிந்தியப் புதிய அரசுகள் – பிற்காலச் சோழர்களும் பாண்டியர்களும்",
+    "qs": 82,
+    "key": "nmms_hist_u3_scores"
+  },
+  {
+    "out": "t1-history-4.html",
+    "term": 1,
+    "sub": "வரலாறு",
+    "unit": "அலகு 4",
+    "title": "டெல்லி சுல்தானியம்",
+    "qs": 100,
+    "key": "nmms_hist_u4_scores"
+  },
+  {
+    "out": "t1-geography-1.html",
+    "term": 1,
+    "sub": "புவியியல்",
+    "unit": "அலகு 1",
+    "title": "புவியின் உள்ளமைப்பு",
+    "qs": 146,
+    "key": "nmms_geo_u1_scores"
+  },
+  {
+    "out": "t1-geography-2.html",
+    "term": 1,
+    "sub": "புவியியல்",
+    "unit": "அலகு 2",
+    "title": "நிலத்தோற்றங்கள்",
+    "qs": 102,
+    "key": "nmms_geo_u2_scores"
+  },
+  {
+    "out": "t1-geography-3.html",
+    "term": 1,
+    "sub": "புவியியல்",
+    "unit": "அலகு 3",
+    "title": "மக்கள்தொகை மற்றும் குடியிருப்புகளும்",
+    "qs": 67,
+    "key": "nmms_geo_u3_scores"
+  },
+  {
+    "out": "t1-civics-1.html",
+    "term": 1,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 1",
+    "title": "சமத்துவம்",
+    "qs": 61,
+    "key": "nmms_civics_u1_scores"
+  },
+  {
+    "out": "t1-civics-2.html",
+    "term": 1,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 2",
+    "title": "அரசியல் கட்சிகள்",
+    "qs": 58,
+    "key": "nmms_civics_u2_scores"
+  },
+  {
+    "out": "t1-economics-1.html",
+    "term": 1,
+    "sub": "பொருளியல்",
+    "unit": "அலகு 1",
+    "title": "உற்பத்தி",
+    "qs": 57,
+    "key": "nmms_econ_u1_scores"
+  },
+  {
+    "out": "t2-history-1.html",
+    "term": 2,
+    "sub": "வரலாறு",
+    "unit": "அலகு 1",
+    "title": "விஜயநகர, பாமினி அரசுகள்",
+    "qs": 111,
+    "key": "nmms_t2_hist_u1_scores"
+  },
+  {
+    "out": "t2-history-2.html",
+    "term": 2,
+    "sub": "வரலாறு",
+    "unit": "அலகு 2",
+    "title": "முகலாயப் பேரரசு",
+    "qs": 128,
+    "key": "nmms_t2_hist_u2_scores"
+  },
+  {
+    "out": "t2-history-3.html",
+    "term": 2,
+    "sub": "வரலாறு",
+    "unit": "அலகு 3",
+    "title": "மராத்தியர்கள் மற்றும் பேஷ்வாக்களின் எழுச்சி",
+    "qs": 90,
+    "key": "nmms_t2_hist_u3_scores"
+  },
+  {
+    "out": "t2-geography-1.html",
+    "term": 2,
+    "sub": "புவியியல்",
+    "unit": "அலகு 1",
+    "title": "வளங்கள்",
+    "qs": 51,
+    "key": "nmms_t2_geo_u1_scores"
+  },
+  {
+    "out": "t2-geography-2.html",
+    "term": 2,
+    "sub": "புவியியல்",
+    "unit": "அலகு 2",
+    "title": "சுற்றுலா",
+    "qs": 88,
+    "key": "nmms_t2_geo_u2_scores"
+  },
+  {
+    "out": "t2-civics-1.html",
+    "term": 2,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 1",
+    "title": "மாநில அரசு, மாநில அரசு எவ்வாறு செயல்படுகிறது?",
+    "qs": 83,
+    "key": "nmms_t2_civics_u1_scores"
+  },
+  {
+    "out": "t2-civics-2.html",
+    "term": 2,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 2",
+    "title": "ஊடகமும் ஜனநாயகமும்",
+    "qs": 50,
+    "key": "nmms_t2_civics_u2_scores"
+  },
+  {
+    "out": "t3-history-1.html",
+    "term": 3,
+    "sub": "வரலாறு",
+    "unit": "அலகு 1",
+    "title": "புதிய சமயக் கருத்துக்களும் இயக்கங்களும்",
+    "qs": 50,
+    "key": "nmms_t3_hist_u1_scores"
+  },
+  {
+    "out": "t3-history-2.html",
+    "term": 3,
+    "sub": "வரலாறு",
+    "unit": "அலகு 2",
+    "title": "தமிழ்நாட்டில் கலையும் கட்டடக் கலையும்",
+    "qs": 83,
+    "key": "nmms_t3_hist_u2_scores"
+  },
+  {
+    "out": "t3-history-3.html",
+    "term": 3,
+    "sub": "வரலாறு",
+    "unit": "அலகு 3",
+    "title": "தமிழகத்தில் சமணம், பௌத்தம், ஆசீவகத் தத்துவங்கள்",
+    "qs": 50,
+    "key": "nmms_t3_hist_u3_scores"
+  },
+  {
+    "out": "t3-geography-1.html",
+    "term": 3,
+    "sub": "புவியியல்",
+    "unit": "அலகு 1",
+    "title": "கண்டங்களை ஆராய்தல் (வட அமெரிக்கா மற்றும் தென் அமெரிக்கா)",
+    "qs": 130,
+    "key": "nmms_t3_geo_u1_scores"
+  },
+  {
+    "out": "t3-geography-2.html",
+    "term": 3,
+    "sub": "புவியியல்",
+    "unit": "அலகு 2",
+    "title": "நிலவரைபடத்தை கற்றறிதல்",
+    "qs": 39,
+    "key": "nmms_t3_geo_u2_scores"
+  },
+  {
+    "out": "t3-geography-3.html",
+    "term": 3,
+    "sub": "புவியியல்",
+    "unit": "அலகு 3",
+    "title": "இயற்கை இடர்கள் - பேரிடர் மேலாண்மை",
+    "qs": 47,
+    "key": "nmms_t3_geo_u3_scores"
+  },
+  {
+    "out": "t3-civics-1.html",
+    "term": 3,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 1",
+    "title": "பெண்கள் மேம்பாடு",
+    "qs": 35,
+    "key": "nmms_t3_civics_u1_scores"
+  },
+  {
+    "out": "t3-civics-2.html",
+    "term": 3,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 2",
+    "title": "சந்தை மற்றும் நுகர்வோர் பாதுகாப்பு",
+    "qs": 82,
+    "key": "nmms_t3_civics_u2_scores"
+  },
+  {
+    "out": "t3-civics-3.html",
+    "term": 3,
+    "sub": "குடிமையியல்",
+    "unit": "அலகு 3",
+    "title": "சாலைப் பாதுகாப்பு",
+    "qs": 40,
+    "key": "nmms_t3_civics_u3_scores"
+  },
+  {
+    "out": "t3-economics-1.html",
+    "term": 3,
+    "sub": "பொருளியல்",
+    "unit": "அலகு 1",
+    "title": "வரி மற்றும் அதன் முக்கியத்துவம்",
+    "qs": 51,
+    "key": "nmms_t3_econ_u1_scores"
+  }
+];
+let currentFilter = 'all';
+
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getLessonScores(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+  catch(e) { return []; }
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('#filterBar .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderLessons();
+}
+
+function renderDashboard() {
+  let completed = 0, t1Done = 0, t2Done = 0, t3Done = 0, bestSum = 0, totalAttempts = 0;
+
+  LESSONS.forEach(l => {
+    const scores = getLessonScores(l.key);
+    if (scores.length > 0) {
+      completed++;
+      if (l.term === 1) t1Done++;
+      else if (l.term === 2) t2Done++;
+      else t3Done++;
+      const best = Math.max(...scores.map(s => s.pct || 0));
+      bestSum += best;
+      totalAttempts += scores.length;
+    }
+  });
+
+  const pct = Math.round((completed / LESSONS.length) * 100);
+  const avg = completed ? Math.round(bestSum / completed) : 0;
+
+  document.getElementById('overallPct').textContent = `${pct}% (${completed} / ${LESSONS.length})`;
+  document.getElementById('overallBar').style.width = `${pct}%`;
+  document.getElementById('statT1').textContent = `${t1Done} / 10`;
+  document.getElementById('statT2').textContent = `${t2Done} / 7`;
+  document.getElementById('statT3').textContent = `${t3Done} / 10`;
+  document.getElementById('statAvg').textContent = `${avg}%`;
+  document.getElementById('statAttempts').textContent = totalAttempts;
+
+  renderLessons();
+  renderLeaderboard('students', document.querySelector('.lb-tabs .tab-btn'));
+}
+
+function renderLessons() {
+  const grid = document.getElementById('lessonGrid');
+  grid.innerHTML = '';
+
+  const filtered = LESSONS.filter(l => {
+    if (currentFilter === 'all') return true;
+    if (currentFilter === 't1') return l.term === 1;
+    if (currentFilter === 't2') return l.term === 2;
+    if (currentFilter === 't3') return l.term === 3;
+    return l.sub === currentFilter;
+  });
+
+  filtered.forEach(l => {
+    const scores = getLessonScores(l.key);
+    const isDone = scores.length > 0;
+    const best = isDone ? Math.max(...scores.map(s => s.pct || 0)) : 0;
+    const termCls = l.term === 2 ? 't2' : (l.term === 3 ? 't3' : '');
+
+    const card = document.createElement('div');
+    card.className = 'lesson-card' + (isDone ? ' done' : '');
+    card.innerHTML = `
+      <div>
+        <div class="badges">
+          <span class="badge ${termCls}">பருவம் ${l.term}</span>
+          <span class="badge">${l.sub} • ${l.unit}</span>
+          ${isDone ? `<span class="badge done-badge">✅ முழுப் பாடம் நிறைவு (${best}%)</span>` : ''}
+        </div>
+        <div class="lesson-title">${escHtml(l.title)}</div>
+        <div class="lesson-meta">📝 ${l.qs} வினாக்கள் ${isDone ? `• ${scores.length} முயற்சி` : '• தொடங்கவில்லை'}</div>
+      </div>
+      <a class="start-link" href="${l.out}">${isDone ? '🔁 மீண்டும் பயிற்சி செய்' : '🚀 தேர்வைத் தொடங்கு'}</a>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderLeaderboard(mode, btn) {
+  document.querySelectorAll('.lb-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const box = document.getElementById('leaderboardBox');
+
+  const allAttempts = [];
+  const studentMap = {};
+
+  LESSONS.forEach(l => {
+    const scores = getLessonScores(l.key);
+    scores.forEach(s => {
+      allAttempts.push({ ...s, lesson: `ப.${l.term} ${l.sub} - ${l.title}` });
+      const nameKey = (s.name || 'மாணவர்').trim();
+      if (!studentMap[nameKey]) studentMap[nameKey] = { name: nameKey, lessons: {}, attempts: 0 };
+      studentMap[nameKey].attempts++;
+      const prev = studentMap[nameKey].lessons[l.key] || 0;
+      if ((s.pct || 0) > prev) studentMap[nameKey].lessons[l.key] = s.pct || 0;
+    });
+  });
+
+  if (allAttempts.length === 0) {
+    box.innerHTML = '<div class="empty-msg">இன்னும் தேர்வுகள் எதுவும் எழுதப்படவில்லை. ஏதேனும் ஒரு பாடத்தைத் தேர்ந்தெடுத்துத் தொடங்குங்கள்!</div>';
+    return;
+  }
+
+  if (mode === 'students') {
+    const ranked = Object.values(studentMap).map(st => {
+      const doneCount = Object.keys(st.lessons).length;
+      const sum = Object.values(st.lessons).reduce((a, b) => a + b, 0);
+      return { name: st.name, done: doneCount, avg: Math.round(sum / doneCount), attempts: st.attempts };
+    }).sort((a, b) => b.done - a.done || b.avg - a.avg);
+
+    const medals = ['🥇', '🥈', '🥉'];
+    box.innerHTML = `
+      <table class="lb-table">
+        <thead><tr><th>நிலை</th><th>மாணவர் பெயர்</th><th>முடித்த பாடங்கள்</th><th>சராசரி</th></tr></thead>
+        <tbody>
+          ${ranked.slice(0, 10).map((r, i) => `
+            <tr>
+              <td>${medals[i] || (i + 1)}</td>
+              <td><b>${escHtml(r.name)}</b></td>
+              <td>${r.done} / ${LESSONS.length}</td>
+              <td><b style="color:var(--success)">${r.avg}%</b></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  } else {
+    allAttempts.sort((a, b) => (b.pct || 0) - (a.pct || 0));
+    box.innerHTML = `
+      <table class="lb-table">
+        <thead><tr><th>#</th><th>மாணவர்</th><th>பாடம்</th><th>மதிப்பெண்</th></tr></thead>
+        <tbody>
+          ${allAttempts.slice(0, 10).map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td><b>${escHtml(r.name)}</b><br><span style="font-size:0.74rem; color:var(--muted)">${escHtml(r.date || '')}</span></td>
+              <td style="font-size:0.8rem;">${escHtml(r.lesson)}</td>
+              <td><b style="color:var(--primary)">${r.pct}%</b> (${escHtml(r.frac || '')})</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+}
+
+function resetProgress() {
+  if (!confirm('அனைத்து பாடங்களின் மதிப்பெண்களையும் முன்னேற்றத்தையும் அழிக்க விரும்புகிறீர்களா?')) return;
+  LESSONS.forEach(l => localStorage.removeItem(l.key));
+  renderDashboard();
+}
+
+renderDashboard();
+</script>
+
+<script>
+window.onNmmsLangChange = function() {
+  if (typeof render === 'function') render();
+  if (typeof renderLessons === 'function') renderLessons();
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+const _origSetFilter = typeof setFilter === 'function' ? setFilter : null;
+if (_origSetFilter) {
+  window.setFilter = function(f, btn) {
+    _origSetFilter(f, btn);
+    if (window.nmmsGetLang && nmmsGetLang() === 'en') nmmsApplyDomTranslations(document.body);
+  };
+}
+if (window.nmmsGetLang && nmmsGetLang() === 'en') {
+  setTimeout(function() { nmmsApplyDomTranslations(document.body); }, 30);
+}
+</script>
+</body>
+</html>
