@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS சமூக அறிவியல் - பருவம் 3 புவியியல் பாடம் 1: கண்டங்களை ஆராய்தல் (வட மற்றும் தென் அமெரிக்கா)</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🏆 NMMS சமூக அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="social7.html" class="icon-btn" style="text-decoration:none;" title="அனைத்துப் பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 7 • பருவம் 3 • புவியியல் • அலகு 1</span>
+    <h1>கண்டங்களை ஆராய்தல் (வட அமெரிக்கா மற்றும் தென் அமெரிக்கா)</h1>
+    <p class="subtitle">மொத்தம் 130 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="130">அனைத்து 130 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 130)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 7 • பருவம் 3 • புவியியல் • பாடம் 1: கண்டங்களை ஆராய்தல் (வட மற்றும் தென் அமெரிக்கா)";
+const LESSON_SHORT = "பருவம் 3 புவியியல் பாடம் 1: கண்டங்களை ஆராய்தல் (வட மற்றும் தென் அமெரிக்கா)";
+const STORAGE_KEY = "nmms_t3_geo_u1_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "'புதிய உலகு' என அழைக்கப்படும் கண்டங்களில் ஒன்று",
+    "o": [
+      "ஐரோப்பா",
+      "ஆசியா",
+      "வடஅமெரிக்கா",
+      "ஆப்பிரிக்கா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 2,
+    "q": "1492ஆம் ஆண்டு வட அமெரிக்காவை ______ என்பவர் கண்டுபிடித்தார்.",
+    "o": [
+      "கிறிஸ்டோபர் கொலம்பஸ்",
+      "அமெரிக்கோ வெஸ்புகி",
+      "வாஸ்கோடகாமா",
+      "ஜோசப் வில்சன்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 3,
+    "q": "ஆசியா, ஆப்பிரிக்காவிற்கு அடுத்தபடியாக மூன்றாவது பெரிய கண்டம்",
+    "o": [
+      "ஆசியா",
+      "வடஅமெரிக்கா",
+      "ஐரோப்பா",
+      "ஆப்பிரிக்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 4,
+    "q": "வட அமெரிக்காவையும் தென் அமெரிக்காவையும் இணைப்பது",
+    "o": [
+      "பேரிங் நீர்ச்சந்தி",
+      "பனாமா நிலச்சந்தி",
+      "மிஸிஸிப்பி",
+      "மிஸ்சௌரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 5,
+    "q": "வட அமெரிக்காவை ஆசியாவில் இருந்து பிரிப்பது",
+    "o": [
+      "ஜிப்ரால்டர் நீர்ச்சந்தி",
+      "பாக் நீர்ச்சந்தி",
+      "பேரிங் நீர்ச்சந்தி",
+      "மலாக்கா நீர்ச்சந்தி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 6,
+    "q": "கீழ்க்கண்ட வாக்கியங்களில் சரியானது எது?\ni. இரண்டு மிகப் பெரிய நிலப்பகுதிகளை இணைக்கும் சிறிய துண்டு நிலச்சந்தி.\nii. இரண்டு பெரிய நீர் பரப்புகளை இணைக்கும் சிறிய நீர்ப்பரப்பு நீர்ச்சந்தி.",
+    "o": [
+      "i மட்டும் சரி",
+      "ii மட்டும் சரி",
+      "i, ii இரண்டும் சரி",
+      "மேற்கண்ட எதுவுமில்லை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 7,
+    "q": "வட அமெரிக்கா ______ நேரமண்டலங்களை உள்ளடக்கியுள்ளது.",
+    "o": [
+      "6",
+      "8",
+      "7",
+      "9"
+    ],
+    "a": 2
+  },
+  {
+    "id": 8,
+    "q": "வட அமெரிக்காவில் உள்ள கிரேட் ஏரிகள் ______ முக்கிய ஏரிகளை கொண்டுள்ளது.",
+    "o": [
+      "7",
+      "5",
+      "8",
+      "2"
+    ],
+    "a": 1
+  },
+  {
+    "id": 9,
+    "q": "மெக்ஸிகோவிற்கு தென் பகுதியில் அமைந்துள்ள ______ நாடுகள் கொண்ட பகுதி மத்திய அமெரிக்கா என அழைக்கப்படுகிறது.",
+    "o": [
+      "7",
+      "6",
+      "8",
+      "10"
+    ],
+    "a": 0
+  },
+  {
+    "id": 10,
+    "q": "______ பயிர் ஐரோப்பிய குடியேற்றங்களில் வட அமெரிக்காவில் அறிமுகப்படுத்தப்பட்டது.",
+    "o": [
+      "சோளம்",
+      "கம்பு",
+      "கரும்பு",
+      "கோதுமை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 11,
+    "q": "வட அமெரிக்காவின் பூர்வீக மக்களின் முக்கிய உணவுப் பயிர்",
+    "o": [
+      "சோளம்",
+      "கோதுமை",
+      "கம்பு",
+      "தினை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 12,
+    "q": "வட அமெரிக்காவின் தெற்கு மற்றும் மேற்கு மாகாணங்களில் ______ நன்கு விளைகின்றது.",
+    "o": [
+      "கோதுமை",
+      "பருத்தி",
+      "சோளம்",
+      "கம்பு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 13,
+    "q": "இயற்கை அமைப்பு பிரிவுகளில் மிகப்பெரிய பன்முகத் தன்மையை கொண்ட கண்டம்",
+    "o": [
+      "ஆப்பிரிக்கா",
+      "அண்டார்டிகா",
+      "ஆசியா",
+      "வட அமெரிக்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 14,
+    "q": "வட அமெரிக்கா கண்டத்தின் மிக ஆழமான பகுதி",
+    "o": [
+      "மெக்கென்லீ",
+      "மரணப் பள்ளத்தாக்கு",
+      "லாப்ரடார்",
+      "லாரன்ஷியன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 15,
+    "q": "பூமியின் மிகவும் பழமையான மற்றும் இளமையான பாறைகள் கீழ்க்கண்டவற்றில் எங்குள்ளது?",
+    "o": [
+      "ராக்கி மலைகள்",
+      "மரண பள்ளத்தாக்கு",
+      "ஆண்டிஸ் மலை",
+      "அகான்காகுவா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 16,
+    "q": "வட அமெரிக்காவில் ராக்கி மலைப்பகுதி அமைந்துள்ள திசை",
+    "o": [
+      "வடக்கு",
+      "கிழக்கு",
+      "மேற்கு",
+      "தெற்கு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 17,
+    "q": "பசிபிக் நெருப்பு வளையத்தின் ஒரு பகுதி மற்றும் பல இயங்கும் எரிமலைகளைக் கொண்டுள்ள பகுதி",
+    "o": [
+      "வின்சன் மாசிப்",
+      "கார்டில்லெராஸ்",
+      "கிராண்ட் பேங்க்",
+      "அட்லாண்டா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 18,
+    "q": "அண்டார்டிகா கண்டத்தின் உயரமான சிகரம்",
+    "o": [
+      "எவரெஸ்ட்",
+      "கிளிமஞ்சாரோ",
+      "வின்சன் மாசிப்",
+      "காஸ்கியூஸ்கோ"
+    ],
+    "a": 2
+  },
+  {
+    "id": 19,
+    "q": "அமெரிக்காவின் அரிசோனா மாகாணத்தில் கொலராடோ ஆற்றினால் உருவாக்கப்பட்ட செங்குத்தான பக்கங்களைக் கொண்ட மிக ஆழமான பள்ளத்தாக்கு",
+    "o": [
+      "கிராண்ட் கேன்யான்",
+      "கிராண்ட் பேங்க்",
+      "மரணப் பள்ளத்தாக்கு",
+      "செல்வாஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 20,
+    "q": "'பெரிய சேற்று ஆறு' என அழைக்கப்படுவது",
+    "o": [
+      "மிஸ்சௌரி ஆறு",
+      "மிஸிஸிப்பி ஆறு",
+      "அமேசான்",
+      "நைல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 21,
+    "q": "ஒன்டேரியோ ஏரியில் தன் பயணத்தை துவங்கி வடகிழக்காக பயணித்து அட்லாண்டிக் பெருங்கடலில் கலக்கும் ஆறு",
+    "o": [
+      "மெக்கன்ஸி ஆறு",
+      "மிஸிஸிப்பி",
+      "மிஸ்சௌரி",
+      "புனித லாரன்ஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 22,
+    "q": "______ ஆறு ஆண்டின் எட்டு மாதங்களுக்கு உறைந்த நிலையிலேயே காணப்படுகிறது.",
+    "o": [
+      "யூகான்",
+      "ரியோ கிரேன்டி",
+      "அமேசான்",
+      "தாபாஜோஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 23,
+    "q": "பனாமா கால்வாய் வெட்டப்பட்ட ஆண்டு",
+    "o": [
+      "1914",
+      "1913",
+      "1926",
+      "1941"
+    ],
+    "a": 0
+  },
+  {
+    "id": 24,
+    "q": "பொருத்துக (கண்டங்கள் - உயரமான சிகரங்கள்):\ni. வட அமெரிக்கா - a. காஸ்கியூஸ்கோ\nii. ஆஸ்திரேலியா - b. கிளிமஞ்சாரோ\niii. ஐரோப்பா - c. அகான்காகுவா\niv. ஆப்பிரிக்கா - d. மெக்கென்லீ\n(e. எல்பரஸ்)",
+    "o": [
+      "a, b, c, d",
+      "d, c, b, e",
+      "a, d, b, e",
+      "d, a, e, b"
+    ],
+    "a": 3
+  },
+  {
+    "id": 25,
+    "q": "பனாமா கால்வாய் இணைக்கும் கடல்கள்",
+    "o": [
+      "பசிபிக், ஆர்டிக்",
+      "அட்லாண்டிக், பசிபிக்",
+      "இந்தியப்பெருங்கடல், சாக்கடல்",
+      "ஆர்டிக், லாப்ரடார் கடல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 26,
+    "q": "உலகின் மிகப்பெரிய இரயில்வே முனையம் எங்கு உள்ளது?",
+    "o": [
+      "நியூயார்க்",
+      "சிகாகோ",
+      "கனடா",
+      "மெக்சிகோ"
+    ],
+    "a": 1
+  },
+  {
+    "id": 27,
+    "q": "வட மேற்கில் அலாஸ்காவையும், தெற்கில் பனமாவையும் இணைக்கும் சாலை",
+    "o": [
+      "பான் அமெரிக்கன் நெடுஞ்சாலை",
+      "நியூயார்க் நெடுஞ்சாலை",
+      "சிகாகோ சாலை",
+      "கனடா நெடுஞ்சாலை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 28,
+    "q": "'உருகும் பானை' என அழைக்கப்படுவது",
+    "o": [
+      "ஐக்கிய அமெரிக்க நாடுகள்",
+      "வடஅமெரிக்கா",
+      "கனடா",
+      "கிரீன்லாந்து"
+    ],
+    "a": 0
+  },
+  {
+    "id": 29,
+    "q": "செயற்கை இழை தயாரிப்பில் உலகின் இரண்டாம் இடத்தை பெற்றுள்ள கண்டம்",
+    "o": [
+      "மெக்ஸிகோ",
+      "ஆஸ்திரேலியா",
+      "இந்தியா",
+      "வடஅமெரிக்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 30,
+    "q": "கனடாவிலுள்ள ______ இல் காகிதத் தொழிற்சாலைகள் அதிக அளவில் காணப்படுகின்றன.",
+    "o": [
+      "உதா",
+      "நிவடா",
+      "ஒன்டாரியோ",
+      "கியூபெக்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 31,
+    "q": "உலகின் மிகச்சிறந்த மீன்பிடி தளம்",
+    "o": [
+      "கிராண்ட் பேங்க்",
+      "கடோபாக்ஸி",
+      "ஹம்போல்ட்",
+      "அமேசான்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 32,
+    "q": "வட அமெரிக்காவையும் ஆசியாவையும் ______ பிரிக்கிறது.",
+    "o": [
+      "பேரிங் நீர்ச்சந்தி",
+      "பாக் நீர்ச்சந்தி",
+      "மலாக்கா நீர்ச்சந்தி",
+      "ஜிப்ரால்டர் நீர்ச்சந்தி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 33,
+    "q": "______ வட அமெரிக்காவின் நீளமான ஆறுகள் ஆகும்.",
+    "o": [
+      "மிஸிஸிப்பி மற்றும் மிஸ்சௌரி",
+      "மெக்கென்ஸி ஆறு",
+      "புனித லாரன்ஸ் ஆறு",
+      "கொலரடோ ஆறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 34,
+    "q": "கூற்று: வட அமெரிக்காவின் தெற்கு மற்றும் மேற்கு மாநிலங்களில் பருத்தி நன்றாக வளருகிறது.\nகாரணம்: மழையுடன் கூடிய வெப்பமான கோடைகாலம் மற்றும் வளமான மண் ஆகியவை பருத்தி விளைவதற்கான ஏற்ற சூழல்களாக உள்ளன.",
+    "o": [
+      "கூற்று மற்றும் காரணம் இரண்டும் சரி.",
+      "கூற்று சரி, காரணம் தவறு.",
+      "கூற்று தவறு ஆனால் காரணம் சரி.",
+      "கூற்று மற்றும் காரணம் இரண்டும் தவறு."
+    ],
+    "a": 0
+  },
+  {
+    "id": 35,
+    "q": "மரண பள்ளத்தாக்கு கடல் மட்டத்திலிருந்து ______ மீட்டர் ஆழத்தில் உள்ளது.",
+    "o": [
+      "86",
+      "76",
+      "96",
+      "66"
+    ],
+    "a": 0
+  },
+  {
+    "id": 36,
+    "q": "ராக்கி மலைத்தொடரும் கடற்கரை மலைத்தொடரும் மேற்கத்திய ______ என அழைக்கப்படுகின்றன.",
+    "o": [
+      "லாப்ரடார்",
+      "லாரன்ஷியன்",
+      "அப்பலேஷியன்",
+      "கார்டில்லெராஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 37,
+    "q": "கூற்று: அப்பலேஷியன் உயர் நிலங்கள் உயரம் குறைந்து காணப்படுகின்றன.\nகாரணம்: வானிலை சிதைவு காரணமாக மடிப்பு மலைகள் சிதைந்து, மேற்கு உயர் நிலங்களை விட உயரம் குறைந்து காணப்படுகின்றன.",
+    "o": [
+      "கூற்று மற்றும் காரணம் இரண்டும் சரி.",
+      "கூற்று சரி, காரணம் தவறு.",
+      "கூற்று தவறு ஆனால் காரணம் சரி.",
+      "கூற்று மற்றும் காரணம் இரண்டும் தவறு."
+    ],
+    "a": 0
+  },
+  {
+    "id": 38,
+    "q": "பொருத்துக:\n(i) மேற்கத்திய காற்றுகள் - a. வால்வரின்\n(ii) தூந்திர காடுகள் - b. யூக்கா\n(iii) டைகா - c. எதிர் வர்த்தக காற்றுகள்\n(iv) பாலைவன காடுகள் - d. ஸ்புரூஸ்",
+    "o": [
+      "(i)-c, (ii)-b, (iii)-d, (iv)-a",
+      "(i)-b, (ii)-c, (iii)-d, (iv)-a",
+      "(i)-b, (ii)-c, (iii)-a, (iv)-d",
+      "(i)-c, (ii)-a, (iii)-d, (iv)-b"
+    ],
+    "a": 3
+  },
+  {
+    "id": 39,
+    "q": "கூற்று (அ): உலகின் மரக்கட்டை மொத்த உற்பத்தியில் சுமார் 20% வட அமெரிக்காவில் இருந்து வருகிறது.\nகூற்று (ஆ): வட அமெரிக்காவின் பிரெய்ரி புல்வெளி நிலங்களில் கோதுமை பெருமளவில் விளைவிக்கப்படுகிறது.",
+    "o": [
+      "கூற்று (அ) மற்றும் (ஆ) இரண்டும் சரி",
+      "கூற்று (அ) மற்றும் (ஆ) இரண்டும் தவறு",
+      "கூற்று (அ) சரி ஆனால் (ஆ) தவறு",
+      "கூற்று (அ) தவறானது ஆனால் (ஆ) சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 40,
+    "q": "கூற்று (1): ஐரோப்பா, ஜப்பான், சீனா மற்றும் இந்தியா போன்ற நாடுகள் வட அமெரிக்காவின் முக்கிய வர்த்தக நாடுகளாகும்.\nகூற்று (2): பான் அமெரிக்கன் நெடுஞ்சாலை வட மேற்கில் அலாஸ்காவையும் தெற்கில் கனடாவையும் இணைக்கிறது.",
+    "o": [
+      "கூற்று (1) மற்றும் (2) இரண்டும் சரி",
+      "கூற்று (1) மற்றும் (2) இரண்டும் தவறு",
+      "கூற்று (1) சரி ஆனால் (2) தவறு",
+      "கூற்று (1) தவறானது ஆனால் (2) சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 41,
+    "q": "செயற்கை இழைகள் மரக்கூழிலிருந்து கிடைக்கும் ______ மூலம் தயாரிக்கப்படுகிறது.",
+    "o": [
+      "செல்லுலோஸ்",
+      "ரப்பர்",
+      "தண்ணீர்",
+      "பசை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 42,
+    "q": "பொருத்துக:\n(i) இரும்புத்தாது - a. மெக்ஸிகோ\n(ii) தங்கம் - b. மினசோட்டா\n(iii) பெட்ரோலியம் - c. நிவடா\n(iv) நிலக்கரி - d. பென்சில்வேனியா",
+    "o": [
+      "(i)-c, (ii)-b, (iii)-d, (iv)-a",
+      "(i)-b, (ii)-c, (iii)-d, (iv)-a",
+      "(i)-b, (ii)-c, (iii)-a, (iv)-d",
+      "(i)-c, (ii)-a, (iii)-d, (iv)-b"
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "கூற்று: கனடாவின் நியூபவுண்ட்லாந்து தீவுக்கு அருகில் அமைந்துள்ள கிராண்ட் பேங்க் உலகின் மிகச்சிறந்த மீன்பிடி தளமாகும்.\nகாரணம்: கல்ப் வெப்ப நீரோட்டமும், லாப்ரடார் குளிர் நீரோட்டமும் சந்தித்து கொள்வதால் மீன்கள் வளர்வதற்கான ஏற்ற சூழல் கிராண்ட் பேங்கில் உருவாகிறது.",
+    "o": [
+      "கூற்று மற்றும் காரணம் இரண்டும் சரி; காரணம் கூற்றிற்கான சரியான விளக்கம் ஆகும்.",
+      "கூற்று மற்றும் காரணம் இரண்டும் சரி; ஆனால் காரணம் கூற்றிற்கான சரியான விளக்கம் அல்ல.",
+      "கூற்று சரி ஆனால் காரணம் தவறு.",
+      "கூற்று தவறானது ஆனால் காரணம் சரி."
+    ],
+    "a": 0
+  },
+  {
+    "id": 44,
+    "q": "கிரேட் ஏரிகளில் மிகப்பெரிய ஏரியானது",
+    "o": [
+      "சுப்பீரியர் ஏரி",
+      "நன்னீர் ஏரி",
+      "அதபாஸ்கா ஏரி",
+      "கிரேட் பேர் ஏரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 45,
+    "q": "உலகின் சர்க்கரைக் கிண்ணம் என அழைக்கப்படுவது",
+    "o": [
+      "மெக்ஸிகோ",
+      "அமெரிக்கா",
+      "கனடா",
+      "கியூபா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 46,
+    "q": "பொருத்துக:\n(i) கோதுமை - a. ஹமில்டன் நகரம்\n(ii) மிதவெப்ப மண்டல பயிர்கள் - b. பிரெய்ரி புல்வெளி\n(iii) லாரன்ஸ் பள்ளத்தாக்கு - c. பார்லி மற்றும் ஓட்ஸ்\n(iv) இரும்பு எஃகு தொழிற்சாலை - d. சிட்ரஸ் வகை பழங்கள்",
+    "o": [
+      "(i)-c, (ii)-b, (iii)-d, (iv)-a",
+      "(i)-b, (ii)-a, (iii)-d, (iv)-c",
+      "(i)-b, (ii)-c, (iii)-d, (iv)-a",
+      "(i)-c, (ii)-a, (iii)-d, (iv)-b"
+    ],
+    "a": 2
+  },
+  {
+    "id": 47,
+    "q": "பொருத்துக:\n(i) மெக்கென்லீ சிகரம் - a. பறக்க இயலாத பறவை\n(ii) கிராண்ட் கேன்யான் - b. 6194 மீ\n(iii) எபோனி - c. கொலரடோ ஆறு\n(iv) ரியா - d. பூமத்தியரேகை பகுதி",
+    "o": [
+      "(i)-c, (ii)-b, (iii)-d, (iv)-a",
+      "(i)-b, (ii)-a, (iii)-d, (iv)-c",
+      "(i)-b, (ii)-c, (iii)-d, (iv)-a",
+      "(i)-c, (ii)-a, (iii)-d, (iv)-b"
+    ],
+    "a": 2
+  },
+  {
+    "id": 48,
+    "q": "வட அமெரிக்காவின் எல்லைகளில் தவறானதைத் தேர்ந்தெடு.",
+    "o": [
+      "மேற்கில் பசிபிக் பெருங்கடல்",
+      "கிழக்கில் ஆஸ்திரேலியா",
+      "தெற்கில் தென் அமெரிக்கா",
+      "வடக்கில் ஆர்டிக் பெருங்கடல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 49,
+    "q": "வட அமெரிக்காவின் ராக்கி மலைத்தொடரின் நீளம்",
+    "o": [
+      "480 கி.மீ",
+      "110 கி.மீ",
+      "4800 கி.மீ",
+      "8848 கி.மீ"
+    ],
+    "a": 2
+  },
+  {
+    "id": 50,
+    "q": "கஸ்தூரி எருது காணப்படும் வட அமெரிக்க காடுகள்",
+    "o": [
+      "தூந்திர காடுகள்",
+      "பாலைவன காடுகள்",
+      "குளிர்ந்த மிதவெப்ப இலையுதிர்காடுகள்",
+      "மழைக்காடுகள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 51,
+    "q": "உலகின் நான்காவது பெரிய கண்டம்",
+    "o": [
+      "வட அமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "ரஷ்யா",
+      "சீனா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 52,
+    "q": "மத்திய அமெரிக்காவுடன் இணைத்து தென் அமெரிக்கா ______ என்று அழைக்கப்படுகிறது.",
+    "o": [
+      "லத்தீன் அமெரிக்கா",
+      "நன்னம்பிக்கை முனை",
+      "தீவுகள்",
+      "குன்றுகள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 53,
+    "q": "தென் அமெரிக்காவையும், வட அமெரிக்காவையும் இணைப்பது",
+    "o": [
+      "குமரி முனை",
+      "சூயஸ் கால்வாய்",
+      "பனாமா நிலச்சந்தி",
+      "சன் ஜார்ஜ் வளைகுடா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 54,
+    "q": "அமேசான் ஆற்றின் முகத்துவாரத்தின் வழியாக செல்லும் ரேகை",
+    "o": [
+      "பூமத்திய ரேகை",
+      "அட்சரேகை",
+      "தீர்க்கரேகை",
+      "கடகரேகை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 55,
+    "q": "தலைகீழ் முக்கோண வடிவிலான நிலப்பகுதி",
+    "o": [
+      "வடஅமெரிக்கா",
+      "இந்தியா",
+      "ஆஸ்திரேலியா",
+      "தென் அமெரிக்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 56,
+    "q": "தென் அமெரிக்கா உலகின் மொத்த நிலப்பரப்பின் சதவீதம்",
+    "o": [
+      "10%",
+      "15%",
+      "4%",
+      "18%"
+    ],
+    "a": 1
+  },
+  {
+    "id": 57,
+    "q": "உலகின் பழமையான மற்றும் இளைய பாறைகளால் ஆனப் பகுதி",
+    "o": [
+      "இந்தியா",
+      "வடஅமெரிக்கா",
+      "தென் அமெரிக்கா",
+      "பாகிஸ்தான்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 58,
+    "q": "இமயமலையை போன்ற மடிப்பு மலைகளால் ஆன மலைத்தொடர்",
+    "o": [
+      "பனாமா நிலச்சந்தி",
+      "கிரிப்ஸ் மலைத்தொடர்",
+      "ஆல்ப்ஸ் மலைத்தொடர்",
+      "ஆண்டிஸ் மலைத்தொடர்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 59,
+    "q": "உலகின் மிக நீண்ட மலைத்தொடர்",
+    "o": [
+      "ஆண்டிஸ் மலைத்தொடர்",
+      "கிரிப்ஸ் மலைத்தொடர்",
+      "சூயஸ் கால்வாய்",
+      "இமயமலை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 60,
+    "q": "ஆண்டிஸ் மலைத்தொடரின் நீளம்",
+    "o": [
+      "6410 கி.மீ",
+      "6440 கி.மீ",
+      "5440 கி.மீ",
+      "6450 கி.மீ"
+    ],
+    "a": 1
+  },
+  {
+    "id": 61,
+    "q": "ஆண்டிஸ் மலைத்தொடரில் மிக உயர்ந்த சிகரம்",
+    "o": [
+      "அகான்காகுவா",
+      "கிரிப்ஸ்",
+      "அமேசான்",
+      "மிசிசிபி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 62,
+    "q": "ஆண்டிஸ் மலைத்தொடரில் சீறும் எரிமலையின் பெயர்",
+    "o": [
+      "அகான்காகுவா",
+      "கடோபாக்ஸி",
+      "சிலி",
+      "டாப்ஸி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 63,
+    "q": "பின்வரும் ஆண்டிஸ் மலைத்தொடரினைப் பற்றிய கருத்துக்களில் தவறான கூற்று எது?",
+    "o": [
+      "நிலநடுக்கம், எரிமலை வெடிப்புகள் அடிக்கடி ஏற்படுகின்றன",
+      "தாமிரம், தகரம், மரகதம் போன்ற உலோகங்கள் கிடைக்கின்றன",
+      "இது உலகின் மிக குறுகிய மலைத்தொடர் ஆகும்",
+      "இது மடிப்பு மலைகளில் ஒன்று"
+    ],
+    "a": 2
+  },
+  {
+    "id": 64,
+    "q": "அட்லாண்டிக் பெருங்கடலில் கலக்கும் மிகப்பெரிய ஆறு",
+    "o": [
+      "அமேசான் ஆறு",
+      "மிசிசிபி",
+      "டாப்ஸி",
+      "சிலி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 65,
+    "q": "அமேசான் ஆற்றுப்படுகையில் காணப்படும் மண் வகை",
+    "o": [
+      "வண்டல் மண்",
+      "செம்மண்",
+      "சரளைமண்",
+      "கரிசல் மண்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 66,
+    "q": "கயானா உயர்நிலங்களில் காணப்படும் மிக உயரமான நீர்வீழ்ச்சி எது?",
+    "o": [
+      "ஏஞ்சல்",
+      "கிரிப்ஸ்",
+      "சிலி",
+      "கடோபாக்ஸி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 67,
+    "q": "கிழக்கு கடற்கரையிலுள்ள செங்குத்தான பாறைகளை கொண்ட நிலப்பகுதி",
+    "o": [
+      "பராகுவே",
+      "டார்ஜிலிங்",
+      "பிரேசிலியன்",
+      "ஏஞ்சல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 68,
+    "q": "தென் அமெரிக்காவில், நிரந்தரமான வசந்த காலத்தை அனுபவிக்கும் நகரம்",
+    "o": [
+      "பராகுவே",
+      "பிரேசிலியன்",
+      "ஏஞ்சல்",
+      "குவிடோ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 69,
+    "q": "தென் அமெரிக்காவில் கோடைக்காலம்",
+    "o": [
+      "நவம்பர் முதல் ஜனவரி",
+      "ஜனவரி முதல் மார்ச்",
+      "மே முதல் ஜூலை",
+      "ஜூலை முதல் செப்டம்பர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 70,
+    "q": "தினந்தோறும் 4 மணி நேரம் மழைபெறும் பகுதி",
+    "o": [
+      "கடகரேகை",
+      "பூமத்தியரேகை",
+      "மகரரேகை",
+      "தீர்க்க ரேகை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 71,
+    "q": "வெப்பச்சலன மழைக்கு மறுபெயர்",
+    "o": [
+      "புயல்",
+      "சூறாவளி",
+      "திடீர் மழை",
+      "கடிகார மழை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 72,
+    "q": "தென் அமெரிக்காவின் மிக நீண்ட ஆறு",
+    "o": [
+      "ஏஞ்சல்",
+      "டார்ஜிலிங்",
+      "அமேசான் ஆறு",
+      "குவிடோ"
+    ],
+    "a": 2
+  },
+  {
+    "id": 73,
+    "q": "அமேசான் ஆற்றின் நீளம்",
+    "o": [
+      "6350 கி.மீ",
+      "6450 கி.மீ",
+      "6250 கி.மீ",
+      "6425 கி.மீ"
+    ],
+    "a": 1
+  },
+  {
+    "id": 74,
+    "q": "ஆயிரக்கணக்கான கிளை நதிகளை கொண்ட ஆறு",
+    "o": [
+      "அமேசான்",
+      "காவேரி",
+      "ஏஞ்சல்",
+      "குவிடோ"
+    ],
+    "a": 0
+  },
+  {
+    "id": 75,
+    "q": "உலகின் மிகப்பெரிய வடிகால் அமைப்பு",
+    "o": [
+      "சிலி",
+      "அமேசான்",
+      "டார்ஜிலிங்",
+      "கங்கை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 76,
+    "q": "அமேசான் இயற்கை தாவர பகுதிகள் ______ என அழைக்கப்படுகிறது.",
+    "o": [
+      "பூந்தோட்டம்",
+      "ஆறுகள்",
+      "நதிகள்",
+      "செல்வாஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 77,
+    "q": "கீழ்கண்டவற்றில் எது அமேசான் காடுகளின் தவறான கூற்று?",
+    "o": [
+      "இது உலகின் நுரையீரல் என அழைக்கப்படுகிறது",
+      "உலகின் மிகப்பெரிய காடுகளில் இதுவும் ஒன்று",
+      "இது கடக ரேகை பகுதியில் காணப்படுகிறது",
+      "இங்கு கடினமான மரங்கள் வளர்கின்றன"
+    ],
+    "a": 2
+  },
+  {
+    "id": 78,
+    "q": "மலேரியாவிற்கு மருந்து தயாரிக்கப்பயன்படும் மரம் / மருந்து",
+    "o": [
+      "குயினைன்",
+      "கியூபிராகோ",
+      "கொய்னா",
+      "பனை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 79,
+    "q": "______ மரத்தின் இலைகளை கொண்டு டீ பானத்தை தயாரிக்கலாம்.",
+    "o": [
+      "பனை",
+      "குயினைன்",
+      "எர்பாமேட்",
+      "கொய்னா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 80,
+    "q": "தென் அமெரிக்காவின் அடர்ந்த இலையுதிர் காடுகளை கொண்ட பகுதி",
+    "o": [
+      "கிரான்சாக்கோ",
+      "ஏஞ்சல்",
+      "குவிடோ",
+      "பராகுவே"
+    ],
+    "a": 0
+  },
+  {
+    "id": 81,
+    "q": "இலையுதிர் காடுகளில் காணப்படும் மிக கடினமான மரம்",
+    "o": [
+      "தேக்கு",
+      "பைன்",
+      "கொய்னா",
+      "கியூபிராகோ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 82,
+    "q": "கோடாலி உடைப்பான் என பெயர் கொண்ட மரம்",
+    "o": [
+      "கொய்னா",
+      "கியூபிராகோ",
+      "தேக்கு",
+      "பைன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 83,
+    "q": "கியூபிராகோ மரத்திலிருந்து தயாரிக்கப்படும் டானின் ______ பதனிட பயன்படுகிறது.",
+    "o": [
+      "உரம்",
+      "மண்",
+      "தோல்",
+      "இலை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 84,
+    "q": "ஆண்டிஸ் மலைச்சரிவுகளில் காணப்படும் காடுகள் ______ என அழைக்கப்படுகிறது.",
+    "o": [
+      "ஸ்பூருஸ்",
+      "மோண்டானா",
+      "ஆல்ப்ஸ்",
+      "ஊசியிலை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 85,
+    "q": "பொருத்துக:\ni. செல்வாஸ் - 1. மோண்டானா\nii. காகிதம், காகித கூழ் - 2. குயினைன் மருந்து\niii. டானின் - 3. இயற்கை தாவர பகுதி\niv. ஈட்டி மரப்பட்டை - 4. தோல் பதனிடுதல்",
+    "o": [
+      "3, 2, 4, 1",
+      "3, 1, 4, 2",
+      "3, 1, 2, 4",
+      "1, 4, 2, 3"
+    ],
+    "a": 1
+  },
+  {
+    "id": 86,
+    "q": "அமேசான் நதி படுகையில் காணப்படும் மிகப்பெரிய பறவை",
+    "o": [
+      "காண்டோர்",
+      "ரியா",
+      "தேன்சிட்டு",
+      "சிட்டுக்குருவி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 87,
+    "q": "உலகின் மிகப்பெரிய பாம்பு இனம் எது?",
+    "o": [
+      "நாகப்பாம்பு",
+      "சாரைப்பாம்பு",
+      "மலைப்பாம்பு",
+      "அனகோண்டா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 88,
+    "q": "தென் அமெரிக்காவின் சிறப்பு பெற்ற விலங்கு இனம்",
+    "o": [
+      "புலி",
+      "காட்டெருமை",
+      "லாமாஸ்",
+      "சிங்கம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 89,
+    "q": "______ மீன் கடுமையான மாமிச உண்ணி வகையைச் சார்ந்தது.",
+    "o": [
+      "கெண்டை",
+      "கட்லா",
+      "பிரன்ஹா",
+      "சுறா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 90,
+    "q": "பொருத்துக:\ni. பூமத்திய ரேகை - 1. கலைமான்\nii. மிதவெப்ப மண்டல காடுகள் - 2. சிலந்தி, குரங்கு\niii. பாம்பாஸ் புல்வெளி - 3. முதலை மற்றும் கிளி\niv. சவானா புல்வெளி - 4. முள்ளம்பன்றி",
+    "o": [
+      "3, 4, 1, 2",
+      "3, 1, 4, 2",
+      "4, 1, 3, 2",
+      "2, 4, 1, 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": 91,
+    "q": "கீழ்கண்டவற்றில் எது தவறான கூற்று?",
+    "o": [
+      "பாம்பாஸ் புல்வெளி - குட்டையான புற்கள்",
+      "சவானா புல்வெளி - மர பாசிகள்",
+      "மத்திய தரைக் காடுகள் - கருவேல மரம்",
+      "பூமத்திய ரேகை காடுகள் - ரப்பர், சீமைத்தேக்கு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 92,
+    "q": "அர்ஜென்டினாவின் ______ பகுதியில் கோதுமை அதிக அளவில் பயிரிடப்படுகிறது.",
+    "o": [
+      "பாம்பாஸ்",
+      "பராகுவே",
+      "சிலி",
+      "மத்திய பகுதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 93,
+    "q": "தென் அமெரிக்காவில் உலகின் முக்கிய கோதுமை உற்பத்தி மற்றும் ஏற்றுமதியாளராக விளங்குவது",
+    "o": [
+      "ஆந்திரா",
+      "ஆஸ்திரேலியா",
+      "வடஅமெரிக்கா",
+      "அர்ஜென்டினா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 94,
+    "q": "கரும்பு பயிரை மேற்கிந்திய தீவுகளுக்கு அறிமுகப்படுத்தியவர்கள்",
+    "o": [
+      "சுல்தானியர்கள்",
+      "டச்சுக்காரர்கள்",
+      "போர்ச்சுகீசியர்கள்",
+      "அரேபியர்கள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 95,
+    "q": "தென் அமெரிக்காவில் அதிகளவில் சர்க்கரை உற்பத்தி செய்யும் நாடாகத் திகழ்வது",
+    "o": [
+      "டென்மார்க்",
+      "அர்ஜென்டினா",
+      "பராகுவே",
+      "பிரேசில்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 96,
+    "q": "மழை பெய்யும் கோடை காலமும், வெப்பக் காலநிலையும் ______ உற்பத்திக்கு ஏற்றது.",
+    "o": [
+      "கரும்பு",
+      "நெல்",
+      "சோளம்",
+      "கோதுமை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 97,
+    "q": "சோளம் உற்பத்தி மற்றும் ஏற்றுமதியில் முதன்மை நாடாக விளங்குவது",
+    "o": [
+      "அர்ஜென்டினா",
+      "பிரேசில்",
+      "இந்தியா",
+      "ரஷ்யா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 98,
+    "q": "அதிக வெப்பநிலையும், அடிக்கடி மழைபொழிவும் தேவைப்படும் பயிர் வகை",
+    "o": [
+      "பருத்தி",
+      "காப்பி மற்றும் கொக்கோ",
+      "நெல்",
+      "கோதுமை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 99,
+    "q": "காப்பி மற்றும் கொக்கோ ______ மண்ணில் நன்கு விளைகின்றன.",
+    "o": [
+      "செம்மண்",
+      "வண்டல்மண்",
+      "சரளை மண்",
+      "மணல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 100,
+    "q": "பிரேசில் ______ உற்பத்தியில் உலகில் முதலிடம் பெறுகிறது.",
+    "o": [
+      "நெல்",
+      "காப்பி",
+      "தேயிலை",
+      "மரங்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 101,
+    "q": "கொக்கோ உற்பத்தியில் மூன்றாம் இடத்தை பிடிக்கும் நாடு",
+    "o": [
+      "ஜெர்மனி",
+      "இத்தாலி",
+      "அர்ஜென்டினா",
+      "பிரேசில்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 102,
+    "q": "'உலகின் காபி பானை' என்ற சிறப்பு பெயர் பெற்ற நாடு",
+    "o": [
+      "அர்ஜென்டினா",
+      "பிரேசில்",
+      "ஜெர்மனி",
+      "ரஷ்யா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 103,
+    "q": "தென் அமெரிக்காவின் முக்கியமான பணப்பயிர்",
+    "o": [
+      "கோதுமை",
+      "பருத்தி",
+      "கம்பு",
+      "நெல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 104,
+    "q": "வெப்ப காலநிலையும், அதிக மழை பொழிவும் தேவைப்படும் பயிர் வகை",
+    "o": [
+      "கரும்பு",
+      "சணல்",
+      "நெல்",
+      "பருத்தி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 105,
+    "q": "மித வெப்ப மண்டல காலநிலையில் நன்கு வளரும் பயிர் எது?",
+    "o": [
+      "பார்லி",
+      "கம்பு",
+      "சோளம்",
+      "நெல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 106,
+    "q": "பல்வேறு நாடுகளில் கால்நடைகளின் முக்கியமான உணவாக கருதப்படுவது",
+    "o": [
+      "கம்பு",
+      "பார்லி",
+      "ஓட்ஸ்",
+      "நெல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 107,
+    "q": "அர்ஜென்டினாவில் இறைச்சிக்காக கால்நடைகள் வளர்க்கப் பயன்படும் இடம்",
+    "o": [
+      "ஈக்வடார்",
+      "சிலி",
+      "லானோஸ்",
+      "பாம்பாஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 108,
+    "q": "தென் அமெரிக்காவின் ______ பகுதியில் ஆடுகள் வளர்க்கப்படுகின்றன.",
+    "o": [
+      "மேடான",
+      "பள்ளமான",
+      "குழியான",
+      "வறண்ட"
+    ],
+    "a": 3
+  },
+  {
+    "id": 109,
+    "q": "கால்நடைகள் வளரும் பெரும் புல்வெளிப் பகுதி ______ என அழைக்கப்படுகிறது.",
+    "o": [
+      "எஸ்டான்சியாஸ்",
+      "க்ரயல்லோ",
+      "ஆல்ஃபலாஃபா",
+      "சமவெளி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 110,
+    "q": "வெப்பமண்டல மீன் வகைகளின் மிகப்பெரிய உற்பத்தியாளராக விளங்குவது",
+    "o": [
+      "சிலி",
+      "பிரேசில்",
+      "அர்ஜென்டினா",
+      "பெரு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 111,
+    "q": "மீன்பிடி துறைமுகங்களில் மிகவும் முக்கியமானது",
+    "o": [
+      "பிரேசில்",
+      "பைட்டா, கலாலோ",
+      "அர்ஜென்டினா",
+      "ஸ்பெயின்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 112,
+    "q": "பல வகையான மீன்களின் மிகப்பெரிய அருங்காட்சியகம் எது?",
+    "o": [
+      "அமேசான்",
+      "பெரு",
+      "சிலி",
+      "அர்ஜென்டினா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 113,
+    "q": "உலகின் சோடியம் நைட்ரேட் படிவுகள் கிடைக்கும் ஒரே இடம்",
+    "o": [
+      "தென் அமெரிக்கா",
+      "வட அமெரிக்கா",
+      "சீனா",
+      "ரஷ்யா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 114,
+    "q": "உலகின் இரும்புதாது ஏற்றுமதியில் ______ சதவீதம் பிரேசில் கொண்டுள்ளது.",
+    "o": [
+      "10%",
+      "25%",
+      "5%",
+      "15%"
+    ],
+    "a": 3
+  },
+  {
+    "id": 115,
+    "q": "உலகின் மிகப்பெரிய எண்ணெய் உற்பத்தி செய்யும் நாடு",
+    "o": [
+      "பிரேசில்",
+      "வெனிசுலா",
+      "ஜெர்மனி",
+      "அமெரிக்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 116,
+    "q": "தாமிரம் உற்பத்தியில் சிலியின் இடம்",
+    "o": [
+      "முதல்",
+      "மூன்று",
+      "இரண்டு",
+      "10"
+    ],
+    "a": 2
+  },
+  {
+    "id": 117,
+    "q": "சிலி நாட்டில் உற்பத்தியாகும் தாமிரத்தின் சதவீதம்",
+    "o": [
+      "10%",
+      "20%",
+      "40%",
+      "30%"
+    ],
+    "a": 1
+  },
+  {
+    "id": 118,
+    "q": "பாக்சைட் உற்பத்தியில் மூன்றாவது இடம் வகிக்கும் நாடு",
+    "o": [
+      "பிரேசில்",
+      "வெனிசுலா",
+      "அர்ஜென்டினா",
+      "ஜெர்மனி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 119,
+    "q": "உலகின் முக்கியமான பாக்சைட் சுரங்கம் ______ நதியில் அமைந்துள்ளது.",
+    "o": [
+      "அமேசான்",
+      "பள்ளத்தாக்கு",
+      "வெனிசுலா",
+      "அர்ஜென்டினா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 120,
+    "q": "அலுமினியம் உற்பத்திக்கு மூலப்பொருளாக விளங்குவது",
+    "o": [
+      "இரும்பு",
+      "தாமிரம்",
+      "வெள்ளி",
+      "பாக்சைட்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 121,
+    "q": "பொருத்துக:\ni. பிரேசில் - a. கம்பளி ஆடைகள்\nii. சிலி - b. ரசாயன உரம்\niii. பெரு - c. தாமிரம் உருக்குதல்\niv. வெனிசுலா - d. பருத்தி ஆடை",
+    "o": [
+      "d, c, a, b",
+      "d, a, c, b",
+      "c, d, b, a",
+      "b, d, a, c"
+    ],
+    "a": 2
+  },
+  {
+    "id": 122,
+    "q": "தென் அமெரிக்காவின் பெரும்பாலான மக்கள் ______ நூற்றாண்டில் வருகை புரிந்தனர்.",
+    "o": [
+      "10 ஆவது",
+      "15 ஆவது",
+      "18 ஆவது",
+      "11 ஆவது"
+    ],
+    "a": 1
+  },
+  {
+    "id": 123,
+    "q": "பூர்வகுடி மக்கள் மற்றும் ஐரோப்பியர்களின் கலப்பினம் ______ என அழைக்கப்படுகிறது.",
+    "o": [
+      "மெஸ்டிஜோ",
+      "முலாடோ",
+      "ஸ்பெயினர்",
+      "ரியோ"
+    ],
+    "a": 0
+  },
+  {
+    "id": 124,
+    "q": "ஐரோப்பியர் மற்றும் கருப்பர்களின் கலப்பினம் ______ என அழைக்கப்படுகிறது.",
+    "o": [
+      "மெஸ்டிஜோ",
+      "முலாடோ",
+      "ஸ்பானிஷ்",
+      "ரியோ"
+    ],
+    "a": 1
+  },
+  {
+    "id": 125,
+    "q": "தென் அமெரிக்காவின் தற்போதைய மக்கள் தொகை (கோடி)",
+    "o": [
+      "42.1",
+      "42.16",
+      "42.91",
+      "42.90"
+    ],
+    "a": 2
+  },
+  {
+    "id": 126,
+    "q": "உலகின் மக்கள் தொகையில் தென் அமெரிக்காவின் இடம்",
+    "o": [
+      "2 ஆவது",
+      "4 ஆவது",
+      "3 ஆவது",
+      "5 ஆவது"
+    ],
+    "a": 3
+  },
+  {
+    "id": 127,
+    "q": "தென் அமெரிக்காவின் பிரதான சமயம் எது?",
+    "o": [
+      "இந்து",
+      "கிறிஸ்துவம்",
+      "முஸ்லிம்",
+      "உருது"
+    ],
+    "a": 1
+  },
+  {
+    "id": 128,
+    "q": "தென் அமெரிக்காவின் மிகச்சிறிய நாடு",
+    "o": [
+      "சிலி",
+      "கொலம்பியா",
+      "ஈக்வடார்",
+      "சுரிநாம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 129,
+    "q": "தென் அமெரிக்காவின் மிகப்பெரிய ஏரி",
+    "o": [
+      "மராகாய்போ",
+      "மெடிரா",
+      "பரானா",
+      "அமேசான்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 130,
+    "q": "தென் அமெரிக்காவின் முக்கிய பாலைவனம்",
+    "o": [
+      "கிரேட் பேசின்",
+      "மோஜாவே",
+      "படகோனியா",
+      "சொனோரான்"
+    ],
+    "a": 2
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "7th Social Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS சமூக அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS சமூக அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 7 - பருவம் 3 - புவியியல் - பாடம் 1: கண்டங்களை ஆராய்தல்', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_T3_Geo_Lesson1_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

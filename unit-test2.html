@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH TEACHERS HUB THENI - NMMS STUDY PLAN - UNIT TEST 2 (SAT)</title>
+  <script src="config.js" onerror="console.log('Standalone mode active')">
+    // ------------------------------------------------------------------------
+    // BILINGUAL ENGLISH / TAMIL TOGGLE + ANSWER KEY MODAL
+    // ------------------------------------------------------------------------
+    const LANG_PREF_KEY = "nmms_ut_lang_pref_v1";
+    let currentLang = "ta";
+
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "ta",
+            includedLanguages: "en,ta",
+            autoDisplay: false
+          },
+          "google_translate_element"
+        );
+      }
+    }
+
+    (function loadTranslateScript() {
+      const s = document.createElement("script");
+      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.async = true;
+      document.body.appendChild(s);
+    })();
+
+    function applyLanguageState(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_PREF_KEY, lang);
+      const btn = document.getElementById("langToggleBtn");
+      if (btn) {
+        btn.textContent = lang === "en" ? "🌐 தமிழ் (Tamil)" : "🌐 English";
+      }
+
+      const combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event("change"));
+      } else if (lang === "en") {
+        document.cookie = "googtrans=/ta/en; path=/";
+        document.cookie = "googtrans=/ta/en; domain=." + location.hostname + "; path=/";
+      } else {
+        document.cookie = "googtrans=/ta/ta; path=/";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      }
+    }
+
+    function toggleQuizLanguage() {
+      const nextLang = currentLang === "ta" ? "en" : "ta";
+      applyLanguageState(nextLang);
+      // If combo hasn't mounted yet on first English switch, reload once with cookie active
+      if (nextLang === "en" && !document.querySelector(".goog-te-combo")) {
+        setTimeout(() => {
+          if (!document.querySelector(".goog-te-combo")) {
+            location.reload();
+          }
+        }, 700);
+      } else if (nextLang === "ta" && document.cookie.includes("googtrans=/ta/en")) {
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        location.reload();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedLang = localStorage.getItem(LANG_PREF_KEY);
+      if (savedLang === "en" || document.cookie.includes("googtrans=/ta/en")) {
+        currentLang = "en";
+        const btn = document.getElementById("langToggleBtn");
+        if (btn) btn.textContent = "🌐 தமிழ் (Tamil)";
+        setTimeout(() => applyLanguageState("en"), 800);
+      }
+    });
+
+    function openAnswerKey() {
+      const quizVisible = document.getElementById("quizScreen").style.display !== "none";
+      const resultVisible = document.getElementById("resultScreen").style.display !== "none";
+      if (quizVisible && !resultVisible) {
+        const ok = confirm("தேர்வு நடைபெற்றுக் கொண்டிருக்கிறது. விடைக்குறிப்பைப் பார்க்க வேண்டுமா?\n(Quiz is in progress. View Answer Key now?)");
+        if (!ok) return;
+      }
+
+      const list = document.getElementById("answerKeyList");
+      list.innerHTML = QUESTIONS.map((q) => {
+        const diagram = q.imgSrc
+          ? `<div style="margin:6px 0;"><img src="${q.imgSrc}" style="max-height:150px;max-width:100%;border:1px solid #cbd5e1;border-radius:6px;" /></div>`
+          : q.svgHtml
+          ? `<div style="margin:6px 0;">${q.svgHtml}</div>`
+          : "";
+        return `
+          <div class="key-item">
+            <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:3px;">${q.sub}</div>
+            <div class="key-q">${q.num}. ${q.q}</div>
+            ${diagram}
+            <div class="key-ans">✅ விடை: (${q.ans + 1}) ${q.opts[q.ans]}</div>
+            <div class="key-exp"><b>விளக்கம்:</b> ${q.exp}</div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("answerKeyModal").style.display = "block";
+    }
+
+    function closeAnswerKey() {
+      document.getElementById("answerKeyModal").style.display = "none";
+    }
+
+    function printAnswerKey() {
+      const modalContent = document.getElementById("answerKeyList").innerHTML;
+      const w = window.open("", "_blank");
+      if (!w) {
+        window.print();
+        return;
+      }
+      w.document.write(`<!DOCTYPE html><html lang="ta"><head><meta charset="UTF-8"><title>${LESSON_NAME} - Answer Key</title>
+        <style>body{font-family:system-ui,"Noto Sans Tamil",sans-serif;padding:16px;color:#0f172a;}
+        .key-item{border-bottom:1px solid #cbd5e1;padding:8px 0;page-break-inside:avoid;}
+        .key-q{font-weight:700;margin-bottom:4px;} .key-ans{color:#15803d;font-weight:700;} .key-exp{font-size:13px;color:#334155;}</style>
+        </head><body><h2>ENGLISH TEACHERS HUB THENI — ${LESSON_NAME} (Answer Key)</h2>
+        <p><b>T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR</b></p><hr>${modalContent}</body></html>`);
+      w.document.close();
+      w.focus();
+      setTimeout(() => w.print(), 300);
+    }
+
+  </script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --ok: #16a34a;
+      --bad: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Tamil", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+    .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; color: #facc15; }
+    .header h2 { margin: 6px 0 4px; font-size: 16px; }
+    .header .topics { margin: 4px auto 6px; font-size: 12px; color: #dbeafe; max-width: 720px; line-height: 1.4; }
+    .header p { margin: 0; font-size: 12.5px; opacity: 0.95; font-weight: 600; }
+    .container { max-width: 760px; margin: 14px auto; padding: 0 12px 32px; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.08);
+      margin-bottom: 14px;
+    }
+    .notice-box {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .resume-bar {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+    .btn-success { background: var(--ok); color: #fff; }
+    .btn-danger { background: var(--bad); color: #fff; }
+    .btn-outline { background: #e2e8f0; color: #0f172a; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #e0e7ff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+    .q-text { font-size: 16px; font-weight: 600; line-height: 1.55; white-space: pre-line; margin-bottom: 12px; }
+    .diagram-box { text-align: center; margin: 10px 0 14px; }
+    .diagram-box img { max-width: 100%; max-height: 230px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 4px; }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      font-size: 15px;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+    .exp-box {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-top: 10px;
+      display: none;
+      line-height: 1.5;
+    }
+    .nav-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .p-dot {
+      padding: 5px 0;
+      font-size: 11px;
+      text-align: center;
+      border-radius: 5px;
+      background: #e2e8f0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .p-dot.done { background: #2563eb; color: #fff; }
+    .p-dot.curr { outline: 2px solid #f59e0b; }
+    .badge-full {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin: 8px 0;
+    }
+    .footer { text-align: center; font-size: 12px; color: #475569; margin-top: 16px; line-height: 1.5; }
+    @media print {
+      .nav-row, .palette, button, .resume-bar { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .h-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .h-btn:active { transform: scale(0.97); }
+    .h-btn-home { background: #ffffff; color: #0f172a; border-color: #ffffff; }
+    .h-btn-lang { background: #facc15; color: #0f172a; border-color: #facc15; }
+    .h-btn-key  { background: #10b981; color: #ffffff; border-color: #10b981; }
+
+    /* Answer Key Modal */
+    .key-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 10000;
+      overflow-y: auto;
+      padding: 14px 10px 36px;
+    }
+    .key-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .key-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .key-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .key-q { font-weight: 700; font-size: 14.5px; color: #0f172a; margin-bottom: 6px; white-space: pre-line; }
+    .key-ans {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+    .key-exp { font-size: 13px; color: #334155; line-height: 1.45; }
+
+    /* Clean Google Translate integration */
+    body { top: 0 !important; }
+    .goog-te-banner-frame.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+    #google_translate_element { position: absolute; left: -9999px; top: -9999px; }
+
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>ENGLISH TEACHERS HUB THENI</h1>
+    <h2>NMMS STUDY PLAN - UNIT TEST 2 (SAT) — 50 வினாக்கள் (Q.51 – Q.100)</h2>
+    <div class="topics">கணிதம்: எண்ணியல் & எண்கள் | அறிவியல்: நம்மைச் சுற்றியுள்ள பருப்பொருள்கள் | சமூக அறிவியல்: பாறை மற்றும் மண் & சமத்துவம்</div>
+    <p>Prepared &amp; Hosted by: T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR</p>
+    <div class="header-actions notranslate">
+      <a href="index.html" class="h-btn h-btn-home" title="NMMS Master Hub Home">🏠 Home / முகப்பு</a>
+      <button type="button" id="langToggleBtn" class="h-btn h-btn-lang" onclick="toggleQuizLanguage()">🌐 English</button>
+      <button type="button" class="h-btn h-btn-key" onclick="openAnswerKey()">🔑 Answer Key / விடைக்குறிப்பு</button>
+    </div>
+    <div id="google_translate_element"></div>
+  </div>
+
+  <!-- ANSWER KEY MODAL -->
+  <div id="answerKeyModal" class="key-modal">
+    <div class="key-box">
+      <div class="key-top">
+        <div>
+          <h3 style="margin:0;color:#1e3a8a;font-size:16px;">🔑 விடைக்குறிப்பு &amp; விளக்கம் / Answer Key (Q.51 – Q.100)</h3>
+          <span style="font-size:12px;color:#475569;">ENGLISH TEACHERS HUB THENI — T.S.RAMACHANDRAN, ELT</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-success" style="padding:6px 12px;font-size:13px;" onclick="printAnswerKey()">🖨️ Print Key</button>
+          <button type="button" class="btn btn-danger" style="padding:6px 12px;font-size:13px;" onclick="closeAnswerKey()">✖ மூடு / Close</button>
+        </div>
+      </div>
+      <div id="answerKeyList"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="resumeContainer"></div>
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="card">
+      <div class="notice-box">
+        ✅ <b>முக்கிய அறிவிப்பு:</b> இப்பாடத்தில் உள்ள <b>அனைத்து 50 வினாக்களையும் (Q.51 – Q.100)</b> முழுமையாக முடித்தால் மட்டுமே இப்பாடம் நிறைவு செய்யப்பட்டதாகக் (<b>Full Lesson Completed</b>) கணக்கிடப்படும்.
+      </div>
+
+      <div id="savedProfileChip" style="display:none;background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:13px;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="savedProfileText"></span>
+        <button type="button" class="btn btn-success" style="padding:4px 10px;font-size:12px;" onclick="clearSavedProfile()">மாற்று / Change</button>
+      </div>
+
+      <div class="field">
+        <label for="studentName">மாணவர் பெயர் / Student Name *</label>
+        <input type="text" id="studentName" placeholder="Enter Student Name" required />
+      </div>
+      <div class="field">
+        <label for="studentClass">வகுப்பு / Class *</label>
+        <input type="text" id="studentClass" value="VIII" required />
+      </div>
+      <div class="field">
+        <label for="studentSection">பிரிவு / Section *</label>
+        <input type="text" id="studentSection" placeholder="A / B / C" required />
+      </div>
+      <div class="field">
+        <label for="studentSchool">பள்ளி / School *</label>
+        <input type="text" id="studentSchool" placeholder="GHSS Erasakkanayakanur" required />
+      </div>
+
+      <button type="button" id="startBtn" class="btn btn-primary" onclick="startQuiz()">தேர்வைத் தொடங்கு / Start Unit Test 2 (50 Questions)</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="card" style="display:none;">
+      <div class="top-bar">
+        <span id="subLabel">கணிதம் / Maths</span>
+        <span id="qProgress">வினா 1 / 50 (Q.51)</span>
+        <span id="timerLabel">⏱ 00:00</span>
+      </div>
+
+      <div id="qText" class="q-text"></div>
+      <div id="diagramBox" class="diagram-box" style="display:none;"></div>
+      <div id="optsBox"></div>
+      <div id="expBox" class="exp-box"></div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-outline" onclick="prevQ()">⬅ முந்தையது</button>
+        <button type="button" class="btn btn-outline" onclick="speakQ()">🔊 வாசிக்க</button>
+        <button type="button" id="nextBtn" class="btn btn-primary" style="width:auto;" onclick="nextQ()">அடுத்து ➡</button>
+      </div>
+
+      <div id="palette" class="palette"></div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="resultScreen" class="card" style="display:none;text-align:center;">
+      <h2 style="color:#1e3a8a;margin-top:0;">தேர்வு முடிவுகள் / Unit Test 2 Result</h2>
+      <div id="completionBadge" class="badge-full">✅ FULL LESSON COMPLETED (50/50)</div>
+      <p id="resStudent" style="font-weight:700;font-size:15px;"></p>
+      <p id="resScore" style="font-size:22px;font-weight:800;color:#16a34a;"></p>
+      <p id="resBreakdown" style="font-size:14px;color:#334155;"></p>
+      <p id="syncStatus" style="font-size:13px;color:#2563eb;font-weight:600;">⏳ மதிப்பெண் பதிவேற்றப்படுகிறது...</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-success" onclick="window.print()">🖨️ Print / Save PDF Scorecard</button>
+        <button type="button" class="btn btn-primary" style="width:auto;" onclick="openAnswerKey()">🔑 Answer Key / விடைக்குறிப்பு</button>
+        <button type="button" class="btn btn-outline" onclick="location.reload()">🔄 மீண்டும் எழுத / Retake</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <b>ENGLISH TEACHERS HUB THENI</b> — T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR
+    </div>
+  </div>
+
+  <script>
+    const LESSON_NAME = "NMMS Unit Test 2 (SAT)";
+    const PROFILE_KEY = "nmms_student_profile_v1";
+    const PROGRESS_KEY = "nmms_ut_progress_ut2";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbzTZuboy8c29rPzs-7vqSjgDH5eeGfmGfkv_1zGxN-E1DcHyTobuUYn7LyKDWjtmbnP/exec";
+
+    const QUESTIONS = [{"num": 51, "sub": "கணிதம் / Maths", "q": "பின்வருவனவற்றுள் எது முழுவைக் குறிக்காது?", "opts": ["0 ÷ (-7)", "20 ÷ (-4)", "(-9) ÷ 3", "12 ÷ 5"], "ans": 3, "exp": "0 ÷ (-7) = 0, 20 ÷ (-4) = -5, (-9) ÷ 3 = -3 ஆகியவை முழுக்கள். 12 ÷ 5 = 2.4 என்பது முழு அல்ல."}, {"num": 52, "sub": "கணிதம் / Maths", "q": "(-5) - (-7) = ________.", "opts": ["-2", "2", "0", "9"], "ans": 1, "exp": "(-5) - (-7) = -5 + 7 = 2."}, {"num": 53, "sub": "கணிதம் / Maths", "q": "ஸ்ரீநகரின் தற்போதைய வெப்பநிலை -1°C. 1 மணி நேரத்திற்குப் பின்னர் வெப்பநிலை 1°C அதிகரித்தால், வெப்பநிலை என்ன?", "opts": ["-2°C", "2°C", "0°C", "1°C"], "ans": 2, "exp": "புதிய வெப்பநிலை = -1°C + 1°C = 0°C."}, {"num": 54, "sub": "கணிதம் / Maths", "q": "(-2) × (-10) × 0 × 5 = ________.", "opts": ["100", "-100", "1", "0"], "ans": 3, "exp": "எந்த எண்ணையும் பூச்சியத்தால் பெருக்கினால் விடை 0 ஆகும்."}, {"num": 55, "sub": "கணிதம் / Maths", "q": "1/7 + 2/7 + [ ? ]/7 = 1 3/7 எனில் விடுபட்ட எண் யாது?", "opts": ["1", "2", "3", "7"], "ans": 3, "exp": "1 3/7 = 10/7. மேலும் 1/7 + 2/7 = 3/7. எனவே விடுபட்ட தொகுதி = 10 - 3 = 7."}, {"num": 56, "sub": "கணிதம் / Maths", "q": "பின்வருவனவற்றுள் எது திட்ட வடிவில் உள்ளது?", "opts": ["-12 / 26", "-49 / 91", "-9 / 16", "-4 / 10"], "ans": 2, "exp": "-9 மற்றும் 16 ஆகியவற்றுக்கு 1 தவிர வேறு பொதுக் காரணி இல்லாததால் -9/16 திட்ட வடிவில் உள்ளது."}, {"num": 57, "sub": "கணிதம் / Maths", "q": "1/15 ÷ [ 4/15 + 1/3 - 3/45 ] ன் மதிப்பு ________.", "opts": ["45/4", "1/8", "8/3", "4/45"], "ans": 1, "exp": "4/15 + 1/3 - 3/45 = (12 + 15 - 3)/45 = 24/45. எனவே 1/15 ÷ 24/45 = (1/15) × (45/24) = 3/24 = 1/8."}, {"num": 58, "sub": "கணிதம் / Maths", "q": "பின்வருவனவற்றுள் எது சரியான கூற்று?", "opts": ["ஒரு விகிதமுறு எண் மற்றும் அதன் தலைகீழி ஆகியவற்றின் பெருக்கற்பலன் 0 ஆகும்.", "m ன் தலைகீழி 1/m [m ≠ 0]", "0 ஒரு விகிதமுறு எண் அல்ல.", "ஒரு விகிதமுறு எண் மற்றும் அதன் கூட்டல் நேர்மாறு ஆகியவற்றின் கூட்டல்பலன் 1 ஆகும்."], "ans": 1, "exp": "பூச்சியமற்ற எந்த எண் m-இன் தலைகீழியும் (பெருக்கல் நேர்மாறு) 1/m ஆகும்."}, {"num": 59, "sub": "கணிதம் / Maths", "q": "இரு விகிதமுறு எண்களின் பெருக்கற்பலன் -28/81. அவற்றில் ஓர் எண் 14/27 எனில், மற்றோர் எண் ________.", "opts": ["2/5", "8/17", "-2/3", "-4/3"], "ans": 2, "exp": "மற்றோர் எண் = (-28/81) ÷ (14/27) = (-28/81) × (27/14) = -2/3."}, {"num": 60, "sub": "கணிதம் / Maths", "q": "பொருத்துக:\na) x + y = y + x — i) பெருக்கல் நேர்மாறு\nb) x + 0 = x — ii) கூட்டல் நேர்மாறு\nc) y × (1/y) = 1 — iii) சேர்ப்புப் பண்பு\nd) x + [(-y) + z] = [x + (-y)] + z — iv) கூட்டல் சமனி\ne) z + (-z) = 0 — v) கூட்டல் பரிமாற்றுப் பண்பு", "opts": ["a-v, b-i, c-iv, d-ii, e-iii", "a-iv, b-i, c-v, d-ii, e-iii", "a-v, b-iv, c-i, d-iii, e-ii", "a-v, b-iv, c-iii, d-i, e-ii"], "ans": 2, "exp": "பரிமாற்றுப் பண்பு (v), கூட்டல் சமனி (iv), பெருக்கல் நேர்மாறு (i), சேர்ப்புப் பண்பு (iii), கூட்டல் நேர்மாறு (ii)."}, {"num": 61, "sub": "அறிவியல் / Science", "q": "தற்கால அணுக்கொள்கையின்படி தனிமம் எனப்படுவது ________.", "opts": ["எந்த ஒரு தூய பொருளை இயற்பியல் அல்லது வேதியியல் முறையினால் மேலும் பிரிக்க இயலாதோ அப்பொருளே தனிமமாகும்.", "எந்த ஒரு தொடக்க நிலையிலுள்ள பருப்பொருள்களைச் சிறிய பொருளாக உடைக்க இயலாதோ அப்பொருளே தனிமமாகும்.", "ஒரே வகை அணுக்களால் ஆனதே தனிமமாகும்.", "வெவ்வேறு வகை அணுக்களால் ஆனதே தனிமமாகும்."], "ans": 2, "exp": "தற்கால அணுக்கொள்கையின்படி ஒரே வகையான அணுக்களால் ஆன தூய பொருளே தனிமம் ஆகும்."}, {"num": 62, "sub": "அறிவியல் / Science", "q": "IUPAC என்பதன் விரிவாக்கம் ________.", "opts": ["Indian Union of Pure and Applied Chemistry", "Indian Unity of Pure and Applied Chemistry", "International Union of Pure and Applied Chemistry", "International Unity of Pure and Applied Chemistry"], "ans": 2, "exp": "IUPAC = International Union of Pure and Applied Chemistry."}, {"num": 63, "sub": "அறிவியல் / Science", "q": "அண்டம் மற்றும் விண்மீன்களில் காணப்படும் மிக முக்கியமான தனிமங்கள் ________.", "opts": ["O, H", "H, N", "H, He", "O, C"], "ans": 2, "exp": "அண்டம் மற்றும் விண்மீன்களில் ஹைட்ரஜன் (H) மற்றும் ஹீலியம் (He) ஆகியவை முதன்மையாகக் காணப்படுகின்றன."}, {"num": 64, "sub": "அறிவியல் / Science", "q": "அறை வெப்பநிலையில் நீர்மமாக காணப்படாதது எது?", "opts": ["Hg", "Br", "Cs", "அனைத்தும்"], "ans": 2, "exp": "பாதரசம் (Hg) மற்றும் புரோமின் (Br) அறை வெப்பநிலையில் நீர்மங்கள்; சீசியம் (Cs) 28.5°C-இல் உருகும் திண்மம்."}, {"num": 65, "sub": "அறிவியல் / Science", "q": "தனிம வரிசை அட்டவணையில் 118 வது தனிமமாக நவம்பர் 28, 2016-இல் சேர்க்கப்பட்ட தனிமம் ________.", "opts": ["Oganesson", "Tennessine", "Livermorium", "Moscovium"], "ans": 0, "exp": "அணு எண் 118 கொண்ட தனிமம் 'ஒகனெசான்' (Oganesson - Og) ஆகும்."}, {"num": 66, "sub": "அறிவியல் / Science", "q": "கீழ்காண்பவற்றுள் எது உலோகப்போலி அல்ல?", "opts": ["போரான்", "நைட்ரஜன்", "சிலிக்கான்", "ஜெர்மேனியம்"], "ans": 1, "exp": "போரான், சிலிக்கான், ஜெர்மேனியம் ஆகியவை உலோகப்போலிகள்; நைட்ரஜன் ஓர் அலோகம்."}, {"num": 67, "sub": "அறிவியல் / Science", "q": "அதிக உருகுநிலையைக் (3410 °C) கொண்ட உலோகம் ________.", "opts": ["இரும்பு", "குரோமியம்", "டங்ஸ்டன்", "டெலூரியம்"], "ans": 2, "exp": "டங்ஸ்டன் மிக அதிக உருகுநிலையை (3410 °C) கொண்டுள்ளதால் மின்விளக்கு இழைகளில் பயன்படுகிறது."}, {"num": 68, "sub": "அறிவியல் / Science", "q": "சேர்மங்களுக்கு பெயரிடும் பொழுது நேர் அயனியின் பெயரை எவ்வாறு எழுத வேண்டும்?", "opts": ["எம்மாற்றமுமின்றி முழுமையாக தனிமத்தின் பெயரை எழுத வேண்டும்.", "தனிமத்தின் பெயரின் முடிவில் 'ஐடு' என மாற்றி எழுத வேண்டும்.", "தனிமத்தின் பெயரின் முடிவில் 'ஏட்' என மாற்றி எழுத வேண்டும்.", "தனிமத்தின் பெயரின் முடிவில் 'இட்' என மாற்றி எழுத வேண்டும்."], "ans": 0, "exp": "நேர் அயனியின் பெயரை எந்த மாற்றமுமின்றி தனிமத்தின் பெயராகவே எழுத வேண்டும் (எ.கா. சோடியம் குளோரைடு)."}, {"num": 69, "sub": "அறிவியல் / Science", "q": "(A): உயிரினங்களிலிருந்து பெறப்படும் சேர்மங்கள் கரிமச் சேர்மங்கள் என அழைக்கப்படுகின்றன.\n(B): புவியிலிருந்து பெறப்படும் சேர்மங்கள் கனிமச் சேர்மங்கள் என அழைக்கப்படுகின்றன.", "opts": ["A, B இரண்டும் தவறு", "A, B இரண்டும் சரி", "A சரி B தவறு", "A தவறு B சரி"], "ans": 1, "exp": "தாவரங்கள், விலங்குகள் போன்ற உயிரினங்களிலிருந்து பெறப்படுபவை கரிமச் சேர்மங்கள்; பாறை, தாதுக்களிலிருந்து பெறப்படுபவை கனிமச் சேர்மங்கள்."}, {"num": 70, "sub": "அறிவியல் / Science", "q": "பொருத்துக:\na) நீர் — i) சோடியம் குளோரைடு\nb) சாதாரண உப்பு — ii) சோடியம் கார்பனேட்\nc) சர்க்கரை — iii) ஹைட்ரஜன் ஆக்ஸைடு\nd) ரொட்டி சோடா — iv) சோடியம் பை கார்பனேட்\ne) சலவை சோடா — v) சுக்ரோஸ்", "opts": ["a-iii, b-ii, c-iv, d-v, e-i", "a-iii, b-i, c-v, d-iv, e-ii", "a-iii, b-iv, c-ii, d-v, e-i", "a-ii, b-i, c-iv, d-v, e-iii"], "ans": 1, "exp": "நீர் (iii), சாதாரண உப்பு (i), சர்க்கரை (v), ரொட்டி சோடா (iv), சலவை சோடா (ii)."}, {"num": 71, "sub": "அறிவியல் / Science", "q": "பொருத்துக:\na) சலவைத் தூள் — i) கால்சியம் கார்பனேட்\nb) சுட்ட சுண்ணாம்பு — ii) கால்சியம் ஹைட்ராக்ஸைடு\nc) நீற்றிய சுண்ணாம்பு — iii) கால்சியம் ஆக்ஸைடு\nd) சுண்ணாம்புக் கல் — iv) கால்சியம் ஆக்ஸி குளோரைடு", "opts": ["a-iii, b-ii, c-iv, d-i", "a-ii, b-i, c-iii, d-iv", "a-iii, b-iv, c-ii, d-i", "a-iv, b-iii, c-ii, d-i"], "ans": 3, "exp": "சலவைத் தூள் CaOCl₂ (iv), சுட்ட சுண்ணாம்பு CaO (iii), நீற்றிய சுண்ணாம்பு Ca(OH)₂ (ii), சுண்ணாம்புக்கல் CaCO₃ (i)."}, {"num": 72, "sub": "அறிவியல் / Science", "q": "H₂O ல் 2 என்பது எதைக் குறிக்கின்றது?", "opts": ["ஹைட்ரஜன் மூலக்கூறுகளின் எண்ணிக்கை", "ஹைட்ரஜன் அணுக்களின் எண்ணிக்கை", "ஆக்ஸிஜன் மூலக்கூறுகளின் எண்ணிக்கை", "ஆக்ஸிஜன் அணுக்களின் எண்ணிக்கை"], "ans": 1, "exp": "H₂O மூலக்கூறில் உள்ள 2 என்ற கீழ்க்குறியீடு இரண்டு ஹைட்ரஜன் அணுக்களைக் குறிக்கிறது."}, {"num": 73, "sub": "அறிவியல் / Science", "q": "பின்வருவனவற்றுள் தவறான இணை எது?", "opts": ["புரோமின் — புகைப்படத் தொழில்", "ஜெர்மேனியம் — குறைக்கடத்தி", "வனேடியம் — கம்பிச்சுருள்", "ரேடியம் — ஆபரணம்"], "ans": 3, "exp": "ரேடியம் ஒரு கதிரியக்கத் தனிமம்; ஆபரணங்கள் செய்யப் பயன்படுவதில்லை."}, {"num": 74, "sub": "அறிவியல் / Science", "q": "குறியீட்டின் அடிப்படையில் பொருத்துக:\na) ஆர்கான் — i) Cr\nb) ஆர்சனிக் — ii) Ba\nc) பேரியம் — iii) As\nd) குரோமியம் — iv) Ar", "opts": ["a-iii, b-ii, c-iv, d-i", "a-iii, b-i, c-ii, d-iv", "a-iii, b-iv, c-ii, d-i", "a-iv, b-iii, c-ii, d-i"], "ans": 3, "exp": "ஆர்கான் = Ar (iv), ஆர்சனிக் = As (iii), பேரியம் = Ba (ii), குரோமியம் = Cr (i)."}, {"num": 75, "sub": "அறிவியல் / Science", "q": "ஊதா நிறத்தைக் குறிக்கும் வகையில் குறியீட்டைப் பெற்றுள்ள தனிமம் எது?", "opts": ["Hg", "I (அயோடின்)", "Pu", "Am"], "ans": 1, "exp": "அயோடின் (I) என்ற பெயர் ஊதா நிறத்தைக் குறிக்கும் 'ஐயோடஸ்' என்ற கிரேக்கச் சொல்லிலிருந்து வந்தது."}, {"num": 76, "sub": "அறிவியல் / Science", "q": "பட்டாசுத் தொழிற்சாலைகளிலும், ராக்கெட் எரிபொருளைப் பற்ற வைக்கவும் உதவும் உலோகப்போலி எது?", "opts": ["Si", "B", "Ge", "Po"], "ans": 1, "exp": "போரான் (B) பட்டாசுத் தொழிற்சாலைகளிலும் ராக்கெட் எரிபொருள் பற்றவைப்பானாகவும் பயன்படுகிறது."}, {"num": 77, "sub": "அறிவியல் / Science", "q": "கந்தக அமிலத்தின் (H₂SO₄) அணுக்கட்டு எண் ________.", "opts": ["7", "6", "4", "3"], "ans": 0, "exp": "H₂SO₄ மூலக்கூறில் 2 ஹைட்ரஜன் + 1 கந்தகம் + 4 ஆக்சிஜன் = 7 அணுக்கள் உள்ளன."}, {"num": 78, "sub": "அறிவியல் / Science", "q": "மென்மையான உலோகம் ________.", "opts": ["வெள்ளி", "தங்கம்", "சோடியம்", "இரும்பு"], "ans": 2, "exp": "சோடியம் கத்தியால் வெட்டக்கூடிய அளவிற்கு மென்மையான உலோகமாகும்."}, {"num": 79, "sub": "அறிவியல் / Science", "q": "ஒரு மூலக்கூறு நீரில் ஆக்சிஜன் அணுவும் இரு ஹைட்ரஜன் அணுக்களும் ________ என்ற நிறை விகிதத்தில் இணைந்துள்ளன.", "opts": ["1 : 2", "2 : 1", "8 : 1", "1 : 8"], "ans": 2, "exp": "ஆக்சிஜன் நிறை (16) : ஹைட்ரஜன் நிறை (2 × 1 = 2) = 16 : 2 = 8 : 1."}, {"num": 80, "sub": "அறிவியல் / Science", "q": "பொருத்துக:\na) மயில் துத்தம் — i) சல்பியூரிக் அமிலம்\nb) பாரிஸ் சாந்து — ii) இரும்பு சல்பேட்\nc) பச்சை துத்தம் — iii) தாமிர சல்பேட்\nd) விட்ரியால் எண்ணெய் — iv) கால்சியம் சல்பேட் ஹெமி ஹைட்ரேட்", "opts": ["a-ii, b-i, c-iv, d-iii", "a-iii, b-iv, c-ii, d-i", "a-i, b-ii, c-iv, d-iii", "a-i, b-iii, c-ii, d-iv"], "ans": 1, "exp": "மயில் துத்தம் (iii), பாரிஸ் சாந்து (iv), பச்சை துத்தம் (ii), விட்ரியால் எண்ணெய் (i)."}, {"num": 81, "sub": "சமூக அறிவியல் / Social Science", "q": "பாறைகளைப் பற்றி படிக்கும் அறிவியல் படிப்பு ________.", "opts": ["ஜியாலஜி", "பெட்ராலஜி", "எண்டமாலஜி", "ஆர்னித்தாலஜி"], "ans": 1, "exp": "பாறைகளைப் பற்றிப் படிக்கும் புவியியல் பிரிவு 'பெட்ராலஜி' (Petrology) எனப்படும்."}, {"num": 82, "sub": "சமூக அறிவியல் / Social Science", "q": "புவியின் ஆழமானப் பகுதியில் காணப்படும் பாறைக் குழம்பு ________.", "opts": ["மாக்மா", "பசால்ட்", "லாவா", "ஜிப்சம்"], "ans": 0, "exp": "புவிக்கடியில் காணப்படும் உருகிய பாறைக் குழம்பு 'மாக்மா' (Magma) எனப்படும்."}, {"num": 83, "sub": "சமூக அறிவியல் / Social Science", "q": "உலகின் மிகப்பழமையான படிவுப்பாறைகள் ________ நாட்டில் கண்டுபிடிக்கப்பட்டது.", "opts": ["இத்தாலி", "இந்தியா", "கிரீன்லாந்து", "ஜப்பான்"], "ans": 2, "exp": "உலகின் மிகப்பழமையான படிவுப்பாறைகள் கிரீன்லாந்தில் கண்டறியப்பட்டன."}, {"num": 84, "sub": "சமூக அறிவியல் / Social Science", "q": "புவியின் மேற்பரப்பில் ________ வகையிலான கனிம வகைகள் உள்ளன.", "opts": ["2000", "3000", "2500", "3500"], "ans": 0, "exp": "புவியின் மேற்பரப்பில் சுமார் 2000 வகையான கனிமங்கள் உள்ளன."}, {"num": 85, "sub": "சமூக அறிவியல் / Social Science", "q": "புவியின் தோல் என அழைக்கப்படுவது ________.", "opts": ["பாறை", "மண்", "கடல்", "காடு"], "ans": 1, "exp": "புவியின் மேற்பரப்பில் காணப்படும் மண் 'புவியின் தோல்' (Skin of the Earth) என அழைக்கப்படுகிறது."}, {"num": 86, "sub": "சமூக அறிவியல் / Social Science", "q": "________ ஆம் நாள் உலக மண் நாளாக கொண்டாடப்படுகிறது.", "opts": ["டிசம்பர் 4", "அக்டோபர் 5", "அக்டோபர் 4", "டிசம்பர் 5"], "ans": 3, "exp": "ஒவ்வொரு ஆண்டும் டிசம்பர் 5 உலக மண் நாளாகக் கொண்டாடப்படுகிறது."}, {"num": 87, "sub": "சமூக அறிவியல் / Social Science", "q": "உலகளவில் மண் ________ வகைகளாகப் பிரிக்கப்படுகின்றன.", "opts": ["6", "12", "8", "10"], "ans": 0, "exp": "உருவாகும் விதத்தின் அடிப்படையில் மண் 6 பெரும் பிரிவுகளாகப் பிரிக்கப்படுகிறது."}, {"num": 88, "sub": "சமூக அறிவியல் / Social Science", "q": "பொருந்தாத ஒன்றைத் தேர்ந்தெடுக்கவும் (கரிசல் மண் பயிர்கள் அடிப்படையில்):", "opts": ["பருத்தி", "கரும்பு", "கோதுமை", "தேயிலை"], "ans": 3, "exp": "தேயிலை மலை மண்ணில் விளையும் பயிர்; மற்றவை சமவெளி/கரிசல் மண் பயிர்கள்."}, {"num": 89, "sub": "சமூக அறிவியல் / Social Science", "q": "பொருத்துக:\na) பசால்ட் — i) அடியாழப் பாறைகள்\nb) கிரானைட் — ii) வெளிப்புறத் தீப்பாறைகள்\nc) ஜிப்சம் — iii) உயிரின படிவுப்பாறை\nd) பட்டுக்கல் — iv) இரசாயன படிவுப்பாறை", "opts": ["(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)", "(a)-(i), (b)-(iii), (c)-(ii), (d)-(iv)", "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)", "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)"], "ans": 0, "exp": "பசால்ட் - வெளிப்புறத் தீப்பாறை (ii), கிரானைட் - அடியாழப் பாறை (i), ஜிப்சம் - இரசாயன படிவுப்பாறை (iv), பட்டுக்கல் - உயிரின படிவுப்பாறை (iii)."}, {"num": 90, "sub": "சமூக அறிவியல் / Social Science", "q": "பாறைச் சுழற்சியின் அடிப்படையில் வரிசைப்படுத்தி சரியான விடையைத் தேர்ந்தெடுக்கவும்:\na) உருமாறியப் பாறைகள்   b) தீப்பாறைகள்   c) படிவுப்பாறைகள்", "opts": ["(c) (b) (a)", "(b) (a) (c)", "(b) (c) (a)", "(a) (b) (c)"], "ans": 2, "exp": "முதன்மைப் பாறையான தீப்பாறைகள் (b) சிதைந்து படிவுப்பாறைகளாகி (c), பின்னர் உருமாறியப் பாறைகளாக (a) மாறுகின்றன."}, {"num": 91, "sub": "சமூக அறிவியல் / Social Science", "q": "சமத்துவம் என்பது சமமாக நடத்துவது மட்டுமல்ல, வெகுமதி அளிப்பதிலும் சமத்துவம் இருப்பதாகும் என்று கூறியவர் ________.", "opts": ["A.V. டைசி", "காந்திஜி", "லாஸ்கி", "பிளாட்டோ"], "ans": 2, "exp": "பேராசிரியர் ஹரால்டு லாஸ்கி சமத்துவம் குறித்து இக்கூற்றைக் கூறியுள்ளார்."}, {"num": 92, "sub": "சமூக அறிவியல் / Social Science", "q": "சட்டத்தின் ஆட்சி என்ற கோட்பாட்டைக் கூறிய பிரிட்டிஷ் சட்ட வல்லுனர் ________.", "opts": ["A.V. ஸ்மித்", "உட்ஸ்", "A.V. டைசி", "A.V. டைலர்"], "ans": 2, "exp": "'சட்டத்தின் ஆட்சி' (Rule of Law) என்ற கோட்பாட்டை A.V. டைசி முன்வைத்தார்."}, {"num": 93, "sub": "சமூக அறிவியல் / Social Science", "q": "இந்தியாவில் பொது தேர்தல்களில் எத்தனை வயது பூர்த்தி அடைந்தவர்கள் போட்டியிடலாம்?", "opts": ["19", "18", "17", "25"], "ans": 3, "exp": "மக்களவை மற்றும் சட்டமன்றத் தேர்தல்களில் போட்டியிட 25 வயது பூர்த்தி அடைந்திருக்க வேண்டும்."}, {"num": 94, "sub": "சமூக அறிவியல் / Social Science", "q": "பெண்களுக்கு உள்ளாட்சி அமைப்புகளில் எத்தனை சதவீதம் இட ஒதுக்கீடு வழங்கப்பட்டுள்ளது?", "opts": ["35%", "45%", "40%", "50%"], "ans": 3, "exp": "தமிழ்நாடு உள்ளாட்சி அமைப்புகளில் பெண்களுக்கு 50% இட ஒதுக்கீடு வழங்கப்பட்டுள்ளது."}, {"num": 95, "sub": "சமூக அறிவியல் / Social Science", "q": "பாலின சமத்துவம் என்பது பெண்கள், ஆண்கள், சிறுவர், சிறுமியர் ஆகியோர் சமமான உரிமைகள், வாய்ப்புகள் பெற வேண்டும் என்று கூறுவதோடு அவர்கள் ஒன்று போல் நடத்தப்பட வேண்டும் என கூறும் நிறுவனம் ________.", "opts": ["UNO", "UNESCO", "UNICEF", "UNDP"], "ans": 2, "exp": "ஐக்கிய நாடுகளின் சிறுவர் நிதியம் (UNICEF) பாலின சமத்துவத்திற்கு இவ்வரையறையை வழங்கியுள்ளது."}, {"num": 96, "sub": "சமூக அறிவியல் / Social Science", "q": "பெண்கள் சம அந்தஸ்து பெற பணியாற்றியவர்கள் யாவர்?\n(i) ராஜா ராம் மோகன் ராய்   (ii) ஈஸ்வர சந்திர வித்யாசாகர்\n(iii) தயானந்த சரஸ்வதி   (iv) மகாதேவ் கோவிந்த ரானடே", "opts": ["i, ii, iii", "ii, iii, iv", "i, iii, iv", "அனைவரும்"], "ans": 3, "exp": "மேற்கண்ட நான்கு சமூக சீர்திருத்தவாதிகளும் பெண்கள் முன்னேற்றத்திற்காகப் பாடுபட்டனர்."}, {"num": 97, "sub": "சமூக அறிவியல் / Social Science", "q": "மக்களாட்சியின் தூண்களாக கருதப்படுவது ________.", "opts": ["சமத்துவம் மற்றும் நீதி", "சமத்துவம் மற்றும் சமயம்", "சமத்துவம் மற்றும் பாகுபாடு", "சமத்துவம் மற்றும் சண்டைகள்"], "ans": 0, "exp": "சமத்துவம் மற்றும் நீதி ஆகிய இரண்டும் மக்களாட்சியின் இரு தூண்களாகக் கருதப்படுகின்றன."}, {"num": 98, "sub": "சமூக அறிவியல் / Social Science", "q": "தேர்தலில் போட்டியிடும் உரிமை ________.", "opts": ["சமத்துவ உரிமை", "சட்ட உரிமை", "சாதாரண உரிமை", "அரசியல் உரிமை"], "ans": 3, "exp": "வாக்களிக்கும் உரிமை மற்றும் தேர்தலில் போட்டியிடும் உரிமை ஆகியவை அரசியல் உரிமைகள் ஆகும்."}, {"num": 99, "sub": "சமூக அறிவியல் / Social Science", "q": "தவறான இணையைக் கண்டுபிடி.", "opts": ["சட்டப்பிரிவு 15 — பாகுபாட்டை தடை செய்கிறது.", "சட்டப்பிரிவு 17 — தீண்டாமை ஒழிப்பு.", "சட்டப்பிரிவு 21 — பட்டங்களை தடை செய்கிறது.", "சட்டப்பிரிவு 14 — சட்டத்தின் முன் அனைவரும் சமம்."], "ans": 2, "exp": "பட்டங்களைத் தடை செய்வது சட்டப்பிரிவு 18 ஆகும்; சட்டப்பிரிவு 21 தனிநபர் சுதந்திரம் மற்றும் வாழும் உரிமையைக் குறிக்கிறது."}, {"num": 100, "sub": "சமூக அறிவியல் / Social Science", "q": "2017 ஆம் ஆண்டில் நிலையான மேம்பாட்டிற்கான பதினேழு குறிக்கோள்களில் ஐந்தாவது குறிக்கோளாக பாலின சமத்துவத்தைக் குறிப்பிட்டுள்ள நிறுவனம் ________.", "opts": ["ஐக்கிய நாடுகள் சபை", "யூனிசெப்", "ஐக்கிய வங்கி", "ஐக்கிய கழகம்"], "ans": 0, "exp": "ஐக்கிய நாடுகள் சபை (UNO) நிலையான மேம்பாட்டு இலக்கு (SDG-5) ஆக பாலின சமத்துவத்தை அறிவித்துள்ளது."}];
+
+    let idx = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let streak = 0, maxStreak = 0, seconds = 0, timerId = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProfile();
+      checkSavedProgress();
+    });
+
+    function loadProfile() {
+      let p = null;
+      try { p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"); } catch (e) {}
+      if (!p) return;
+      document.getElementById("studentName").value = p.name || "";
+      document.getElementById("studentClass").value = p.cls || "VIII";
+      document.getElementById("studentSection").value = p.sec || "";
+      document.getElementById("studentSchool").value = p.school || "";
+      if (p.name) {
+        document.getElementById("savedProfileText").textContent = "👤 " + p.name + (p.school ? " • " + p.school : "");
+        document.getElementById("savedProfileChip").style.display = "flex";
+      }
+    }
+
+    function clearSavedProfile() {
+      localStorage.removeItem(PROFILE_KEY);
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentSection").value = "";
+      document.getElementById("studentSchool").value = "";
+      document.getElementById("savedProfileChip").style.display = "none";
+    }
+
+    function checkSavedProgress() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null"); } catch (e) {}
+      if (!saved || !Array.isArray(saved.userAnswers)) return;
+      const doneCount = saved.userAnswers.filter(x => x !== null).length;
+      if (doneCount < 1 || doneCount >= QUESTIONS.length) return;
+
+      document.getElementById("resumeContainer").innerHTML = `
+        <div class="resume-bar">
+          <span>📌 <b>${doneCount} / ${QUESTIONS.length}</b> வினாக்கள் முடித்துள்ளீர்கள் (வினா எண் ${saved.idx + 51})</span>
+          <div>
+            <button type="button" class="btn btn-success" style="padding:6px 12px;font-size:13px;" onclick="resumeSaved()">தொடரவும் / Resume</button>
+            <button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:13px;" onclick="discardSaved()">புதிதாக / Restart</button>
+          </div>
+        </div>`;
+    }
+
+    function resumeSaved() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null"); } catch (e) {}
+      if (!saved) return;
+      idx = saved.idx || 0;
+      userAnswers = saved.userAnswers;
+      streak = saved.streak || 0;
+      maxStreak = saved.maxStreak || 0;
+      seconds = saved.seconds || 0;
+      document.getElementById("resumeContainer").innerHTML = "";
+      launchQuizScreen();
+    }
+
+    function discardSaved() {
+      localStorage.removeItem(PROGRESS_KEY);
+      document.getElementById("resumeContainer").innerHTML = "";
+    }
+
+    function startQuiz() {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      const sec = document.getElementById("studentSection").value.trim();
+      const school = document.getElementById("studentSchool").value.trim();
+      if (!name || !cls || !sec || !school) {
+        alert("தயவுசெய்து மாணவர் பெயர், வகுப்பு, பிரிவு மற்றும் பள்ளி ஆகிய நான்கு விவரங்களையும் உள்ளிடவும்.");
+        return;
+      }
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, cls, sec, school }));
+      launchQuizScreen();
+    }
+
+    function launchQuizScreen() {
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+      renderPalette();
+      renderQuestion();
+      if (!timerId) {
+        timerId = setInterval(() => {
+          seconds++;
+          const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const s = String(seconds % 60).padStart(2, "0");
+          document.getElementById("timerLabel").textContent = "⏱ " + m + ":" + s;
+        }, 1000);
+      }
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[idx];
+      document.getElementById("subLabel").textContent = item.sub;
+      document.getElementById("qProgress").textContent = `வினா ${idx + 1} / ${QUESTIONS.length} (Q.${item.num})`;
+      document.getElementById("qText").textContent = `${item.num}. ${item.q}`;
+
+      const dBox = document.getElementById("diagramBox");
+      if (item.imgSrc) {
+        dBox.style.display = "block";
+        dBox.innerHTML = `<img src="${item.imgSrc}" alt="Question ${item.num} Diagram" />`;
+      } else if (item.svgHtml) {
+        dBox.style.display = "block";
+        dBox.innerHTML = item.svgHtml;
+      } else {
+        dBox.style.display = "none";
+        dBox.innerHTML = "";
+      }
+
+      const optsBox = document.getElementById("optsBox");
+      optsBox.innerHTML = "";
+      const chosen = userAnswers[idx];
+
+      item.opts.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = `(${i + 1}) ${optText}`;
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (i === item.ans) btn.classList.add("correct");
+          else if (i === chosen) btn.classList.add("wrong");
+        } else {
+          btn.onclick = () => selectAnswer(i);
+        }
+        optsBox.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("expBox");
+      if (chosen !== null) {
+        expBox.style.display = "block";
+        expBox.innerHTML = `<b>விளக்கம்:</b> ${item.exp}`;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      document.getElementById("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "சமர்ப்பி / Submit ✅" : "அடுத்து ➡";
+      updatePalette();
+    }
+
+    function selectAnswer(choice) {
+      userAnswers[idx] = choice;
+      if (choice === QUESTIONS[idx].ans) {
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+      } else {
+        streak = 0;
+      }
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({ idx, userAnswers, streak, maxStreak, seconds }));
+      renderQuestion();
+    }
+
+    function prevQ() {
+      if (idx > 0) { idx--; renderQuestion(); }
+    }
+
+    function nextQ() {
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify({ idx, userAnswers, streak, maxStreak, seconds }));
+        renderQuestion();
+      } else {
+        submitQuiz();
+      }
+    }
+
+    function renderPalette() {
+      const p = document.getElementById("palette");
+      p.innerHTML = "";
+      QUESTIONS.forEach((q, i) => {
+        const d = document.createElement("div");
+        d.className = "p-dot";
+        d.textContent = q.num;
+        d.onclick = () => { idx = i; renderQuestion(); };
+        p.appendChild(d);
+      });
+    }
+
+    function updatePalette() {
+      const dots = document.querySelectorAll(".p-dot");
+      dots.forEach((d, i) => {
+        d.classList.toggle("done", userAnswers[i] !== null);
+        d.classList.toggle("curr", i === idx);
+      });
+    }
+
+    function speakQ() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(QUESTIONS[idx].q);
+      u.lang = currentLang === "en" ? "en-IN" : "ta-IN";
+      window.speechSynthesis.speak(u);
+    }
+
+    function submitQuiz() {
+      const unanswered = userAnswers.filter(x => x === null).length;
+      if (unanswered > 0) {
+        alert(`இன்னும் ${unanswered} வினாக்களுக்கு விடையளிக்கவில்லை. அனைத்து 50 வினாக்களையும் முடித்த பிறகே சமர்ப்பிக்க முடியும்.`);
+        idx = userAnswers.findIndex(x => x === null);
+        renderQuestion();
+        return;
+      }
+
+      clearInterval(timerId);
+      localStorage.removeItem(PROGRESS_KEY);
+
+      let correct = 0, mScore = 0, sScore = 0, ssScore = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (userAnswers[i] === q.ans) {
+          correct++;
+          if (i < 10) mScore++;
+          else if (i < 30) sScore++;
+          else ssScore++;
+        }
+      });
+
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+      const timeStr = `00:${mins}:${secs}`;
+      const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("resultScreen").style.display = "block";
+      document.getElementById("resStudent").textContent = `${p.name} (${p.cls} - ${p.sec}) | ${p.school}`;
+      document.getElementById("resScore").textContent = `${correct} / 50 (${pct}%)`;
+      document.getElementById("resBreakdown").textContent = `கணிதம்: ${mScore}/10 | அறிவியல்: ${sScore}/20 | சமூக அறிவியல்: ${ssScore}/20 | நேரம்: ${timeStr}`;
+
+      const payload = {
+        studentName: p.name,
+        school: p.school,
+        subject: "Unit Test",
+        lesson: LESSON_NAME,
+        correct: correct,
+        total: 50,
+        fullLessonQuestions: 50,
+        answeredCount: 50,
+        percentage: pct,
+        maxStreak: maxStreak,
+        timeTaken: timeStr,
+        mode: "exam",
+        lessonCompleted: true
+      };
+
+      const syncFn = typeof window.nmmsSyncScore === "function"
+        ? window.nmmsSyncScore(payload)
+        : fetch(GAS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+
+      Promise.resolve(syncFn).then(() => {
+        document.getElementById("syncStatus").textContent = "✅ Google Sheets Leaderboard-இல் Full Lesson Completed எனப் பதிவானது!";
+      }).catch(() => {
+        document.getElementById("syncStatus").textContent = "⚠️ இணைய இணைப்பு இல்லை — மீண்டும் இணையும்போது தானாகப் பதிவேற்றப்படும்.";
+      });
+    }
+  </script>
+</body>
+</html>
