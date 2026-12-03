@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS 8-ஆம் வகுப்பு அறிவியல் - பாடம் 10: அணு அமைப்பு</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🔬 NMMS 8th அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="science8.html" class="icon-btn" style="text-decoration:none;" title="அனைத்து பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 8 • பருவம் 2 • அறிவியல் • அலகு 10</span>
+    <h1>8.2.12. அணு அமைப்பு</h1>
+    <p class="subtitle">மொத்தம் 119 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (மாதிரித் தேர்வு)</option>
+          <option value="119">அனைத்து 119 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 119)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+      <div id="cloudSyncStatus" style="display:none; font-size:0.85rem; font-weight:700; margin-bottom:12px; padding:8px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 8 • அறிவியல் • பாடம் 10: அணு அமைப்பு";
+const LESSON_SHORT = "8-ஆம் வகுப்பு அறிவியல் - பாடம் 10: அணு அமைப்பு";
+const STORAGE_KEY = "nmms_8sci_u10_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "இதுவரை கண்டறியப்பட்ட தனிமங்களின் எண்ணிக்கை ________.",
+    "o": [
+      "92",
+      "26",
+      "118",
+      "120"
+    ],
+    "a": 2
+  },
+  {
+    "id": 2,
+    "q": "இயற்கையில் கிடைக்கக்கூடிய தனிமங்களின் எண்ணிக்கை ________.",
+    "o": [
+      "26",
+      "92",
+      "118",
+      "102"
+    ],
+    "a": 1
+  },
+  {
+    "id": 3,
+    "q": "ஆய்வகத்தில் தயாரிக்கப்படும் தனிமங்கள் ________.",
+    "o": [
+      "நெப்டூனியம்",
+      "புளூடோனியம்",
+      "டெக்னீசியம், புரோமோதியம்",
+      "அனைத்தும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 4,
+    "q": "பொருந்தாத ஒன்றைத் தேர்வு செய்க:",
+    "o": [
+      "தங்கம்",
+      "டெக்னீசியம்",
+      "புரோமோதியம்",
+      "நெப்டியூனியம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 5,
+    "q": "பொருந்தாத ஒன்றைத் தேர்வு செய்க:",
+    "o": [
+      "தாமிரம்",
+      "இரும்பு",
+      "தங்கம்",
+      "புளூட்டோனியம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 6,
+    "q": "Atomas (அட்டாமஸ்) என்னும் சொல் எந்த மொழியில் இருந்து பெறப்பட்டது?",
+    "o": [
+      "லத்தீன்",
+      "கிரேக்கம்",
+      "ஆங்கிலம்",
+      "எதுவுமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 7,
+    "q": "அட்டாமஸ் (Atomas) என்பது ________.",
+    "o": [
+      "உடையக்கூடிய மிகச் சிறிய துகள்",
+      "உடைக்க இயலாத மிகச் சிறிய துகள்",
+      "உடையக்கூடிய பெரிய துகள்",
+      "உடைக்க இயலாத பெரிய துகள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 8,
+    "q": "அணு என்பது மிகச்சிறிய பிளக்க இயலாத துகள் எனக் கூறியவர் ________.",
+    "o": [
+      "ஜே.ஜே. தாம்சன்",
+      "நீல்ஸ்போர்",
+      "ஜான் டால்டன்",
+      "ரூதர்போர்டு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 9,
+    "q": "கூற்றுகளை ஆராய்க:\nI. ஒரே தனிமத்தின் அணுக்கள் அனைத்துப் பண்புகளிலும் ஒத்திருக்கின்றன.\nII. அணுவை ஆக்கவோ அழிக்கவோ இயலாது.\nIII. அணு என்பது வேதிவினையில் ஈடுபடக்கூடிய மிகச்சிறிய துகள்.\nIV. வெவ்வேறு தனிமங்களின் அணுக்கள் ஒரு குறிப்பிட்ட நிறை விகிதத்தில் இணைந்து மூலக்கூறுகள் மற்றும் சேர்மங்களை உருவாக்குகின்றன.",
+    "o": [
+      "I, II மற்றும் III சரி, IV தவறு",
+      "I, II மற்றும் IV சரி, III தவறு",
+      "I மற்றும் II சரி, III மற்றும் IV தவறு",
+      "அனைத்தும் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 10,
+    "q": "கூற்று (A): டால்டன் அணுக்கொள்கை பெரும்பாலான திரவங்கள் மற்றும் வாயுக்களின் பண்புகள் பற்றி விளக்குகிறது.\nகூற்று (B): டால்டன் அணுக்கொள்கை பொருண்மை அழிவின்மை விதி, வேதிச் சேர்க்கை விதியை விளக்குகிறது.",
+    "o": [
+      "கூற்று (A), (B) இரண்டும் சரி",
+      "கூற்று (A) சரி, கூற்று (B) தவறு",
+      "கூற்று (A) தவறு, கூற்று (B) சரி",
+      "கூற்று (A), (B) இரண்டும் தவறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 11,
+    "q": "கூற்று (A): டால்டன் அணுக்கொள்கை நேர், எதிர் மின்னூட்டங்களைப் பற்றி விளக்குகிறது.\nகூற்று (B): டால்டன் அணுக்கொள்கை அனைத்து பருப்பொருள்களின் பண்புகளைத் தெளிவாக விளக்குகிறது.",
+    "o": [
+      "கூற்று (A), (B) இரண்டும் சரி",
+      "கூற்று (A) சரி, கூற்று (B) தவறு",
+      "கூற்று (A) தவறு, கூற்று (B) சரி",
+      "கூற்று (A), (B) இரண்டும் தவறு"
+    ],
+    "a": 3
+  },
+  {
+    "id": 12,
+    "q": "டால்டன் அணுக்கொள்கையின் அடிப்படையில் பொருந்தாத கூற்றைத் தேர்வு செய்க:",
+    "o": [
+      "பருப்பொருளின் மிகச்சிறிய துகள் அணு",
+      "ஐசோடோப்புகள் மற்றும் ஐசோபார்கள் குறித்து விளக்கினார்",
+      "வெவ்வேறு தனிமங்களின் அணுக்கள் அவற்றின் வடிவம், நிறை மற்றும் பண்புகளில் வேறுபட்டிருக்கின்றன",
+      "மின்னூட்டங்கள் பற்றி விளக்கவில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 13,
+    "q": "தாம்சன் எதிர் மின்னூட்டங்களை ________ என அழைத்தார்.",
+    "o": [
+      "புரோட்டான்கள்",
+      "எலக்ட்ரான்கள்",
+      "நியூட்ரான்கள்",
+      "நியூக்ளியான்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 14,
+    "q": "தாம்சன் அணு மாதிரியில், தர்பூசணிப் பழத்தில் காணப்படும் சிவப்புப் பகுதி கோளம் அணுவின் எப்பகுதிக்கு ஒப்பாகும்?",
+    "o": [
+      "நேர்மின்னூட்டம்",
+      "எதிர்மின்னூட்டம்",
+      "மின்னூட்டம் அற்றவை",
+      "எதுவுமில்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 15,
+    "q": "அடிப்படை அணுத்துகள்கள் ________.",
+    "o": [
+      "புரோட்டான்கள்",
+      "எலக்ட்ரான்கள்",
+      "நியூட்ரான்கள்",
+      "அனைத்தும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 16,
+    "q": "நியூட்ரானின் நிறை (கி) ________.",
+    "o": [
+      "9.1 × 10⁻²⁸",
+      "1.6 × 10⁻²⁴",
+      "1.6 × 10⁻²⁷",
+      "1.6 × 10⁻²¹"
+    ],
+    "a": 1
+  },
+  {
+    "id": 17,
+    "q": "நியூட்ரானின் நிறைக்குச் சமமான துகள் ________.",
+    "o": [
+      "எலக்ட்ரான்",
+      "புரோட்டான்",
+      "இரண்டும்",
+      "எதுவுமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 18,
+    "q": "குரூக் கதிர்கள் என அழைக்கப்படுபவை ________.",
+    "o": [
+      "ஆனோடு கதிர்கள்",
+      "கேதோடு கதிர்கள்",
+      "எக்ஸ் கதிர்கள்",
+      "புறஊதாக்கதிர்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 19,
+    "q": "மின்னிறக்கக் குழாயினுள் உள்ள அழுத்தத்தைக் குறைக்கப் பயன்படுவது ________.",
+    "o": [
+      "ஆனோடு",
+      "கேதோடு",
+      "இறைப்பான்",
+      "எதுவுமில்லை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 20,
+    "q": "பொருத்துக:\na. எலக்ட்ரான் - (i) ஜேம்ஸ் சாட்விக்\nb. புரோட்டான் - (ii) சர் வில்லியம் குரூக்\nc. நியூட்ரான் - (iii) கோல்ட்ஸ்டீன்\nd. மின்னிறக்கக்குழாய் - (iv) J.J. தாம்சன்",
+    "o": [
+      "a-ii, b-iv, c-i, d-iii",
+      "a-iii, b-i, c-ii, d-iv",
+      "a-iv, b-iii, c-i, d-ii",
+      "a-i, b-ii, c-iii, d-iv"
+    ],
+    "a": 2
+  },
+  {
+    "id": 21,
+    "q": "கூற்று: தொலைக்காட்சிப் பெட்டியில் ஒளிப்படம் உருவாகிறது.\nகாரணம்: கேதோடு கதிர்கள் மின்காந்த சுருள்களால் உருவாக்கப்படும் காந்தப்புலத்தால் விலகலடைந்து அதன் முகப்புத்திரையில் வீழ்த்தப்படுகின்றன.",
+    "o": [
+      "கூற்றும் காரணமும் சரி. காரணம் கூற்றுக்கான சரியான விளக்கம் அல்ல",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்றும் காரணமும் சரி. காரணம் கூற்றுக்கான சரியான விளக்கம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 22,
+    "q": "மின்னிறக்கக் குழாயில் எவ்வளவு வளிமண்டல அழுத்தத்தில் 10,000 வோல்ட் மின்சாரத்தைச் செலுத்த ஒளிர்தல் ஏற்படும்?",
+    "o": [
+      "0.100 மி.மீ",
+      "0.01 மி.மீ",
+      "1.001 மி.மீ",
+      "0.001 மி.மீ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 23,
+    "q": "ஒளிரும் பொருள் ________.",
+    "o": [
+      "இரும்பு சல்பைடு",
+      "துத்தநாக சல்பைடு",
+      "ஹைட்ரஜன் சல்பைடு",
+      "துத்தநாக சல்பேட்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 24,
+    "q": "சரியான கூற்றுகளைத் தேர்ந்தெடுக்கவும்:\ni. எதிர்மின்வாய்க் கதிர்கள் நேர்க்கோட்டில் இயங்குகின்றன.\nii. எதிர்மின்வாய்க் கதிர்கள் நேர்மின்சுமை பெற்றவை.\niii. எதிர்மின்வாய்க் கதிர்கள் நிறை மற்றும் இயக்க ஆற்றல் உடைய சிறிய துகள்களினால் ஆனவை.\niv. எதிர்மின்வாய்க் கதிர்கள் கேதோடு கதிர்கள் என்றும் அழைக்கப்படுகிறது.",
+    "o": [
+      "i & ii",
+      "iii & iv",
+      "i & iv",
+      "i, iii & iv"
+    ],
+    "a": 3
+  },
+  {
+    "id": 25,
+    "q": "கேதோடு கதிர்கள் ________ மின்சுமை பெற்றவை.",
+    "o": [
+      "நேர்",
+      "எதிர்",
+      "நடுநிலை",
+      "நேர் அல்லது எதிர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 26,
+    "q": "ஆனோடு கதிர்கள் எனப்படுபவை ________.",
+    "o": [
+      "நியூட்ரான்",
+      "எதிர்மின் வாய்க் கதிர்கள்",
+      "கேதோடு கதிர்கள்",
+      "நேர்மின் வாய்க் கதிர்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 27,
+    "q": "கால்வாய்க் கதிர்கள் எனப்படுபவை ________.",
+    "o": [
+      "நியூட்ரான்",
+      "எதிர்மின் வாய்க் கதிர்கள்",
+      "கேதோடு கதிர்கள்",
+      "நேர்மின் வாய்க் கதிர்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 28,
+    "q": "சரியான கூற்றுகளைத் தேர்ந்தெடுக்கவும்:\ni. ஆனோடு கதிர்கள் நேர்க்கோட்டில் இயங்குகின்றன.\nii. ஆனோடு கதிர்கள் நேர்மின்சுமை பெற்றவை.\niii. ஆனோடு கதிர்களின் பண்புகளானது, மின்னிறக்கக் குழாயினுள் இருக்கும் வாயுவின் தன்மையைச் சார்ந்தது அல்ல.\niv. ஆனோடு கதிர்களின் துகள்களின் நிறையானது, மின்னிறக்கக் குழாயினுள் இருக்கும் வாயுவின் அணு நிறைக்குச் சமமாக இருக்கும்.",
+    "o": [
+      "i & iii",
+      "iii & iv",
+      "iii மட்டும்",
+      "i, ii & iv"
+    ],
+    "a": 3
+  },
+  {
+    "id": 29,
+    "q": "ஜே.ஜே. தாம்சன் காலத்தில் அறியப்பட்டிருந்த அணுவின் அடிப்படைத்துகள் / துகள்கள் ________.",
+    "o": [
+      "நியூட்ரான்",
+      "புரோட்டான்",
+      "எலக்ட்ரான்",
+      "2 மற்றும் 3"
+    ],
+    "a": 3
+  },
+  {
+    "id": 30,
+    "q": "கீழ்க்கண்டவற்றுள் தவறான கூற்று எது?",
+    "o": [
+      "எதிர்மின்வாய்க் கதிர்கள் நேர்க்கோட்டில் இயங்குகின்றன",
+      "எதிர்மின்வாய்க் கதிர்கள் நிறை மற்றும் இயக்க ஆற்றலுடைய துகள்களால் ஆனவை",
+      "எதிர்மின்வாய்க் கதிர்கள் காந்த புலத்தால் விலக்கமடைகின்றன",
+      "எதிர்மின்வாய்க் கதிர்களின் பண்புகள் மின்னிறக்கக் குழாயில் நிரப்பப்படும் வாயுவின் தன்மையைச் சார்ந்து மாறுபடுகின்றன"
+    ],
+    "a": 3
+  },
+  {
+    "id": 31,
+    "q": "கேதோடு கதிர்களின் பண்புகள் குறித்த தவறான கூற்றுகளைக் கண்டுபிடிக்கவும்:\ni. கேதோடு கதிர்கள், நிறை மற்றும் இயக்க ஆற்றலற்ற துகள்களால் உருவாக்கப்பட்டவை.\nii. கேதோடு கதிர்கள் நேர்க்கோட்டில் பயணிக்கின்றன.\niii. கேதோடு கதிர்கள் நேர்மின் சுமையைப் பெற்றுள்ளன.\niv. கேதோடு கதிர்கள் மின்புலம் மற்றும் காந்தப்புலத்தால் விலக்கமடைகின்றன.",
+    "o": [
+      "i & ii",
+      "ii & iii",
+      "i & iii",
+      "ii, iii & iv"
+    ],
+    "a": 2
+  },
+  {
+    "id": 32,
+    "q": "பொருத்துக:\ni. புரோட்டான் - அ. எர்னஸ்ட் ரூதர்போர்டு\nii. எலக்ட்ரான் - ஆ. கோல்ட்ஸ்டீன்\niii. நியூட்ரான் - இ. சர் ஜான் ஜோஸப் தாம்ஸன்\niv. அணுக்கரு - ஈ. ஜேம்ஸ் சாட்விக்",
+    "o": [
+      "i-இ, ii-ஈ, iii-அ, iv-ஆ",
+      "i-ஆ, ii-இ, iii-அ, iv-ஈ",
+      "i-ஆ, ii-இ, iii-ஈ, iv-அ",
+      "i-இ, ii-ஈ, iii-ஆ, iv-அ"
+    ],
+    "a": 2
+  },
+  {
+    "id": 33,
+    "q": "பின்வருவனவற்றுள் எது தாம்சன் அணுமாதிரியின் வரம்புகளுள் ஒன்றல்ல?",
+    "o": [
+      "நேர் மின்னூட்டம் பெற்ற கோளம் எவ்வாறு எதிர் மின்னூட்டம் பெற்ற எலக்ட்ரான்களை ஈர்த்து மின் நடுநிலைத் தன்மை அடைவதிலிருந்து தன்னைப் பாதுகாத்துக் கொள்கிறது என்பதை விளக்க முடியவில்லை",
+      "அணு மாதிரியானது, புரோட்டான்கள் மற்றும் எலக்ட்ரான்களைப் பற்றி மட்டுமே விவரிக்கிறது",
+      "நியூட்ரான்களைப் பற்றிக் கூறவில்லை",
+      "அணுவின் நடுநிலைத்தன்மையை விளக்கவில்லை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 34,
+    "q": "ஒரு ஹைட்ரஜன் அணுவிலிருந்து ஒரு எலக்ட்ரானை நீக்கும்போது கிடைப்பது ஒரு ________.",
+    "o": [
+      "நியூட்ரான்",
+      "ஆன்டி புரோட்டான்",
+      "புரோட்டான்",
+      "1 மற்றும் 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 35,
+    "q": "ஹைட்ரஜன் அயனி எவ்வாறு அழைக்கப்படுகிறது?",
+    "o": [
+      "நியூட்ரான்",
+      "ஆன்டி புரோட்டான்",
+      "புரோட்டான்",
+      "1 மற்றும் 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 36,
+    "q": "கூற்றை ஆராய்க:\ni. அணுவின் பெரும்பான்மையான நிறையானது அதன் மையத்தில் அமைந்துள்ளது.\nii. எலக்ட்ரான்கள் அணுக்கருவினைச் சுற்றி ஒரு குறிப்பிட்ட வட்டப்பாதையில் சுற்றி வருகின்றன.\niii. அணுவின் அளவோடு ஒப்பிடும் போது அணுக்கருவானது அளவில் மிக மிகச் சிறியதாகும்.",
+    "o": [
+      "i, ii மற்றும் iii சரி",
+      "i மற்றும் ii தவறு, iii சரி",
+      "i, ii மற்றும் iii தவறு",
+      "i மற்றும் ii சரி, iii தவறு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 37,
+    "q": "கூற்று A: அணுக்கள் மின் நடுநிலைமையுடன் காணப்படுகின்றன.\nகாரணம் R: அணுக்கருவின் வெளியே காணப்படும் அனைத்து எலக்ட்ரான்களின் மொத்த எதிர் மின்னூட்டமானது அணுக்கருவின் உள்ளே காணப்படும் புரோட்டான்களின் மொத்த நேர் மின்னூட்டத்திற்குச் சமம்.",
+    "o": [
+      "A மற்றும் R சரி, R என்பது A-க்கான சரியான விளக்கம்",
+      "A சரி, R தவறு",
+      "A மற்றும் R சரி, R என்பது A-க்கான சரியான விளக்கம் அல்ல",
+      "A தவறு, R சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 38,
+    "q": "தாம்சனின் அணு மாதிரி எவ்வாறு அழைக்கப்படுகிறது?",
+    "o": [
+      "கோள் மாதிரி",
+      "பிளம் புட்டிங் மாதிரி",
+      "தர்பூசணிப் பழ மாதிரி",
+      "2 மற்றும் 3"
+    ],
+    "a": 3
+  },
+  {
+    "id": 39,
+    "q": "எலக்ட்ரான்கள் உட்கருவைச் சுற்றும் வட்டப்பாதை ________.",
+    "o": [
+      "ஆர்பிட்",
+      "எலக்ட்ரான் கூடு",
+      "உட்கருவளையம்",
+      "1 மற்றும் 2"
+    ],
+    "a": 3
+  },
+  {
+    "id": 40,
+    "q": "இணைதிறன் கூட்டில் காணப்படுபவை ________.",
+    "o": [
+      "புரோட்டான்கள்",
+      "எலக்ட்ரான்கள்",
+      "நியூட்ரான்கள்",
+      "அனைத்தும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 41,
+    "q": "இணைதிறன் கூடு எனப்படுவது ஒரு அணுவின் ________.",
+    "o": [
+      "உட்கருவிற்கு அருகிலுள்ள எலக்ட்ரான் கூடு",
+      "கடைசி எலக்ட்ரான் கூடு",
+      "கடைசி எலக்ட்ரான் கூட்டிற்கு முந்தைய கூடு",
+      "எதுவுமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 42,
+    "q": "அணுக்கள் நிலைத்த எலக்ட்ரான் அமைப்பைப் பெற இணைதிறன் கூட்டில் எத்தனை எலக்ட்ரான்களைப் பெற்றிருக்க வேண்டும்?",
+    "o": [
+      "இரண்டு",
+      "எட்டு",
+      "இரண்டு அல்லது எட்டு",
+      "மூன்று"
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "அதிக நிலைப்புத்தன்மை உடையவை ________.",
+    "o": [
+      "உலோகங்கள்",
+      "அலோகங்கள்",
+      "உலோகப்போலிகள்",
+      "மந்தவாயுக்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 44,
+    "q": "அணுக்கருவை மையமாக வைத்து எலக்ட்ரான்கள் வட்டப்பாதையில் சுற்றி வருகின்றன என்பதை விளக்கியவர் ________.",
+    "o": [
+      "டால்டன்",
+      "ரூதர்ஃபோர்டு",
+      "தாம்சன்",
+      "நியூட்டன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 45,
+    "q": "நியூட்ரான்களின் அமைவிடத்தைப் பற்றிய தெளிவான விளக்கத்தை அளித்தவர் ________.",
+    "o": [
+      "சாட்விக்",
+      "ரூதர்ஃபோர்டு",
+      "தாம்சன்",
+      "டால்டன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 46,
+    "q": "ஒரு அணுவின் வேதிப் பண்புகளைத் தீர்மானிப்பவை ________.",
+    "o": [
+      "புரோட்டான்கள்",
+      "எலக்ட்ரான்கள்",
+      "நியூட்ரான்கள்",
+      "இணைதிறன் எலக்ட்ரான்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 47,
+    "q": "கூற்று: அனைத்து தனிமங்களின் அணுக்களும் இயல்பாகவே நிலையான எலக்ட்ரான் அமைப்பைப் பெற விரும்புகின்றன.\nகாரணம்: அனைத்து அணுக்களும் நிலையான எலக்ட்ரான் அமைப்பைப் பெற தனது இணைதிறன் கூட்டில் 2 அல்லது 8 எலக்ட்ரான்களைப் பெற்றிருக்க வேண்டும்.",
+    "o": [
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்று மற்றும் காரணம் தவறு",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று மற்றும் காரணம் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 48,
+    "q": "ஒரு வேதிவினையின்போது ஒரு தனிமத்தின் ஓர் அணுவின் எலக்ட்ரான்களை ஏற்றல் அல்லது இழத்தல் அல்லது பகிர்தல் திறனுக்கு ________ என்று பெயர்.",
+    "o": [
+      "இணைதிறன்",
+      "எலக்ட்ரானை இழத்தல்",
+      "எலக்ட்ரானை பகிர்தல்",
+      "அனைத்தும் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 49,
+    "q": "உலோக அணுக்கள் அவற்றின் இணைதிறன் கூட்டில் பெற்றுள்ள எலக்ட்ரான்களின் எண்ணிக்கை ________.",
+    "o": [
+      "1 முதல் 4",
+      "1 முதல் 3",
+      "1 முதல் 5",
+      "1 முதல் 8"
+    ],
+    "a": 1
+  },
+  {
+    "id": 50,
+    "q": "வேதிவினையின் போது உலோக அணுக்கள் ________.",
+    "o": [
+      "எலக்ட்ரான்களை ஏற்று நேர்மின்சுமையைப் பெறும்",
+      "எலக்ட்ரான்களை இழந்து நேர்மின்சுமையைப் பெறும்",
+      "எலக்ட்ரான்களை ஏற்று எதிர்மின்சுமையைப் பெறும்",
+      "எலக்ட்ரான்களை இழந்து எதிர்மின் சுமையைப் பெறும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 51,
+    "q": "உலோக அணுக்கள் எலக்ட்ரான்களை இழந்து ________ இணைதிறனைப் பெறுகின்றன.",
+    "o": [
+      "நேர்மறை",
+      "எதிர்மறை",
+      "நடுநிலை",
+      "1 மற்றும் 2"
+    ],
+    "a": 0
+  },
+  {
+    "id": 52,
+    "q": "சோடியம் அணுவின் இணைதிறன் ________.",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "a": 3
+  },
+  {
+    "id": 53,
+    "q": "அலோக அணுக்களின் இணைதிறன் கூட்டிலுள்ள எலக்ட்ரான்களின் எண்ணிக்கை ________.",
+    "o": [
+      "4 முதல் 6",
+      "4 முதல் 8",
+      "4 முதல் 7",
+      "1 முதல் 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 54,
+    "q": "எதிர்மறை இணைதிறன் என்பது ________.",
+    "o": [
+      "எலக்ட்ரான்களை ஏற்று எதிர்மின்சுமை பெறல்",
+      "எலக்ட்ரான்களை ஏற்று நேர்மின் சுமை பெறல்",
+      "எலக்ட்ரான்களை இழந்து எதிர்மின்சுமை பெறல்",
+      "எலக்ட்ரான்களை இழந்து நேர்மின்சுமை பெறல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 55,
+    "q": "எதிர்மறை இணைதிறனைப் பெற்றிருப்பவை ________.",
+    "o": [
+      "உலோக அணுக்கள்",
+      "மந்தவாயுக்கள்",
+      "அலோக அணுக்கள்",
+      "1 மற்றும் 3"
+    ],
+    "a": 2
+  },
+  {
+    "id": 56,
+    "q": "கீழ்க்கண்டவற்றுள் எதிர்மறை இணைதிறனைப் பெற்றிருப்பது ________.",
+    "o": [
+      "சோடியம்",
+      "மக்னீசியம்",
+      "குளோரின்",
+      "அயர்ன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 57,
+    "q": "ஹைட்ரஜனின் இணைதிறன் ________.",
+    "o": [
+      "ஒன்று",
+      "இரண்டு",
+      "மூன்று",
+      "பூஜ்யம்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 58,
+    "q": "நீரில் ஆக்சிஜனின் இணைதிறன் ________.",
+    "o": [
+      "ஒன்று",
+      "இரண்டு",
+      "மூன்று",
+      "எட்டு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 59,
+    "q": "மீத்தேனில் கார்பனின் இணைதிறன் ________.",
+    "o": [
+      "ஆறு",
+      "நான்கு",
+      "இரண்டு",
+      "ஒன்று"
+    ],
+    "a": 1
+  },
+  {
+    "id": 60,
+    "q": "கூற்று 1: கார்பன் 4 ஹைட்ரஜன் அணுக்களுடன் இணைந்து CH₄ ஐ உருவாக்குகிறது.\nகூற்று 2: கார்பன் 2 ஆக்ஸிஜன் அணுக்களுடன் இணைந்து CO₂ ஐ உருவாக்குகிறது.\nமேற்கண்ட கூற்றுகளிலிருந்து கார்பன், ஹைட்ரஜன், ஆக்ஸிஜன் ஆகியவற்றின் இணைதிறன்கள் முறையே:",
+    "o": [
+      "4, 1, 2",
+      "1, 2, 4",
+      "2, 1, 4",
+      "2, 4, 1"
+    ],
+    "a": 0
+  },
+  {
+    "id": 61,
+    "q": "மும்மை இணைதிறன் கொண்ட தனிமங்கள் ________.",
+    "o": [
+      "ஆக்சிஜன் மற்றும் பெரிலியம்",
+      "ஹைட்ரஜன் மற்றும் சோடியம்",
+      "நைட்ரஜன் மற்றும் அலுமினியம்",
+      "கார்பன் மற்றும் நைட்ரஜன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 62,
+    "q": "கூற்று: ஹைட்ரஜனுடன் வினைபுரியாத சில தனிமங்களுக்கு குளோரின் மற்றும் ஆக்சிஜனைப் பொறுத்து அவற்றின் இணைதிறனைக் கணக்கிடலாம்.\nகாரணம்: பெரும்பாலான தனிமங்கள் குளோரின் மற்றும் ஆக்சிஜனுடன் வினைபுரிகின்றன.",
+    "o": [
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்று மற்றும் காரணம் தவறு",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று மற்றும் காரணம் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 63,
+    "q": "சரியான இணையைத் தேர்வு செய்க:",
+    "o": [
+      "புரோட்டான் (p) — -1",
+      "எலக்ட்ரான் (e) — +1",
+      "நியூட்ரான் (n) — A",
+      "நியூக்ளியான் — p + n"
+    ],
+    "a": 3
+  },
+  {
+    "id": 64,
+    "q": "இணைதிறன் அடிப்படையில் பொருந்தாத ஒன்றைத் தேர்வு செய்க:",
+    "o": [
+      "நைட்ரஜன்",
+      "அலுமினியம்",
+      "இரும்பு",
+      "கார்பன்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 65,
+    "q": "ஹீலியம் தனது இணைதிறன் கூட்டில் எத்தனை எலக்ட்ரான்களைப் பெற்றுள்ளது?",
+    "o": [
+      "நான்கு",
+      "இரண்டு",
+      "மூன்று",
+      "எட்டு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 66,
+    "q": "கூற்று: மந்த வாயுக்கள் அதிக நிலைப்புத்தன்மை உடையவை.\nகாரணம்: அவை தனது இணைதிறன் கூட்டில் இரண்டு அல்லது எட்டு எலக்ட்ரான்களைப் பெற்றுள்ளன.",
+    "o": [
+      "கூற்றும் காரணமும் தவறு",
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி",
+      "கூற்றும் காரணமும் சரி, காரணம் கூற்றுக்கான சரியான விளக்கம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 67,
+    "q": "கூற்று A: ஹைட்ரஜன் குளோரைடு மூலக்கூறில், குளோரின் இணைதிறன் ஒன்று.\nகாரணம் R: ஒரு ஹைட்ரஜன் அணு ஒரு குளோரின் அணுவுடன் இணைகிறது.",
+    "o": [
+      "A சரி, R தவறு",
+      "A மற்றும் R சரி",
+      "A தவறு, R சரி",
+      "A மற்றும் R தவறு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 68,
+    "q": "ஹைட்ரஜனைப் பொருத்து பின்வரும் சேர்மங்களில் உள்ள தனிமங்களின் (Cl, O, N, C) இணைதிறனைப் பொருத்துக:\n(i) ஹைட்ரஜன் குளோரைடு (HCl) - (a) 3\n(ii) நீர் (H₂O) - (b) 4\n(iii) அம்மோனியா (NH₃) - (c) 2\n(iv) மீத்தேன் (CH₄) - (d) 1",
+    "o": [
+      "(i)-a, (ii)-b, (iii)-c, (iv)-d",
+      "(i)-d, (ii)-a, (iii)-c, (iv)-b",
+      "(i)-d, (ii)-c, (iii)-a, (iv)-b",
+      "(i)-c, (ii)-d, (iii)-a, (iv)-b"
+    ],
+    "a": 2
+  },
+  {
+    "id": 69,
+    "q": "மெக்னீசியம் குளோரைடில் (MgCl₂) மெக்னீசியத்தின் இணைதிறன் ________.",
+    "o": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "a": 0
+  },
+  {
+    "id": 70,
+    "q": "தாமிரம் ஆக்சிஜனுடன் இணைந்து கொடுக்கும் சேர்மங்கள் ________.",
+    "o": [
+      "குப்ரஸ் ஆக்சைடு",
+      "குப்ரிக் ஆக்சைடு",
+      "1 மற்றும் 2",
+      "தாமிர துருவல்கள்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 71,
+    "q": "குப்ரஸ் ஆக்சைடில் (Cu₂O) தாமிரத்தின் இணைதிறன் ________.",
+    "o": [
+      "1",
+      "2",
+      "0",
+      "1 மற்றும் 2"
+    ],
+    "a": 0
+  },
+  {
+    "id": 72,
+    "q": "குப்ரிக் ஆக்சைடில் (CuO) தாமிரத்தின் இணைதிறன் ________.",
+    "o": [
+      "1",
+      "2",
+      "1 மற்றும் 2",
+      "0"
+    ],
+    "a": 1
+  },
+  {
+    "id": 73,
+    "q": "கூற்றுகளை ஆராய்க:\n(i) குறைந்த இணைதிறன் கொண்ட உலோகச் சேர்மத்திற்கு பெயரிடும் போது உலோகத்தின் பெயருடன் 'அஸ்' என்ற பின்னொட்டைச் சேர்க்க வேண்டும்.\n(ii) அதிக இணைதிறன் கொண்ட உலோகச் சேர்மத்திற்கு பெயரிடும்போது உலோகத்தின் பெயருடன் 'இக்' என்ற பின்னொட்டைச் சேர்க்க வேண்டும்.\n(iii) உரோம எண்களை (I, II, III, IV...) உலோகத்தின் பெயருடன் சேர்த்தும் எழுதலாம்.",
+    "o": [
+      "i, ii சரி, iii தவறு",
+      "i சரி, ii மற்றும் iii தவறு",
+      "அனைத்தும் சரி",
+      "அனைத்தும் தவறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 74,
+    "q": "கூற்றுகளை ஆராய்க:\n(i) உலோகம் மற்றும் அலோகம் கலந்த வேதிச் சேர்மங்களுக்கு பெயரிடும்பொழுது, உலோகத்தின் பெயரினை முதலிலும், அலோகத்தின் பெயரினை அடுத்ததாகவும் எழுத வேண்டும்.\n(ii) உலோகம், அலோகம் மற்றும் ஆக்சிஜன் கலந்த வேதிச் சேர்மங்களுக்கு பெயரிடும்பொழுது, உலோகத்தின் பெயரினை முதலிலும், அலோகத்தின் பெயரினை அடுத்ததாகவும் எழுத வேண்டும்.\n(iii) இரு அலோகங்களை மட்டும் கொண்ட சேர்மங்களுக்குப் பெயரிடும்பொழுது அலோகங்களின் பெயருக்கு முன்னொட்டாக மோனோ, டை, டிரை, டெட்ரா, பெண்டா.. போன்றவற்றை சேர்த்து எழுத வேண்டும்.",
+    "o": [
+      "i, ii சரி, iii தவறு",
+      "i சரி, ii மற்றும் iii தவறு",
+      "அனைத்தும் சரி",
+      "அனைத்தும் தவறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 75,
+    "q": "அயனிகள் என்பவை ________ பெற்ற அணுக்கள்.",
+    "o": [
+      "நேர் மின்சுமை",
+      "எதிர் மின்சுமை",
+      "மின்சுமையற்ற",
+      "1 அல்லது 2"
+    ],
+    "a": 3
+  },
+  {
+    "id": 76,
+    "q": "ஒரு தனிமத்தின் குறியீட்டின் (M⁺) மேற்புறத்தில் குறிக்கப்படும் (+) குறி உணர்த்துவது ________.",
+    "o": [
+      "எலக்ட்ரான் இழப்பு",
+      "எலக்ட்ரான் ஏற்பு",
+      "புரோட்டான் இழப்பு",
+      "புரோட்டான் ஏற்பு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 77,
+    "q": "ஒரு தனிமத்தின் குறியீட்டின் (M⁻) மேற்புறத்தில் குறிக்கப்படும் (-) குறி உணர்த்துவது ________.",
+    "o": [
+      "எலக்ட்ரான் இழப்பு",
+      "எலக்ட்ரான் ஏற்பு",
+      "புரோட்டான் இழப்பு",
+      "புரோட்டான் ஏற்பு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 78,
+    "q": "Na⁺ என்பது குறிப்பது ________.",
+    "o": [
+      "சோடியம் நேர் அயனி",
+      "சோடியம் அணு ஒரு எலக்ட்ரானை இழந்துள்ளது",
+      "நிலைத்த தன்மையைப் பெற்றுள்ளது",
+      "அனைத்தும் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 79,
+    "q": "பொருந்தாத ஒன்றைத் தேர்வு செய்க: Ni²⁺, Cu²⁺, Zn²⁺, Cr³⁺",
+    "o": [
+      "Ni²⁺",
+      "Cu²⁺",
+      "Zn²⁺",
+      "Cr³⁺"
+    ],
+    "a": 3
+  },
+  {
+    "id": 80,
+    "q": "இணைதிறன் ஒன்று கொண்டது ________.",
+    "o": [
+      "PO₄³⁻",
+      "SO₄²⁻",
+      "OH⁻",
+      "O²⁻"
+    ],
+    "a": 2
+  },
+  {
+    "id": 81,
+    "q": "H₂SO₄-ல் SO₄²⁻-ன் இணைதிறன் ________.",
+    "o": [
+      "இரண்டு",
+      "ஒன்று",
+      "மூன்று",
+      "0"
+    ],
+    "a": 0
+  },
+  {
+    "id": 82,
+    "q": "AlCl₃-ல் Al³⁺-ன் இணைதிறன் ________.",
+    "o": [
+      "ஒன்று",
+      "இரண்டு",
+      "மூன்று",
+      "0"
+    ],
+    "a": 2
+  },
+  {
+    "id": 83,
+    "q": "ஒத்தக் குழு எது?",
+    "o": [
+      "Co²⁺, Ca²⁺, Al³⁺",
+      "Al³⁺, Fe³⁺, Cr³⁺",
+      "Cs⁺, Li⁺, Zn²⁺",
+      "Al³⁺, Fe³⁺, Ca²⁺"
+    ],
+    "a": 1
+  },
+  {
+    "id": 84,
+    "q": "பொருத்துக:\n(i) Na₂SO₄ - (a) சோடியம் நைட்ரேட்\n(ii) NaNO₃ - (b) சோடியம் சல்பேட்\n(iii) Na₂SO₃ - (c) சோடியம் நைட்ரைட்\n(iv) NaNO₂ - (d) சோடியம் சல்பைட்",
+    "o": [
+      "(i)-a, (ii)-b, (iii)-c, (iv)-d",
+      "(i)-b, (ii)-a, (iii)-d, (iv)-c",
+      "(i)-d, (ii)-c, (iii)-a, (iv)-b",
+      "(i)-c, (ii)-d, (iii)-a, (iv)-b"
+    ],
+    "a": 1
+  },
+  {
+    "id": 85,
+    "q": "கூற்றுகளை ஆராய்க:\nI. அணுவை ஆக்கவோ அழிக்கவோ இயலாது.\nII. அணு என்பது வேதிவினையில் ஈடுபடக்கூடிய மிகச்சிறிய துகள்.\nIII. வெவ்வேறு தனிமங்களின் அணுக்கள் ஒரு குறிப்பிட்ட நிறை விகிதத்தில் இணைந்து சேர்ம மூலக்கூறுகளை உருவாக்குகின்றன.",
+    "o": [
+      "I, II சரி, III தவறு",
+      "I சரி, II மற்றும் III தவறு",
+      "அனைத்தும் தவறு",
+      "அனைத்தும் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 86,
+    "q": "சேர்மங்களுக்குப் பெயரிடும்பொழுது எதன் பெயரை முதலில் எழுதவேண்டும்?",
+    "o": [
+      "அலோகம்",
+      "உலோகம்",
+      "வாயு",
+      "உலோகப்போலி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 87,
+    "q": "'ஏட்' (ate) என்ற பின்னொட்டு குறிப்பது ________.",
+    "o": [
+      "அதிக ஆக்சிஜன் அணுக்கள்",
+      "குறைந்த ஆக்சிஜன் அணுக்கள்",
+      "1 மற்றும் 2",
+      "அதிக ஹைட்ரஜன் அணுக்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 88,
+    "q": "'ஐட்' (ite) என்ற பின்னொட்டு குறிப்பது ________.",
+    "o": [
+      "அதிக ஆக்சிஜன் அணுக்கள்",
+      "குறைந்த ஆக்சிஜன் அணுக்கள்",
+      "1 மற்றும் 2",
+      "அதிக ஹைட்ரஜன் அணுக்கள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 89,
+    "q": "SO₃²⁻ என்பது ________.",
+    "o": [
+      "சல்பேட்",
+      "சல்பைட்",
+      "சல்பைடு",
+      "சல்பர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 90,
+    "q": "டை நைட்ரஜன் பென்டாக்சைடு என்பது ________.",
+    "o": [
+      "NO₂",
+      "N₂O₅",
+      "NO",
+      "NO₃"
+    ],
+    "a": 1
+  },
+  {
+    "id": 91,
+    "q": "ஒரு வேதிச்சமன்பாட்டில் (↓) குறி குறிப்பிடுவது ________.",
+    "o": [
+      "வாயு வெளியேறுதல்",
+      "குறைதல்",
+      "வீழ்படிவு",
+      "எதுவுமில்லை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 92,
+    "q": "ஒரு வேதிச் சமன்பாட்டில் (↑) குறி குறிப்பிடுவது ________.",
+    "o": [
+      "வாயு வெளியேறுதல்",
+      "குறைதல்",
+      "வீழ்படிவு",
+      "எதுவுமில்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 93,
+    "q": "வேதிச்சமன்பாட்டில் அம்புக்குறியின் (→) இடப்புறத்திலுள்ளவை ________.",
+    "o": [
+      "வினைபடு பொருள்கள்",
+      "வினைவிளை பொருள்கள்",
+      "வினையூக்கி",
+      "எதுவுமில்லை"
+    ],
+    "a": 0
+  },
+  {
+    "id": 94,
+    "q": "வேதிச்சமன்பாட்டில் அம்புக்குறியின் (→) வலது புறத்திலுள்ளவை ________.",
+    "o": [
+      "வினைபடு பொருள்கள்",
+      "வினைவிளை பொருள்கள்",
+      "வினையூக்கி",
+      "எதுவுமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 95,
+    "q": "பின்வரும் வினையில், வினைபடுபொருள்கள் எவை?\nஹைட்ரஜன் + ஆக்சிஜன் → நீர்",
+    "o": [
+      "ஹைட்ரஜன் மற்றும் ஆக்சிஜன்",
+      "ஹைட்ரஜன்",
+      "ஆக்சிஜன்",
+      "நீர்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 96,
+    "q": "பின்வரும் வினையில், வினைவிளை பொருள்கள் எவை?\nமெக்னீசியம் + சல்பியூரிக் அமிலம் → மெக்னீசியம் சல்பேட் + ஹைட்ரஜன்",
+    "o": [
+      "மெக்னீசியம்",
+      "சல்பியூரிக் அமிலம்",
+      "ஹைட்ரஜன்",
+      "மெக்னீசியம் சல்பேட் மற்றும் ஹைட்ரஜன்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 97,
+    "q": "பின்வருவனவற்றுள் சமன் செய்யப்பட்ட சமன்பாடு எது?\n(i) H₂ + O₂ → H₂O\n(ii) H₂ + O₂ → 2H₂O\n(iii) 2H₂ + O₂ → 2H₂O\n(iv) N₂ + 3H₂ → 2NH₃",
+    "o": [
+      "i, ii மற்றும் iii",
+      "i மற்றும் ii",
+      "iii மற்றும் iv",
+      "அனைத்தும்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 98,
+    "q": "பின்வருவனவற்றுள் சரியாக சமன்செய்யப்பட்ட சமன்பாட்டைத் தேர்வு செய்க:",
+    "o": [
+      "Na + Cl → NaCl",
+      "2Na + 2Cl → 2NaCl",
+      "2Na + Cl₂ → 2NaCl",
+      "Na₂ + 2Cl → 2NaCl"
+    ],
+    "a": 2
+  },
+  {
+    "id": 99,
+    "q": "ஒப்புமை தருக:\nசூரியன் : அணுக்கரு :: கோள்கள் : ?",
+    "o": [
+      "எலக்ட்ரான்கள்",
+      "புரோட்டான்கள்",
+      "நியூட்ரான்கள்",
+      "நியூக்ளியான்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 100,
+    "q": "ஒரு வேதிச்சமன்பாட்டிலிருந்து எத்தகவலை நம்மால் பெற இயலாது?",
+    "o": [
+      "வினைபடு பொருள்களின் பெயர்",
+      "வினைபடு பொருள்களின் மூலக்கூறு வாய்பாடு",
+      "வேதிவினையின் வேகம்",
+      "வினைவிளை பொருள்களின் மூலக்கூறுகளின் எண்ணிக்கை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 101,
+    "q": "ஒரு வேதிச்சமன்பாட்டினை சமன்செய்யும் செயல்பாட்டில் தவறானது எது?",
+    "o": [
+      "தனிமங்களைச் சமன்செய்யும்பொழுது, சேர்மங்களின் மூலக்கூறு வாய்ப்பாட்டினை மாற்றக் கூடாது",
+      "ஒரே தனிமத்தின் மூலக்கூறுகளுக்கு மட்டுமே பின்னங்களைப் பயன்படுத்தி சமன்செய்தலைப் பயன்படுத்த வேண்டும்",
+      "இரண்டு அல்லது அதற்கு மேற்பட்ட தனிமங்கள் ஒரே எண்ணிக்கையில் இருந்தால், முதலில் உலோகத்தையும் பின்பு அலோகத்தையும் சமன் செய்ய வேண்டும்",
+      "ஒன்றிற்கு மேற்பட்ட உலோகங்கள் அல்லது அலோகங்கள் இருந்தால் குறைந்த அணுநிறை உடையவற்றை முதலில் சமன் செய்ய வேண்டும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 102,
+    "q": "பொருத்துக:\na) இணைதிறன் - i) Fe\nb) மின்சுமையற்ற துகள் - ii) புரோட்டான்\nc) இரும்பு - iii) வெளிவட்டப்பாதையில் உள்ள எலக்ட்ரான்\nd) ஹைட்ரஜன் - iv) நியூட்ரான்\ne) நேர்மின்சுமை துகள் - v) இணைதிறன் 1",
+    "o": [
+      "a-ii, b-v, c-iv, d-i, e-iii",
+      "a-iii, b-iv, c-i, d-v, e-ii",
+      "a-i, b-ii, c-iv, d-iii, e-v",
+      "a-i, b-iii, c-iv, d-ii, e-v"
+    ],
+    "a": 1
+  },
+  {
+    "id": 103,
+    "q": "பொருத்துக:\na) கார்பன் மோனாக்ஸைடு - i) NO\nb) கார்பன் டை ஆக்ஸைடு - ii) CO\nc) நைட்ரஸ் ஆக்ஸைடு - iii) PCl₅\nd) நைட்ரிக் ஆக்ஸைடு - iv) N₂O\ne) பாஸ்பரஸ் பெண்டா குளோரைடு - v) CO₂",
+    "o": [
+      "a-ii, b-v, c-iv, d-i, e-iii",
+      "a-iii, b-iv, c-i, d-v, e-ii",
+      "a-i, b-ii, c-iv, d-iii, e-v",
+      "a-i, b-iii, c-iv, d-ii, e-v"
+    ],
+    "a": 0
+  },
+  {
+    "id": 104,
+    "q": "பொருத்துக:\n(1) கேலுசாக் - i. மாறாவிகித விதி\n(2) லவாய்சியர் - ii. அணுக் கொள்கை\n(3) ஜான் டால்டன் - iii. பருமன் இணைப்பு விதி\n(4) ப்ரௌஸ்ட் - iv. பொருண்மை அழியா விதி",
+    "o": [
+      "1-iv, 2-iii, 3-ii, 4-i",
+      "1-iii, 2-ii, 3-iv, 4-i",
+      "1-iii, 2-iv, 3-ii, 4-i",
+      "1-ii, 2-iii, 3-iv, 4-i"
+    ],
+    "a": 2
+  },
+  {
+    "id": 105,
+    "q": "கீழ்க்கண்டவற்றுள் எது இணைதிறன் பூஜ்ஜியம் கொண்ட தனிமம் ஆகும்?",
+    "o": [
+      "துத்தநாகம்",
+      "கால்சியம்",
+      "ஹீலியம்",
+      "சோடியம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 106,
+    "q": "பொருண்மை அழிவின்மை விதியைக் கூறியவர் ________.",
+    "o": [
+      "ஜோசப் ப்ரௌஸ்ட்",
+      "லவாய்சியர்",
+      "தாம்சன்",
+      "ரூதர்போர்டு"
+    ],
+    "a": 1
+  },
+  {
+    "id": 107,
+    "q": "ஒரு வேதிவினையின் மூலம் நிறையை ஆக்கவோ அழிக்கவோ முடியாது என்பது ________.",
+    "o": [
+      "நிறை அழிவின்மை விதி",
+      "மாறா விகித விதி",
+      "பெருக்கல் விகித விதி",
+      "கே-லூசாக்கின் பருமன் இணைப்பு விதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 108,
+    "q": "வேதிவினைக்குப் பின்னும் வேதிவினைக்கு முன்னும் நிறையானது சமம் எனில், அது ________.",
+    "o": [
+      "பெருக்கல் விகித விதி",
+      "மாறா விகித விதி",
+      "பொருண்மை அழிவின்மை விதி",
+      "கே-லூசாக்கின் பருமன் இணைப்பு விதி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 109,
+    "q": "மாறா விகித விதியைக் கூறியவர் ________.",
+    "o": [
+      "ஜோசப் ப்ரௌஸ்ட்",
+      "லவாய்சியர்",
+      "தாம்சன்",
+      "ரூதர்போர்டு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 110,
+    "q": "கலா மழைநீரையும், மாலா கடல் நீரையும் கொண்டு வந்து ஆய்வுக்குட்படுத்தினார்கள்; இதில் உள்ள ஹைட்ரஜன் மற்றும் ஆக்சிஜனின் நிறை விகிதம் ஒன்றாக இருப்பதை அறிந்தார்கள். இதன் மூலம் அவர்கள் தெரிந்து கொண்டது ________.",
+    "o": [
+      "மாறா விகித விதி",
+      "பெருக்கல் விகித விதி",
+      "நிறை அழிவின்மை விதி",
+      "கே-லூசாக்கின் பருமன் இணைப்பு விதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 111,
+    "q": "நீரிலுள்ள ஹைட்ரஜன் மற்றும் ஆக்சிஜனின் நிறை விகிதம் ________.",
+    "o": [
+      "1:8",
+      "8:1",
+      "1:2",
+      "2:1"
+    ],
+    "a": 0
+  },
+  {
+    "id": 112,
+    "q": "ஒன்றுக்கு மேற்பட்ட தனிமங்கள் குறிப்பிட்ட நிறை விகிதத்தில் ஒன்றிணைந்து தூய சேர்மத்தைக் கொடுக்கின்றன என்பது ________.",
+    "o": [
+      "நிறை அழிவின்மை விதி",
+      "மாறா விகித விதி",
+      "பெருக்கல் விகித விதி",
+      "கே-லூசாக்கின் பருமன் இணைப்பு விதி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 113,
+    "q": "பொருந்தாத இணையைத் தேர்ந்தெடுக்கவும்:",
+    "o": [
+      "நியூட்ரான் - ஜேம்ஸ் சாட்விக்",
+      "புரோட்டான் - ஜான் டால்டன்",
+      "நியூக்ளியஸ் - எர்னஸ்ட் ரூதர்ஃபோர்டு",
+      "எலக்ட்ரான் - ஜே.ஜே. தாம்சன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 114,
+    "q": "புரோட்டானைக் கண்டுபிடித்தவர் ________.",
+    "o": [
+      "ஜே.ஜே. தாம்சன்",
+      "ஜார்ஜ் ஸ்டோனி",
+      "கோல்ட்ஸ்டீன்",
+      "ஜான் டால்டன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 115,
+    "q": "H₃PO₄-ன் எதிரயனி (Anion) ________.",
+    "o": [
+      "PO",
+      "PO₄³⁻",
+      "PO₄²⁻",
+      "PO₄⁻"
+    ],
+    "a": 1
+  },
+  {
+    "id": 116,
+    "q": "H₂S-ன் எதிரயனி ________.",
+    "o": [
+      "S⁻",
+      "S³⁻",
+      "S²⁻",
+      "H⁺"
+    ],
+    "a": 2
+  },
+  {
+    "id": 117,
+    "q": "தவறான இணையைத் தேர்வு செய்க:",
+    "o": [
+      "மெர்குரிக் - Hg³⁺",
+      "ஸ்டேன்னிக் - Sn⁴⁺",
+      "பெர்ரஸ் - Fe²⁺",
+      "மெர்குரஸ் - Hg⁺"
+    ],
+    "a": 0
+  },
+  {
+    "id": 118,
+    "q": "சரியான இணையைத் தேர்வு செய்க:",
+    "o": [
+      "அலுமினியம் சல்பேட் - AlSO₄",
+      "பேரியம் குளோரைடு - BaCl₃",
+      "சில்வர் நைட்ரேட் - AgNO₂",
+      "மெக்னீசியம் ஆக்ஸைடு - MgO"
+    ],
+    "a": 3
+  },
+  {
+    "id": 119,
+    "q": "PCl₅ என்பது ________.",
+    "o": [
+      "பாஸ்பரஸ் குளோரைடு",
+      "குளோரோ பாஸ்பரஸ்",
+      "பாஸ்பரஸ் டை குளோரைடு",
+      "பாஸ்பரஸ் பெண்டா குளோரைடு"
+    ],
+    "a": 3
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "8th Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS 8th அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS 8th அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 8 - அறிவியல் - பாடம் 10: அணு அமைப்பு', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_8Sci_Lesson10_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

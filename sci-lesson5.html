@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS 8-ஆம் வகுப்பு அறிவியல் - பாடம் 5: மின்னியல்</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🔬 NMMS 8th அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="science8.html" class="icon-btn" style="text-decoration:none;" title="அனைத்து பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 8 • பருவம் 2 • அறிவியல் • அலகு 5</span>
+    <h1>8.2.5. மின்னியல்</h1>
+    <p class="subtitle">மொத்தம் 54 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="54">அனைத்து 54 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 54)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+      <div id="cloudSyncStatus" style="display:none; font-size:0.85rem; font-weight:700; margin-bottom:12px; padding:8px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 8 • அறிவியல் • பாடம் 5: மின்னியல்";
+const LESSON_SHORT = "8-ஆம் வகுப்பு அறிவியல் - பாடம் 5: மின்னியல்";
+const STORAGE_KEY = "nmms_8sci_u5_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "அணுவிலுள்ள அடிப்படைத் துகள் / துகள்கள் ________.",
+    "o": [
+      "புரோட்டான்",
+      "எலக்ட்ரான்",
+      "நியூட்ரான்",
+      "அனைத்தும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 2,
+    "q": "அணுவினைக் குறித்த கருத்துகளில் தவறானது எது?",
+    "o": [
+      "அணுவானது புரோட்டான், எலக்ட்ரான் மற்றும் நியூட்ரான் ஆகிய அணுக்கூறுகளால் ஆனது",
+      "எலக்ட்ரான்கள் அணுக்கருவைச் சுற்றி பல்வேறு வட்டப்பாதைகளில் சுற்றி வருகின்றன",
+      "எலக்ட்ரான்கள் மற்றும் நியூட்ரான்களுக்கு இடையே கவர்ச்சி விசை காணப்படுகிறது",
+      "வெளிவட்டப்பாதையில் சுற்றிவரும் எலக்ட்ரான்களை எளிதாக அணுவைவிட்டு வெளியேற்ற இயலும்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 3,
+    "q": "மின்துகள்களின் இடமாற்றம் எம்முறையில் / எம்முறைகளில் நடைபெறுகிறது?",
+    "o": [
+      "உராய்வு",
+      "கடத்துதல்",
+      "மின்தூண்டல்",
+      "அனைத்தும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 4,
+    "q": "சீப்பினை தலைமுடியில் தேய்க்கும்பொழுது நிகழ்வது எது?",
+    "o": [
+      "தலைமுடியிலிருந்து சில எலக்ட்ரான்கள் சீப்பிற்குச் செல்கின்றன",
+      "சீப்பு எதிர் மின்னூட்டமடைகிறது",
+      "எலக்ட்ரான்கள் சீப்பின் முனையில் ஒட்டிக் கொள்கின்றன",
+      "அனைத்தும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 5,
+    "q": "எப்பொருள் உராய்வு முறையில் மின்துகள்கள் இடமாற்றமடைந்து (எலக்ட்ரான்களை இழந்து) நேர் மின்னூட்டம் அடைகிறது?",
+    "o": [
+      "சீப்பு",
+      "கண்ணாடி",
+      "எபோனைட்",
+      "சீப்பு, எபோனைட்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 6,
+    "q": "மின் நடுநிலையில் உள்ள ஒரு பொருளை மின்னூட்டம் பெற்ற ஒரு பொருளினால் தொடாமலேயே மின்னூட்டமடையச் செய்யும் முறை ________.",
+    "o": [
+      "உராய்வின் மூலம் மின்னூட்டம் பெறுதல்",
+      "கடத்தல் மூலம் மின்னூட்டம் அடையச் செய்தல்",
+      "தூண்டுதல் மூலம் மின்னூட்டம் அடையச் செய்தல்",
+      "காந்தத்தின் மூலம் மின்னூட்டம் அடையச் செய்தல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 7,
+    "q": "கூற்று: மின்நடுநிலையில் உள்ள ஒரு பொருள் எலக்ட்ரான்களை இழந்தால் மட்டுமே அது நேர் மின்னூட்டமுடைய பொருளாக மாறும்.\nகாரணம்: நேர்மின் துகள்கள் பரிமாறிக்கொள்ளப்படுவதில்லை.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று மற்றும் காரணம் சரி",
+      "கூற்று மற்றும் காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 8,
+    "q": "கண்ணாடித் தண்டினை பட்டுத் துணியில் தேய்க்கும்பொழுது ________.",
+    "o": [
+      "கண்ணாடித் தண்டிலிருக்கும் கட்டுறா எலக்ட்ரான்கள் பட்டுத்துணிக்கு இடமாற்றம் அடைகின்றன",
+      "கண்ணாடித் தண்டு நேர் மின்னூட்டம் பெறுகிறது",
+      "பட்டுத்துணி எதிர் மின்னூட்டம் பெறுகிறது",
+      "மேற்கூறிய அனைத்தும் நிகழ்கிறது"
+    ],
+    "a": 3
+  },
+  {
+    "id": 9,
+    "q": "எபோனைட் தண்டினை கம்பளியில் தேய்க்கும்பொழுது நடைபெறும் நிகழ்வுகளில் சரியானவை எவை?\n(i) கம்பளியில் இருக்கும் கட்டுறா எலக்ட்ரான்கள் எபோனைட் தண்டிற்கு இடமாற்றம் அடைகின்றன.\n(ii) எபோனைட் தண்டு நேர் மின்னூட்டம் பெறுகிறது.\n(iii) கம்பளி எதிர் மின்னூட்டம் பெறுகிறது.\n(iv) எபோனைட் தண்டிலிருக்கும் அணுக்களின் வெளிவட்டப் பாதையில் உள்ள எலக்ட்ரான்களைவிட கம்பளியிலுள்ள அணுக்களில் உள்ள எலக்ட்ரான்கள் தளர்வாகப் பிணைக்கப்பட்டுள்ளன.",
+    "o": [
+      "(i), (ii) சரி; (iii), (iv) தவறு",
+      "(i), (ii), (iii), (iv) தவறு",
+      "கூற்று (i), (iv) சரி; (ii), (iii) தவறு",
+      "அனைத்தும் சரி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 10,
+    "q": "மின் துகள்களை தங்களுக்குள் பாய அனுமதிக்கும் பொருள்கள் ________.",
+    "o": [
+      "மின் கடத்திகள்",
+      "மின் காப்புப் பொருள்கள்",
+      "அரிதிற் கடத்திகள்",
+      "2 மற்றும் 3"
+    ],
+    "a": 0
+  },
+  {
+    "id": 11,
+    "q": "பொருந்தாததைத் தேர்ந்தெடு:",
+    "o": [
+      "ரப்பர்",
+      "மரம்",
+      "நெகிழி",
+      "அலுமினியம்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 12,
+    "q": "கூற்றுகளை ஆராய்க:\n(i) நேர்மின்னூட்டமடைந்த தண்டினை மின்னூட்டமடையாத தண்டின் அருகே கொண்டுவரும்பொழுது மின்னூட்டமடையாத தண்டில் இருக்கும் எலக்ட்ரான்கள் நேர்மின்னூட்டமடைந்த தண்டினை நோக்கி ஈர்க்கப்படுகின்றன.\n(ii) எலக்ட்ரான்கள் குறைந்த மின்னழுத்தமுள்ள பகுதியிலிருந்து அதிக மின்னழுத்தமுள்ள பகுதிக்கு செல்கின்றன.\n(iii) எலக்ட்ரான்களின் ஓட்டம் மின்னோட்டம் என்று அழைக்கப்படுகிறது.\n(iv) மரபு மின்னோட்டம் அதிக மின்னழுத்தமுள்ள பகுதியிலிருந்து குறைந்த மின்னழுத்தமுள்ள பகுதிக்கு செல்கிறது.",
+    "o": [
+      "கூற்று (i), (ii) சரி; (iii), (iv) தவறு",
+      "அனைத்தும் தவறு",
+      "கூற்று (i), (iv) சரி; (ii), (iii) தவறு",
+      "அனைத்தும் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 13,
+    "q": "பொருளொன்றில் மின்துகள்கள் இருப்பதைக் கண்டறியப் பயன்படும் அறிவியல் கருவி ________.",
+    "o": [
+      "அம்மீட்டர்",
+      "கால்வனோமீட்டர்",
+      "வோல்ட் மீட்டர்",
+      "நிலைமின்காட்டி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 14,
+    "q": "நிலைமின்காட்டியை (கி.பி. 1600) முதன்முதலில் வடிவமைத்தவர் ________.",
+    "o": [
+      "ஆபிரஹாம் லிங்கன்",
+      "ஆபிரஹாம் பெனட்",
+      "வில்லியம் கில்பர்ட்",
+      "ஃபிராங்க்ளின்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 15,
+    "q": "நிலைமின்காட்டியின் தத்துவம் ________.",
+    "o": [
+      "ஓரின மின் துகள்கள் ஒன்றையொன்று ஈர்க்கும்",
+      "ஓரின மின் துகள்கள் ஒன்றையொன்று விலக்கும்",
+      "மின் நடுநிலைத்தன்மை",
+      "மேற்கூறிய அனைத்தும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 16,
+    "q": "பொருத்துக:\n(i) வில்லியம் கில்பர்ட் - A. I₁ + I₂ + I₃\n(ii) ஃபிராங்க்ளின் - B. தங்க இலை நிலைமின்காட்டி\n(iii) ஆபிரஹாம் பெனட் - C. வெர்சோரியம் நிலைமின்காட்டி\n(iv) 1 மின்சார குதிரைத்திறன் (தோராயமாக) / சலவைப்பெட்டி - D. மின்னல் கடத்தி\n(v) பக்க இணைப்பில் மின்னோட்டம் (I) - E. 650 வாட்ஸ்",
+    "o": [
+      "i-D, ii-C, iii-B, iv-E, v-A",
+      "i-C, ii-D, iii-E, iv-A, v-B",
+      "i-C, ii-D, iii-B, iv-E, v-A",
+      "i-D, ii-C, iii-E, iv-B, v-A"
+    ],
+    "a": 2
+  },
+  {
+    "id": 17,
+    "q": "வெர்சோரியம் என்பது ________.",
+    "o": [
+      "மின்னேற்றம்",
+      "தங்க இலை நிலைமின்காட்டி",
+      "நிலைமின்காட்டி",
+      "மின்னிறக்கம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 18,
+    "q": "தங்க இலை நிலை மின்காட்டியை வடிவமைத்தவர் ________.",
+    "o": [
+      "ஆபிரஹாம் லிங்கன்",
+      "ஆபிரஹாம் பெனட்",
+      "வில்லியம் கில்பர்ட்",
+      "ஃபிராங்க்ளின்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 19,
+    "q": "கூற்று: தங்க இலை நிலை மின்காட்டியின் பித்தளைக் குமிழை கைகளால் தொடும்பொழுது தங்க இலைகள் மீண்டும் அருகருகே வருகின்றன.\nகாரணம்: மின்னேற்றம் ஏற்படுவதால் இது நிகழ்கிறது.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று மற்றும் காரணம் சரி",
+      "கூற்று மற்றும் காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 20,
+    "q": "கம்பளத்தில் கால்களைத் தேய்த்துவிட்டு கதவின் கைப்பிடி அல்லது ஈரமான சுவரைத் தொடும்பொழுது மின்னதிர்ச்சி ஏற்படக் காரணமான நிகழ்வு ________.",
+    "o": [
+      "மின்னிறக்கம்",
+      "மின்னேற்றம்",
+      "அயனியாக்கம்",
+      "மின்னாற் பகுத்தல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 21,
+    "q": "மின்னல் உருவாகக் காரணம் ________.",
+    "o": [
+      "மேகங்களுக்கு இடையில் மின்னிறக்கம் ஏற்படுவது",
+      "மேகங்களுக்கும் புவிக்கும் இடையில் மின்னிறக்கம் ஏற்படுவது",
+      "மேகங்களுக்கும் புவிக்கும் இடையில் மின்னேற்றம் ஏற்படுவது",
+      "1 மற்றும் 2"
+    ],
+    "a": 3
+  },
+  {
+    "id": 22,
+    "q": "இடியோசைக்கு முன்பே மின்னலைக் காண்பதற்குக் காரணம் ________.",
+    "o": [
+      "மனிதக் கண்ணின் நுட்பம்",
+      "ஒளியின் திசைவேகத்தை விட ஒலியின் திசைவேகம் அதிகம்",
+      "ஒலியின் திசைவேகத்தை விட ஒளியின் திசைவேகம் அதிகம்",
+      "1 மற்றும் 2"
+    ],
+    "a": 2
+  },
+  {
+    "id": 23,
+    "q": "கீழ்க்காணும் கூற்றுகளில் சரியானது எது?",
+    "o": [
+      "மின்னலின் போது 3000°F வெப்பம் உருவாகிறது",
+      "மின்னல் தாக்குதலடைந்த மரம் உறைந்து போகிறது",
+      "மேகங்களின் மேற்பகுதியில் நேர் மின்னூட்டம் நிறைந்திருக்கும்",
+      "மேகங்களின் மேற்பகுதியில் எதிர் மின்னூட்டம் நிறைந்திருக்கும்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 24,
+    "q": "A (தொடரிணைப்பு) மற்றும் B (பக்க இணைப்பு) ஆகிய இரு மின்சுற்றுகளில் எதில் அனைத்து மின்விளக்குகளும் பிரகாசமாக ஒளிரும்?",
+    "o": [
+      "A (தொடரிணைப்பு)",
+      "B (பக்க இணைப்பு)",
+      "A, B இரண்டிலும்",
+      "மூன்று விளக்குகள் இருப்பதால் அனைத்தும் மங்கலாகவே ஒளிரும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 25,
+    "q": "A (தொடரிணைப்பு) மற்றும் B (பக்க இணைப்பு) ஆகிய இரு மின்சுற்றுகளில் எதில் மின்கலன் நீண்ட நேரம் உழைத்து மின்விளக்குகள் நீண்ட நேரம் ஒளிரும்?",
+    "o": [
+      "A (தொடரிணைப்பு)",
+      "B (பக்க இணைப்பு)",
+      "A, B இரண்டிலும்",
+      "மூன்று விளக்குகள் இருப்பதால் அனைத்தும் சிறிது நேரமே ஒளிரும்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 26,
+    "q": "தவறான கூற்றைத் தேர்வு செய்க:",
+    "o": [
+      "தொடரிணைப்பில் மின்னழுத்தத்தை மட்டுமே பகிர்ந்து கொள்வதால் மின்கலன் நீண்ட நேரம் உழைக்கும்.",
+      "தொடரிணைப்பில் மின்னழுத்தத்தைப் பகிர்ந்து கொள்வதால் மின்விளக்குகள் சற்று மங்கலாகவே ஒளிரும்.",
+      "பக்க இணைப்பில் மின்னோட்டத்தை மட்டுமே பகிர்ந்து கொள்வதால் மின்கலன் நீண்ட நேரம் உழைக்கும்.",
+      "பக்க இணைப்பில் மின்னோட்டத்தைப் பகிர்ந்து கொள்வதால் மின்விளக்குகள் பிரகாசமாக ஒளிரும்."
+    ],
+    "a": 2
+  },
+  {
+    "id": 27,
+    "q": "பின்வரும் கூற்றுகளில் தவறானது எது?",
+    "o": [
+      "தொடரிணைப்பில் மின்னழுத்தம் (V) பகிர்ந்தளிக்கப்படும்.",
+      "பக்க இணைப்பில் மின்னோட்டம் (I) பகிர்ந்தளிக்கப்படும்.",
+      "தொடரிணைப்பில் V = V₁ + V₂ + V₃ ஆக இருக்கும்.",
+      "பக்க இணைப்பில் I = I₁ - I₂ - I₃ ஆக இருக்கும்."
+    ],
+    "a": 3
+  },
+  {
+    "id": 28,
+    "q": "ஒப்புமைப்படுத்துக:\nமின் சமையற்கலன் : வெப்பக்கடத்தல் :: மின் கொதிகலன் : ________",
+    "o": [
+      "வெப்ப விளைவு",
+      "நிக்ரோம்",
+      "வெப்பச் சலனம்",
+      "நீர் சூடேற்றும் கலன்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 29,
+    "q": "மின் அதிர்ச்சியின்போது செய்யக்கூடாதது எது?",
+    "o": [
+      "மின்னதிர்வு ஏற்படக் காரணமான மின் இணைப்பைத் துண்டிக்கவும்.",
+      "பதற்றமடையாமல் மின்னதிர்ச்சிக்குள்ளானவரை மின்கடத்தாப் பொருள் கொண்டு மின் இணைப்பில் இருந்து விடுவிக்க வேண்டும்.",
+      "மின்னதிர்ச்சிக்குள்ளானவரை விரைவாக கைகளால் பற்றி இழுத்துக் காப்பாற்ற வேண்டும்.",
+      "மின் இணைப்பில் இருந்து விடுவித்த பின்னர் அவருக்கு முதலுதவி செய்ய வேண்டும்."
+    ],
+    "a": 2
+  },
+  {
+    "id": 30,
+    "q": "மின்காப்புறைகள் பழுதாகும் போது நம்மை மின் அதிர்ச்சியிலிருந்து காப்பதற்காக மின்சாதனங்களில் உள்ள அமைப்பு ________.",
+    "o": [
+      "மின்னோட்டக் கம்பி",
+      "புவித்தொடுப்புக் கம்பி",
+      "நடுநிலைக் கம்பி",
+      "அனைத்தும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 31,
+    "q": "கூற்று: உயரமான கட்டிடங்களை மின்னல் பாதிப்புகளிலிருந்து பாதுகாக்க உதவும் சாதனம் மின்னல் கடத்தி ஆகும்.\nகாரணம்: மின்னல் கடத்தியானது மின்னலை ஈர்த்து மின்னோட்டத்தை புவிக்குள் பாயச் செய்கிறது.",
+    "o": [
+      "கூற்று, காரணம் சரி. மேலும் காரணம் கூற்றுக்கு சரியான விளக்கம்.",
+      "கூற்று, காரணம் சரி. ஆனால் காரணம் கூற்றுக்கு சரியான விளக்கம் அல்ல.",
+      "கூற்று, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 32,
+    "q": "கூற்று: மின்னலின் போது உயரமான மரத்தின் அடியில் நிற்பது நல்லது.\nகாரணம்: அது உங்களை மின்னலுக்கான இலக்காக மாற்றும்.",
+    "o": [
+      "கூற்று, காரணம் சரி. மேலும் காரணம் கூற்றுக்கு சரியான விளக்கம்.",
+      "கூற்று, காரணம் சரி. ஆனால் காரணம் கூற்றுக்கு சரியான விளக்கம் அல்ல.",
+      "கூற்று, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 33,
+    "q": "இடியுடன் கூடிய மழையின் போது நாம் செய்யக்கூடாதது எது?",
+    "o": [
+      "திறந்த வெளியாக இருக்கும்பொழுது வேகமாக ஓட வேண்டும்",
+      "மகிழுந்தில் பயணிக்கும்போது, மகிழுந்திலேயே அமர்தல்",
+      "தரையில் அமர்ந்து தலையைக் குனிந்து கொள்ளுதல்",
+      "வீட்டிலேயே பாதுகாப்பாக இருத்தல்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 34,
+    "q": "கூற்று: புவித்தொடுப்பு என்பது நமக்கு மின்னதிர்ச்சி ஏற்படாமல் இருப்பதற்கான பாதுகாப்பு நடவடிக்கை.\nகாரணம்: குறைந்த மின்தடை கொண்ட கம்பியின் மூலம் புவித்தொடுப்பு செய்யப்படுகிறது.",
+    "o": [
+      "கூற்று, காரணம் சரி. மேலும் காரணம் கூற்றுக்கு சரியான விளக்கம்.",
+      "கூற்று, காரணம் சரி. ஆனால் காரணம் கூற்றுக்கு சரியான விளக்கம் அல்ல.",
+      "கூற்று, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 35,
+    "q": "மின் உருகி, மின் சமையற்கலன், மின் கொதிகலன் மற்றும் மின் இஸ்திரிப் பெட்டி போன்ற கருவிகள் எதன் அடிப்படையில் செயல்படுகின்றன?",
+    "o": [
+      "மின்வெப்ப விளைவு",
+      "மின்காந்த விளைவு",
+      "மின்வேதி விளைவு",
+      "அனைத்தும்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 36,
+    "q": "மின் உருகி என்பது ஒரு ________.",
+    "o": [
+      "சாவி",
+      "அதிக உருகுநிலை கொண்ட ஒரு கம்பி",
+      "குறைந்த உருகுநிலை கொண்ட ஒரு கம்பி",
+      "குறுக்கு சுற்றை ஏற்படுத்த உதவும் சாதனம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 37,
+    "q": "மின்தூக்கி, மின்சாரமணி, தொலைபேசி போன்ற கருவிகள் எதன் அடிப்படையில் செயல்படுகின்றன?",
+    "o": [
+      "மின்வெப்ப விளைவு",
+      "மின்காந்த விளைவு",
+      "மின்வேதி விளைவு",
+      "அனைத்தும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 38,
+    "q": "மின்வேதி விளைவு எங்கு பயன்படுகிறது?",
+    "o": [
+      "தாதுக்களிலிருந்து உலோகங்களைப் பிரித்தெடுப்பதில்",
+      "மின்முலாம் பூசுதல்",
+      "கவரிங் நகைகள் தயாரிப்பில்",
+      "அனைத்தும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 39,
+    "q": "கூற்று: மின் உருகி மின்சாதனங்களில் பொருத்தப்படுகின்றன.\nகாரணம்: இது தானாகவே மின் சுற்றைத் துண்டித்து, பின்னர் மின்சாரத்தை தானாக மீட்டெடுக்கும்.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று, காரணம் சரி",
+      "கூற்று, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 40,
+    "q": "சரியான கூற்றைத் தேர்ந்தெடு:",
+    "o": [
+      "மின்னோட்டத்தின் காந்த விளைவின் ஒரு பயன்பாடு மின் உருகி ஆகும்.",
+      "மின்னோட்டம் பாய்வது நிறுத்தப்பட்டால் கம்பிச் சுருளானது தனது காந்தத் தன்மையை இழக்காது.",
+      "தொலைபேசிகளில் மின்னோட்டத்தின் வேதிவிளைவு பயன்படுகிறது.",
+      "மின்னோட்டம் பாயும் திசையைப் பொறுத்து கம்பிச் சுருளின் இரு முனைகளிலும் காந்த முனைகள் மாற்றமடையும்."
+    ],
+    "a": 3
+  },
+  {
+    "id": 41,
+    "q": "பொருத்துக:\ni. மின்கலம் - A. மின்சுற்றை திறக்க அல்லது மூட பயன்படுகிறது\nii. சாவி - B. பாதுகாப்பு சாதனம்\niii. மின்சுற்று - C. வேதி ஆற்றலை மின் ஆற்றலாக மாற்றும்\niv. மின் உருகி - D. மின்னோட்டம் செல்லும் மூடிய பாதை",
+    "o": [
+      "i-A, ii-D, iii-C, iv-B",
+      "i-B, ii-C, iii-D, iv-A",
+      "i-C, ii-A, iii-D, iv-B",
+      "i-C, ii-D, iii-B, iv-A"
+    ],
+    "a": 2
+  },
+  {
+    "id": 42,
+    "q": "பொருத்துக:\ni. இரு ஓரின மின்துகள்கள் - A. நேர் மின்னூட்டம்\nii. இரு வேறின மின்துகள்கள் - B. பாதுகாப்பு சாதனம்\niii. கண்ணாடித் துண்டை பட்டுத் துணியில் தேய்க்க - C. ஒன்றையொன்று விலக்கும்\niv. ரப்பர் தண்டை கம்பளியில் தேய்க்க - D. ஒன்றையொன்று கவரும்\nv. மின் உருகி - E. எதிர் மின்னூட்டம்",
+    "o": [
+      "i-D, ii-C, iii-B, iv-E, v-A",
+      "i-C, ii-D, iii-A, iv-E, v-B",
+      "i-C, ii-D, iii-E, iv-B, v-A",
+      "i-D, ii-C, iii-E, iv-B, v-A"
+    ],
+    "a": 1
+  },
+  {
+    "id": 43,
+    "q": "சரியான பொருத்தம் (மின்பூச்சின் பெயர் - பயன்பாடு):\n(A) தானியங்கிகள் - (i) குரோமியம் உலோகத்தால் மின்பூச்சு\n(B) கைக்கடிகாரம் - (ii) வெள்ளீயத்தாலான மின்பூச்சு\n(C) குளியலறை குழாய்கள் - (iii) தங்க முலாம்\n(D) சாப்பாட்டு மேசையில் பயன்படும் பொருட்கள் - (iv) நிக்கல் முலாம்",
+    "o": [
+      "A-i, B-iii, C-iv, D-ii",
+      "A-ii, B-iv, C-i, D-iii",
+      "A-i, B-ii, C-iv, D-iii",
+      "A-i, B-iv, C-ii, D-iii"
+    ],
+    "a": 0
+  },
+  {
+    "id": 44,
+    "q": "பொருட்கள் மின்னூட்டம் பெறும்போது ஒரு பொருளிலிருந்து மற்றொரு பொருளுக்கு மாற்றப்படும் துகள் ________.",
+    "o": [
+      "எலக்ட்ரான்கள்",
+      "புரோட்டான்கள்",
+      "நியூட்ரான்கள்",
+      "அணுக்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 45,
+    "q": "வீடுகளில் இணைக்கப்படும் மின்சுற்று ________.",
+    "o": [
+      "எளிய மின்சுற்று",
+      "பக்க இணைப்பு சுற்று",
+      "தொடர் இணைப்பு சுற்று",
+      "ஏதுமில்லை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 46,
+    "q": "பொருந்தாததைக் கண்டுபிடிக்கவும்:",
+    "o": [
+      "ரொட்டி சுடும் மின் அடுப்பு",
+      "மின் தேய்ப்புப் பெட்டி",
+      "மின் விளக்கு",
+      "அறை வெப்ப மூட்டி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 47,
+    "q": "நாக முலாம் பூசுதல் என்பது ________ ஆகும்.",
+    "o": [
+      "குரோமியத்தை இரும்பின் மீது பூசுதல்",
+      "இரும்பின் மீது துத்தநாகத்தைப் பூசுதல்",
+      "வெள்ளீய உலோகத்தை இரும்பின் மீது பூசுதல்",
+      "வண்ணப்பூச்சு பூசுதல்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 48,
+    "q": "பொருத்துக:\n(1) வெப்ப குடுவை - i. வில்லியம் கில்பர்ட்\n(2) கலோரி மீட்டர் - ii. சர் ஜேம்ஸ் திவார்\n(3) நிலை மின்காட்டி - iii. ஆப்ரஹாம் பென்னட்\n(4) தங்க இலை நிலைமின்காட்டி - iv. பியரே சைமன் லாப்லாஸ்",
+    "o": [
+      "1-ii, 2-iv, 3-i, 4-iii",
+      "1-ii, 2-i, 3-iii, 4-iv",
+      "1-i, 2-iii, 3-iv, 4-ii",
+      "1-iii, 2-ii, 3-iv, 4-i"
+    ],
+    "a": 0
+  },
+  {
+    "id": 49,
+    "q": "செயற்கை இழையால் ஆன ஒரு துண்டுத் துணியில் ஒரு காற்று நிரப்பப்பட்ட பலூனைத் தேய்த்து அதை ஒரு சுவரில் வைத்து அழுத்தினால், அந்த பலூனானது சுவருடன் ஒட்டிக் கொள்வதைக் காணலாம். இதற்குக் காரணமான விசை ________.",
+    "o": [
+      "காந்தவிசை",
+      "தொடு விசை",
+      "சுவருக்கும் பலூனுக்கும் இடையே உள்ள அழுத்தம்",
+      "நிலை மின்னியல் விசை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 50,
+    "q": "மின் தடை (Load) என்பது ________ ஐக் குறிக்கிறது.",
+    "o": [
+      "மின்கலம்",
+      "கேதோடு",
+      "மின்னாற்றலைப் பயன்படுத்தும் சாதனம்",
+      "மின்னோட்டம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 51,
+    "q": "கூற்று: தொடரிணைப்பில் இணைக்கப்பட்டுள்ள மின் விளக்குகளின் எண்ணிக்கையை அதிகப்படுத்தும்பொழுது, மின்விளக்குகளின் வெளிச்சம் குறைந்து கொண்டே வருகிறது.\nகாரணம்: தொடரிணைப்பில் மின்தடைகளுக்கு இடையில் உள்ள மின்னழுத்தம் மாறாமல் ஒரே அளவில் இருக்கும்.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று, காரணம் சரி",
+      "கூற்று, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 52,
+    "q": "கூற்று: பக்க இணைப்பில் இணைக்கப்பட்டுள்ள மின் விளக்குகளின் எண்ணிக்கையை அதிகப்படுத்தும்பொழுதும், மின்விளக்குகளின் வெளிச்சம் மாறாமல் உள்ளது.\nகாரணம்: பக்க இணைப்பில் இணைக்கப்பட்டுள்ள அனைத்து மின் சுற்றுப்பாதைகளிலும் மின்னழுத்த வேறுபாடு ஒரே அளவில் இருக்கும்.",
+    "o": [
+      "கூற்று சரி, காரணம் தவறு",
+      "கூற்று, காரணம் சரி",
+      "கூற்று, காரணம் தவறு",
+      "கூற்று தவறு, காரணம் சரி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 53,
+    "q": "தவறான கூற்றைக் கண்டறி:",
+    "o": [
+      "தொடரிணைப்பில் அனைத்துக் கூறுகளிலும் சம அளவிலான மின்னோட்டம் பாயும்.",
+      "பக்க இணைப்பில் அனைத்துக் கூறுகளுக்கிடையே சம அளவிலான மின்னழுத்தம் இருக்கும்.",
+      "வீடுகளில் பக்க இணைப்பின்மூலம் மின்கூறுகள் இணைக்கப்படுகின்றன.",
+      "வீடுகளில் தொடர் இணைப்பின்மூலம் மின்கூறுகள் இணைக்கப்படும்பொழுது, மின்கூறுகள் அனைத்தும் பழுதாகி விடும்."
+    ],
+    "a": 3
+  },
+  {
+    "id": 54,
+    "q": "தவறான கூற்றைக் கண்டறி:",
+    "o": [
+      "மின்னோட்டத்தினால் உருவாகும் வெப்ப விளைவானது கம்பியின் மின்தடையைப் பொறுத்தது.",
+      "தாமிரக் கம்பி அதிக மின் தடையைக் கொண்டிருப்பதால், அது எளிதில் வெப்பமடைவதில்லை.",
+      "டங்ஸ்டன் கம்பி அதிக மின் தடையைக் கொண்டிருப்பதால், அது எளிதில் வெப்பமடைகிறது.",
+      "நிக்ரோம் கம்பி அதிக மின் தடையைக் கொண்டிருப்பதால், அது எளிதில் வெப்பமடைகிறது."
+    ],
+    "a": 1
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "8th Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS 8th அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS 8th அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 8 - அறிவியல் - பாடம் 5: மின்னியல்', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_8Sci_Lesson5_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>

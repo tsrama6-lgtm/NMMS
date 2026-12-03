@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMMS 8-ஆம் வகுப்பு அறிவியல் - பாடம் 13: நுண்ணுயிரிகள்</title>
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --warning: #f59e0b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success-bg: #064e3b;
+    --danger-bg: #7f1d1d;
+    --border: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Tamil', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; transition: background 0.3s, color 0.3s; }
+  .app { max-width: 720px; margin: 0 auto; position: relative; z-index: 2; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s; }
+  .icon-btn:active { transform: scale(0.95); }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 1.35rem; line-height: 1.4; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .creator-pill { display: inline-block; background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: 0.2s; background: var(--bg); }
+  .mode-card.active { border-color: var(--primary); background: rgba(79, 70, 229, 0.08); }
+  .mode-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .mode-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #6366f1); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-whatsapp { background: #25D366; color: #fff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .pill { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.streak { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .pill.timer { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .pill.timer.low { background: var(--danger-bg); color: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-wrap { width: 100%; height: 9px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.35s ease; }
+
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .q-num { font-size: 0.82rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
+  .bookmark-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); transition: transform 0.2s; }
+  .bookmark-btn.saved { color: var(--warning); transform: scale(1.15); }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px; border: 2px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.98rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: all 0.2s; line-height: 1.4; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+  .opt-letter { min-width: 28px; height: 28px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: rgba(79, 70, 229, 0.12); }
+  .opt-btn.correct { border-color: var(--success) !important; background: var(--success-bg) !important; color: var(--text); }
+  .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .opt-btn.eliminated { opacity: 0.22; pointer-events: none; text-decoration: line-through; }
+
+  .feedback-box { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 700; margin-bottom: 14px; display: none; }
+  .feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+  .feedback-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .feedback-box.bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .action-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .action-row .btn { flex: 1; min-width: 140px; padding: 12px; font-size: 0.92rem; }
+  .lifeline-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .chip-btn { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Palette */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; margin-top: 12px; max-height: 240px; overflow-y: auto; padding: 4px; }
+  .pal-item { padding: 8px 0; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer; position: relative; }
+  .pal-item.current { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+  .pal-item.ans-ok { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-item.ans-bad { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .pal-item.ans-done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pal-item.bmk::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 0.7rem; color: var(--warning); }
+
+  /* Result */
+  .score-ring { width: 140px; height: 140px; border-radius: 50%; margin: 10px auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: conic-gradient(var(--primary) var(--deg, 0deg), var(--border) 0deg); position: relative; }
+  .score-ring::before { content: ""; position: absolute; inset: 12px; background: var(--card); border-radius: 50%; }
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-pct { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+  .score-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .rank-badge { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-box { background: var(--bg); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+  .review-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .rev-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg); font-size: 0.9rem; }
+  .rev-q { font-weight: 700; margin-bottom: 6px; white-space: pre-line; }
+  .rev-ans { font-size: 0.85rem; line-height: 1.5; }
+  .leaderboard-list { list-style: none; margin-top: 8px; }
+  .leaderboard-list li { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .footer-credit { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 12px 6px 20px; font-weight: 700; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+  /* PRINT / PDF DETAILED REPORT STYLES */
+  #printReport { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+    .app, #confettiCanvas, #certCanvas { display: none !important; }
+    #printReport { display: block !important; color: #000000; font-size: 11pt; line-height: 1.45; }
+    .pr-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 12px; }
+    .pr-header h2 { font-size: 15pt; margin-bottom: 4px; }
+    .pr-header p { font-size: 10pt; margin: 2px 0; }
+    .pr-meta { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt; }
+    .pr-meta td { border: 1px solid #000; padding: 6px 8px; }
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    .pr-table th, .pr-table td { border: 1px solid #000; padding: 6px; text-align: left; vertical-align: top; }
+    .pr-table th { background: #eeeeee !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pr-table tr { page-break-inside: avoid; }
+    .pr-qtext { white-space: pre-line; font-weight: 600; }
+    .pr-ok { font-weight: bold; }
+    .pr-bad { font-weight: bold; text-decoration: underline; }
+    .pr-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #000; display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; }
+  }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .exp-callout { margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: rgba(79, 70, 229, 0.09); border-left: 3.5px solid var(--primary); color: var(--text); font-size: 0.85rem; font-weight: 600; line-height: 1.5; white-space: pre-line; }
+  .rev-exp { margin-top: 8px; padding: 8px 11px; border-radius: 9px; background: var(--card); border-left: 3.5px solid var(--primary); font-size: 0.83rem; line-height: 1.5; color: var(--text); white-space: pre-line; }
+  .rev-exp.hide-exp { display: none; }
+  .pr-exp { display: block; margin-top: 4px; font-size: 8.5pt; color: #333; font-style: italic; }
+
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🔬 NMMS 8th அறிவியல் Quiz</div>
+    <div style="display:flex; gap:6px;">
+      <a href="science8.html" class="icon-btn" style="text-decoration:none;" title="அனைத்து பாடங்கள்">🏠 முகப்பு</a>
+      <button class="icon-btn lang-btn" id="langBtn" onclick="nmmsToggleLang()">🌐 English</button>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()" title="ஒலி">🔊</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="வண்ண அமைப்பு">🌙</button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <span class="hero-badge">வகுப்பு 8 • பருவம் 1 • அறிவியல் • அலகு 13</span>
+    <h1>8.1.16. நுண்ணுயிரிகள்</h1>
+    <p class="subtitle">மொத்தம் 100 முக்கிய பயிற்சி வினாக்கள் & NMMS கடந்த ஆண்டு வினாக்கள்</p>
+    <div class="creator-pill">👨‍🏫 Prepared by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR</div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>மாணவர் பெயர் (Student Name)</label>
+        <input type="text" id="studentName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+      </div>
+      <div class="form-group">
+        <label>பள்ளி பெயர் (School Name)</label>
+        <input type="text" id="schoolName" placeholder="எ.கா: GHSS ERASAKKANAYAKANUR">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>தேர்வு முறையைத் தேர்ந்தெடுக்கவும்</label>
+      <div class="grid-2">
+        <div class="mode-card active" id="modePractice" onclick="selectMode('practice')">
+          <div class="mode-title">🎯 பயிற்சி முறை (Practice)</div>
+          <div class="mode-desc">உடனடி விடை சரிபார்ப்பு, 50:50 உதவி, தொடர் வெற்றி (Streak) புள்ளிகள்.</div>
+        </div>
+        <div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+          <div class="mode-title">⏱️ தேர்வு முறை (Exam)</div>
+          <div class="mode-desc">நேரக்கட்டுப்பாடு (1 நிமிடம்/வினா), இறுதியில் முழு மதிப்பெண் & PDF அறிக்கை.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>வினாக்களின் எண்ணிக்கை</label>
+        <select id="qCount">
+          <option value="10">10 வினாக்கள் (விரைவுப் பயிற்சி)</option>
+          <option value="20" selected>20 வினாக்கள் (சிறப்புப் பயிற்சி)</option>
+          <option value="30">30 வினாக்கள் (தீவிரப் பயிற்சி)</option>
+          <option value="50">50 வினாக்கள் (மாதிரித் தேர்வு)</option>
+          <option value="100">அனைத்து 100 வினாக்கள் (முழுப் பாடம்)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>வினா வரிசை</label>
+        <select id="qOrder">
+          <option value="shuffle">கலந்து வரவும் (Shuffle)</option>
+          <option value="seq">வரிசைப்படி (1 முதல் 100)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--success); font-weight:700; margin:-4px 0 12px;">✅ இப்பாடத்தில் உள்ள அனைத்து வினாக்களையும் முழுமையாக முடித்தால் மட்டுமே இப்பாடம் முழுமையாக நிறைவு செய்யப்பட்டதாகக் (Full Lesson Completed) கணக்கிடப்படும்.</div>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 தேர்வைத் தொடங்கு</button>
+
+    <div id="leaderboardCard" style="margin-top:18px; display:none;">
+      <label>🏅 உங்கள் சிறந்த மதிப்பெண்கள் (High Scores)</label>
+      <ul class="leaderboard-list" id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="hud">
+        <span class="pill" id="hudProgress">வினா 1 / 20</span>
+        <span class="pill streak" id="hudStreak">🔥 0</span>
+        <span class="pill" id="hudXP">⭐ 0 XP</span>
+        <span class="pill timer" id="hudTimer">⏱️ 00:00</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="lifeline-bar">
+        <button class="chip-btn" id="btn5050" onclick="use5050()">💡 50:50 (<span id="left5050">3</span>)</button>
+        <button class="chip-btn" onclick="togglePalette()">📋 வினாப் பட்டியல்</button>
+        <button class="chip-btn" onclick="confirmQuit()" style="margin-left:auto; color:var(--danger);">✖ வெளியேறு</button>
+      </div>
+
+      <div id="paletteBox" class="hidden" style="margin-bottom:14px; padding:10px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">வினா எண்ணை அழுத்தி நேரடியாகச் செல்லவும்:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <div class="q-num" id="qNumberLabel">வினா எண் 1</div>
+          <div id="trStatusPill" class="hidden" style="display:none; font-size:0.74rem; font-weight:800; color:var(--primary); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:99px; margin-bottom:6px;">🌐 English Mode</div>
+    <div class="q-text" id="qText"></div>
+        </div>
+        <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="குறித்து வைக்கவும்">☆</button>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ முந்தைய</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">அடுத்தது ➡</button>
+        <button class="btn btn-success hidden" id="submitBtn" onclick="finishQuiz()">✅ சமர்ப்பி (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <span class="hero-badge">தேர்வு முடிவு (Result)</span>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="resPct">0%</div>
+          <div class="score-sub" id="resFrac">0 / 0</div>
+        </div>
+      </div>
+      <div class="rank-badge" id="resRank"></div>
+      <div id="lessonCompleteBadge" style="display:inline-block; margin:8px auto 4px; padding:7px 14px; border-radius:99px; background:var(--success-bg); color:var(--success); font-weight:800; font-size:0.85rem; border:1px solid var(--success);">✅ முழுப் பாடமும் நிறைவு செய்யப்பட்டது! (Full Lesson Completed)</div>
+      <div id="cloudSyncStatus" style="display:none; font-size:0.85rem; font-weight:700; margin-bottom:12px; padding:8px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="statCorrect">0</div><div class="stat-lbl">சரியானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--danger)" id="statWrong">0</div><div class="stat-lbl">தவறானவை</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="statStreak">0</div><div class="stat-lbl">அதிகபட்ச Streak 🔥</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--primary)" id="statTime">00:00</div><div class="stat-lbl">எடுத்த நேரம் ⏱️</div></div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-pdf" onclick="downloadDetailedPDF()">📄 விரிவான அறிக்கை (PDF)</button>
+        <button class="btn btn-success" onclick="downloadCertificate()">📜 சான்றிதழ் (PNG)</button>
+      </div>
+      <div class="action-row" style="margin-bottom:10px;">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp பகிர்வு</button>
+        <button class="btn btn-warning hidden" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 தவறானவற்றை மட்டும் மீண்டும் செய்</button>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="goHome()">🏠 முகப்பு / புதிய தேர்வு</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label style="margin-bottom:10px;">📖 விடை ஆய்வு (Answer Review)</label>
+      <div class="review-tabs">
+        <button class="tab-btn active" onclick="renderReview('all', this)">அனைத்தும்</button>
+        <button class="tab-btn" onclick="renderReview('wrong', this)">தவறானவை</button>
+        <button class="tab-btn" onclick="renderReview('correct', this)">சரியானவை</button>
+        <button class="tab-btn" onclick="renderReview('bookmarked', this)">குறித்தவை ★</button>
+        <button class="tab-btn" style="border-color:var(--primary); color:var(--primary);" onclick="toggleAllExplanations(this)">💡 விளக்கம்: ON</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Designed & Compiled by: RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR
+  </div>
+</div>
+
+<!-- PRINTABLE DETAILED REPORT (FOR PDF DOWNLOAD) -->
+<div id="printReport"></div>
+
+<canvas id="certCanvas" width="1200" height="800" class="hidden"></canvas>
+
+<script>
+const CREATOR_NAME = "RAMACHANDRAN TS, ELT, GHSS ERASAKKANAYAKANUR";
+const LESSON_TITLE = "வகுப்பு 8 • அறிவியல் • பாடம் 13: நுண்ணுயிரிகள்";
+const LESSON_SHORT = "8-ஆம் வகுப்பு அறிவியல் - பாடம் 13: நுண்ணுயிரிகள்";
+const STORAGE_KEY = "nmms_8sci_u13_scores";
+
+const QUESTION_BANK = [
+  {
+    "id": 1,
+    "q": "நுண்ணுயிரிகள் எந்த அலகால் அளவிடப்படுகின்றன?",
+    "o": [
+      "செ.மீ",
+      "மி.மீ",
+      "மைக்ரான்",
+      "மீட்டர்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 2,
+    "q": "உயிருள்ள மற்றும் உயிரற்றப் பண்புகளைப் பெற்றுள்ள நுண்ணுயிரி ________.",
+    "o": [
+      "புரோட்டோசோவா",
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "பூஞ்சை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 3,
+    "q": "கீழ்க்கண்டவற்றுள் புரோகேரியாட்டிக் நுண்ணுயிரி எது?",
+    "o": [
+      "வைரஸ்",
+      "ஆல்கா",
+      "பூஞ்சை",
+      "பாக்டீரியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 4,
+    "q": "பாக்டீரியாக்கள் வடிவத்தின் அடிப்படையில் எத்தனை பிரிவுகளாக வகைப்படுத்தப்பட்டுள்ளன?",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": 2
+  },
+  {
+    "id": 5,
+    "q": "மனிதர்களில் சாதாரண சளியை உண்டாக்குவது ________.",
+    "o": [
+      "பிளாஸ்மோடியம்",
+      "இன்ஃபுளுயன்ஸா வைரஸ்",
+      "விப்ரியோ காலரே",
+      "ஆப்தோ வைரஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 6,
+    "q": "வைராலஜி என்பது ________ பற்றிய படிப்பு.",
+    "o": [
+      "ஆல்கா",
+      "வைரஸ்",
+      "பூஞ்சை",
+      "வைரம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 7,
+    "q": "வைரஸின் மையப்பகுதியில் உள்ளது எது?",
+    "o": [
+      "டி.என்.ஏ",
+      "ஆர்.என்.ஏ",
+      "டி.என்.ஏ மற்றும் ஆர்.என்.ஏ",
+      "டி.என்.ஏ அல்லது ஆர்.என்.ஏ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 8,
+    "q": "வைரஸ்கள் ஓம்புயிரி செல்களில் ஒட்டிக்கொள்ள உதவுவது ________.",
+    "o": [
+      "கசையிழை",
+      "போலிக்கால்கள்",
+      "கூர்முனை (ஸ்பைக்)",
+      "சிலியா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 9,
+    "q": "வைரஸ்கள் கீழ்க்கண்ட எதற்கு பதில் வினைபுரிகின்றன?",
+    "o": [
+      "வெப்பம்",
+      "வேதிப்பொருள்",
+      "கதிரியக்கம்",
+      "மேற்கண்ட அனைத்தும் சரி"
+    ],
+    "a": 3
+  },
+  {
+    "id": 10,
+    "q": "வைரஸ்கள் பற்றிய கருத்துகளில் தவறானது எது (எவை)?\n(i) வைரஸ்கள் உயிருள்ள மற்றும் உயிரற்ற பண்புகளைக் கொண்டது.\n(ii) வைரஸ்கள் செல்லுக்கு வெளியே பெருக்கமடைந்து சந்ததிகளை உருவாக்கும்.\n(iii) தன்னிச்சையான சூழலில் செயலற்றுக் காணப்படும்.\n(iv) படிகமாக்கி நீண்ட நாட்கள் வைத்திருக்க முடியும்.",
+    "o": [
+      "i மற்றும் iv",
+      "i மட்டும்",
+      "ii மட்டும்",
+      "iv மட்டும்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 11,
+    "q": "புவியின்மீது முதன் முதலில் தோன்றிய உயிரினமாகக் கருதப்படுவது எது?",
+    "o": [
+      "பாசி",
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "பூஞ்சை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 12,
+    "q": "பாக்டீரியாவின் அளவு ________.",
+    "o": [
+      "10 μm முதல் 15 μm",
+      "20 μm முதல் 25 μm",
+      "10 μm முதல் 100 μm",
+      "1 μm முதல் 5 μm"
+    ],
+    "a": 3
+  },
+  {
+    "id": 13,
+    "q": "பாக்டீரியா வகைப்பாட்டியலில் எந்த உலகத்தின்கீழ் உள்ளது?",
+    "o": [
+      "புரோடிஸ்டா",
+      "மொனிரா",
+      "பூஞ்சைகள்",
+      "விலங்குகள்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 14,
+    "q": "பாக்டீரியாவின் உட்கருப் பொருள்கள் எவ்வாறு அழைக்கப்படுகிறது?",
+    "o": [
+      "நியூக்ளியாய்டு",
+      "தைலக்காய்டு",
+      "பைரினாய்டுகள்",
+      "ஜீன்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 15,
+    "q": "பாக்டீரியாவைப் பற்றிய படிப்பு எவ்வாறு அழைக்கப்படுகிறது?",
+    "o": [
+      "வைராலஜி",
+      "பாக்டீரியாலஜி",
+      "பைக்காலஜி",
+      "மைக்காலஜி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 16,
+    "q": "பாக்டீரியாவில் புரதச்சேர்க்கை எவ்வகை ரைபோசோம்களால் நடைபெறும்?",
+    "o": [
+      "70 S",
+      "80 S",
+      "90 S",
+      "85 S"
+    ],
+    "a": 0
+  },
+  {
+    "id": 17,
+    "q": "பாக்டீரியாவில் காணப்படும் உறுப்பு ________.\n(i) மைட்டோகாண்ட்ரியா  (ii) கோல்கை உறுப்புகள்  (iii) எண்டோபிளாச வலைப்பின்னல்  (iv) செல் சுவர்",
+    "o": [
+      "i மற்றும் iv",
+      "i மட்டும்",
+      "ii மட்டும்",
+      "iv மட்டும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 18,
+    "q": "பாக்டீரியாவின் இடப்பெயர்ச்சிக்கு உதவுவது ________.",
+    "o": [
+      "போலிக்கால்கள்",
+      "கசையிழை",
+      "சிலியா",
+      "குறுஇழை"
+    ],
+    "a": 1
+  },
+  {
+    "id": 19,
+    "q": "பின்வருவனவற்றுள் சரியான இணை எது?",
+    "o": [
+      "கோல் வடிவம் - விப்ரியோ காலரே",
+      "சுருள் வடிவம் - ஸ்ட்ரெப்டோகாக்கஸ்",
+      "கமா வடிவம் - பேசில்லஸ் ஆந்த்ராசிஸ்",
+      "கோள வடிவம் - டிப்ளோகாக்கஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 20,
+    "q": "பின்வருவனவற்றுள் தவறான இணை எது?",
+    "o": [
+      "ஒற்றைக் கசையிழை - விப்ரியோ காலரே",
+      "ஒரு முனை கற்றை கசையிழை - சூடோமோனாஸ்",
+      "இரு முனை கற்றை கசையிழை - ரோடோஸ்பைரில்லம் ரூபரம்",
+      "சுற்றுக் கசையிழை - கோரினிபாக்டீரியம் டிப்தீரியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 21,
+    "q": "எந்த பாக்டீரியாவில் செல் சுவரைச் சுற்றி கசையிழை காணப்படுகிறது?",
+    "o": [
+      "கோரினிபாக்டீரியம்",
+      "எ. கோலை (E. coli)",
+      "விப்ரியோ காலரே",
+      "சூடோமோனாஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 22,
+    "q": "வேதித் தற்சார்பு உணவூட்டம் கொண்ட பாக்டீரியாக்கள் எந்த வேதிப்பொருள்களைப் பயன்படுத்தி உணவு தயாரிக்கின்றன?",
+    "o": [
+      "அம்மோனியா மற்றும் ஹைட்ரஜன் சல்பைடு",
+      "அம்மோனியா மற்றும் சல்பர் ஆக்ஸைடு",
+      "அம்மோனியா மற்றும் இரும்பு சல்பைடு",
+      "அம்மோனியா மற்றும் மெக்னீசியம் சல்பைடு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 23,
+    "q": "சயனோபாக்டீரியா பற்றிய கருத்துகளில் சரியானது எது?",
+    "o": [
+      "அம்மோனியா பயன்படுத்தி உணவு தயாரிக்கின்றன",
+      "ஹைட்ரஜன் சல்பைடு பயன்படுத்தி உணவு தயாரிக்கின்றன",
+      "அம்மோனியா மற்றும் ஹைட்ரஜன் சல்பைடு மூலம் உணவு தயாரிக்கின்றன",
+      "ஒளிச்சேர்க்கை மூலம் உணவைத் தயாரிக்கின்றன"
+    ],
+    "a": 3
+  },
+  {
+    "id": 24,
+    "q": "மனிதனின் சிறுகுடலில் வாழும் பாக்டீரியா ________.",
+    "o": [
+      "சூடோமோனாஸ்",
+      "விப்ரியோ காலரே",
+      "கோரினிபாக்டீரியம் டிப்தீரியா",
+      "எ. கோலை (E. coli)"
+    ],
+    "a": 3
+  },
+  {
+    "id": 25,
+    "q": "கீழ்க்கண்டவற்றுள் கூட்டுயிரி வாழ்க்கை முறையினை மேற்கொள்ளும் பாக்டீரியா எது?",
+    "o": [
+      "எ. கோலை",
+      "சயனோ பாக்டீரியம்",
+      "விப்ரியோ காலரே",
+      "சூடோமோனாஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 26,
+    "q": "கீழ்க்கண்டவற்றுள் ஒரு செல் பூஞ்சை எது?",
+    "o": [
+      "பெனிசிலியம்",
+      "ஈஸ்ட்",
+      "ரைசோபஸ்",
+      "மியூக்கர்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 27,
+    "q": "பூஞ்சைகள் பற்றிய படிப்பு ________.",
+    "o": [
+      "பைக்காலஜி",
+      "மைக்காலஜி",
+      "பைட்டாலஜி",
+      "பயாலஜி"
+    ],
+    "a": 1
+  },
+  {
+    "id": 28,
+    "q": "ஈஸ்ட்கள் எந்த நொதியின் மூலம் நொதித்தலில் ஈடுபடுகின்றன?",
+    "o": [
+      "அமைலேஸ்",
+      "சுக்ரேஸ்",
+      "சைமேஸ்",
+      "மால்டேஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 29,
+    "q": "மொட்டு விடுதல் முறையில் இனப்பெருக்கம் செய்வது எது?",
+    "o": [
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "பூஞ்சை (ஈஸ்ட்)",
+      "யூக்ளினா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 30,
+    "q": "நீர்ப்புற்கள் எனப்படுவது ________.",
+    "o": [
+      "வைரஸ்",
+      "சயனோபாக்டீரியா",
+      "பாக்டீரியா",
+      "ஆல்கா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 31,
+    "q": "பாசிகளைப் பற்றிய படிப்புகளில் சரியானது எது?\n(i) ஆல்காலஜி  (ii) மைக்காலஜி  (iii) பைக்காலஜி  (iv) பைட்டாலஜி",
+    "o": [
+      "i மற்றும் iv",
+      "ii மற்றும் iii",
+      "i மற்றும் iii",
+      "iii மற்றும் iv"
+    ],
+    "a": 2
+  },
+  {
+    "id": 32,
+    "q": "கீழ்க்கண்டவற்றுள் எது பாசி அல்ல?",
+    "o": [
+      "கிளாமிடோமோனாஸ்",
+      "வால்வாக்ஸ்",
+      "சூடோமோனாஸ்",
+      "அல்வா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 33,
+    "q": "கீழ்க்கண்டவற்றுள் ஒரு செல் பாசி எது?",
+    "o": [
+      "சர்காசம்",
+      "கிளாமிடோமோனாஸ்",
+      "யூக்ளினா",
+      "பாரமீசியம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 34,
+    "q": "கிளாமிடோமோனாஸ் பாசி பற்றிய கருத்துகளில் தவறானது எது?\n(i) ஒரு செல்லால் ஆன பாசி\n(ii) நன்னீர் வாழ் பாசி\n(iii) முட்டை அல்லது பேரிக்காய் வடிவம் உடையது\n(iv) நகரும் திறன் அற்றது",
+    "o": [
+      "i மற்றும் iv",
+      "iii மற்றும் iv",
+      "i மட்டும்",
+      "iv மட்டும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 35,
+    "q": "கிளாமிடோமோனாஸ் பற்றிய கருத்துகளில் தவறானது எது?\n(i) செல்லுலோசினால் ஆன செல் சுவரினால் சூழப்பட்டுள்ளது\n(ii) கோப்பை வடிவ பசுங்கணிகம் காணப்படுகிறது\n(iii) சிலியாக்கள் மூலம் இயக்கம் மேற்கொள்கிறது\n(iv) சிவப்பு நிறத்தாலான கண்புள்ளியைக் கொண்டுள்ளது",
+    "o": [
+      "i மற்றும் iv",
+      "iii மட்டும்",
+      "i மட்டும்",
+      "iv மட்டும்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 36,
+    "q": "கீழ்க்கண்டவற்றுள் 2 – 200 மைக்ரான் அளவுடையது எது?",
+    "o": [
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "புரோட்டோசோவா",
+      "கிளாமிடோமோனாஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 37,
+    "q": "வேறுபட்ட ஒன்றைத் தேர்ந்தெடு:",
+    "o": [
+      "பாரமீசியம்",
+      "யூக்ளினா",
+      "பிளாஸ்மோடியம்",
+      "சயனோ பாக்டீரியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 38,
+    "q": "பின்வருவனவற்றுள் தவறான இணை எது?",
+    "o": [
+      "பாரமீசியம் - சிலியா",
+      "யூக்ளினா - கசையிழை",
+      "அமீபா - போலிக்கால்கள்",
+      "பிளாஸ்மோடியம் - குறு இழை"
+    ],
+    "a": 3
+  },
+  {
+    "id": 39,
+    "q": "பொருத்துக:\n(i) சிலியேட்டா - a. யூக்ளினா\n(ii) பிளாஜெல்லேட்டா - b. பிளாஸ்மோடியம்\n(iii) சூடோபோடியா - c. பாரமீசியம்\n(iv) ஸ்போரோசோவா - d. அமீபா",
+    "o": [
+      "i-a, ii-d, iii-c, iv-b",
+      "i-c, ii-b, iii-d, iv-a",
+      "i-c, ii-a, iii-d, iv-b",
+      "i-c, ii-a, iii-b, iv-d"
+    ],
+    "a": 2
+  },
+  {
+    "id": 40,
+    "q": "இணைவு மற்றும் ஸ்போர் உருவாதல் முறையில் இனப்பெருக்கம் மேற்கொள்வது ________.",
+    "o": [
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "அமீபா",
+      "பூஞ்சை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 41,
+    "q": "'குயிட்ஸ்பெல்ட் ஜேக்கப்' என்ற நோயை ஏற்படுத்துவது ________.",
+    "o": [
+      "பாக்டீரியா",
+      "விரியான்கள்",
+      "பூஞ்சை",
+      "பிரியான்கள்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 42,
+    "q": "'பிரியான்கள்' ஏற்படுத்தும் நோய் ________.",
+    "o": [
+      "காலரா",
+      "டைபாய்டு",
+      "குரு",
+      "மலேரியா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 43,
+    "q": "'பிரியான்கள்' பற்றிய கருத்துகளில் தவறானது எது?\n(i) இவற்றில் டி.என்.ஏ இல்லை\n(ii) இவை திடீர் மாற்றமடைந்த புரதம்\n(iii) இவற்றில் ஆர்.என்.ஏ இல்லை\n(iv) இவை காசநோயை ஏற்படுத்துகிறது",
+    "o": [
+      "i மற்றும் iv",
+      "iii மட்டும்",
+      "i மட்டும்",
+      "iv மட்டும்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 44,
+    "q": "'விரியான்கள்' பற்றிய கருத்துகளில் தவறானது எது?\n(i) இது ஒரு முழுமையான வைரஸ் துகள்\n(ii) கேப்சிட் என்ற வெளிப்புற புரத உறையைக் கொண்டுள்ளது\n(iii) இது நியூக்ளிக் அமிலத்தைக் கொண்டிருக்கவில்லை\n(iv) இது உயிருள்ள திசுக்களில் பாதிப்பை ஏற்படுத்துவது இல்லை",
+    "o": [
+      "i மற்றும் iv",
+      "iii மற்றும் ii",
+      "i மற்றும் iii",
+      "iii மற்றும் iv"
+    ],
+    "a": 3
+  },
+  {
+    "id": 45,
+    "q": "பெனிசிலின் என்ற மருந்தைக் கண்டுபிடித்தவர் யார்?",
+    "o": [
+      "அலெக்ஸாண்டர் ஃப்ளமிங்",
+      "அலெக்ஸாண்டர் கிரஹாம்பெல்",
+      "அலெக்ஸாண்டர் ஸ்பைரின்",
+      "அலெக்ஸாண்டர் வான் ஹம்போல்ட்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 46,
+    "q": "பெனிசிலின் மருந்து எந்த ஆண்டில் கண்டுபிடிக்கப்பட்டது?",
+    "o": [
+      "1918",
+      "1928",
+      "1938",
+      "1982"
+    ],
+    "a": 1
+  },
+  {
+    "id": 47,
+    "q": "பெனிசிலியம் கிரைசோஜீனம் என்ற பூஞ்சையில் இருந்து தயாரிக்கப்படும் எதிர் உயிர்க்கொல்லி எது?",
+    "o": [
+      "அனால்ஜின்",
+      "நோவால்ஜின்",
+      "பெனிசிலின்",
+      "டெராமேசின்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 48,
+    "q": "பெனிசிலின் எந்த நோய்களைக் குணப்படுத்தும் மருந்தாகப் பயன்படுகிறது?",
+    "o": [
+      "காசநோய் மற்றும் புற்றுநோய்",
+      "புற்று நோய் மற்றும் எய்ட்ஸ்",
+      "டெட்டனஸ் மற்றும் டிப்தீரியா",
+      "டெட்டனஸ் மற்றும் புற்றுநோய்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 49,
+    "q": "ஸ்ட்ரெப்டோமைசின் என்ற எதிர் உயிர்க்கொல்லி கீழ்க்கண்ட எதில் இருந்து பெறப்படுகிறது?",
+    "o": [
+      "பூஞ்சை",
+      "பாக்டீரியா",
+      "புரோட்டோசோவா",
+      "வைரஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 50,
+    "q": "'பிளேக்' என்ற நோய்க்கு மருந்தாகப் பயன்படுவது ________.",
+    "o": [
+      "நியோமைசின்",
+      "கானாமைசின்",
+      "டெராமைசின்",
+      "ஸ்ட்ரெப்டோமைசின்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 51,
+    "q": "பெரியம்மைக்கான தடுப்பூசியைக் கண்டுபிடித்தவர் யார்?",
+    "o": [
+      "எட்வர்ட் டெல்லர்",
+      "எட்வர்ட் ஜென்னர்",
+      "ரோசாலிண்ட் ஃப்ராங்ளின்",
+      "ஜேம்ஸ் டி வாட்சன்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 52,
+    "q": "'வாக்சினேஷன்' என்ற சொல் முதன் முதலில் யாரால் உருவாக்கப்பட்டது?",
+    "o": [
+      "அலெக்ஸாண்டர் பிளம்மிங்",
+      "எட்வர்ட் ஜென்னர்",
+      "அலெக்ஸாண்டர் கிரஹாம்பெல்",
+      "அலெக்ஸாண்டர் வான் ஹம்போல்ட்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 53,
+    "q": "தடுப்பூசிகள் பற்றிய கீழ்க்கண்ட கருத்துகளில் சரியானது எது?\n(அ) இறந்து போன நுண்ணுயிரிகளிடமிருந்து பெறப்படுகிறது\n(ஆ) பலவீனமாக்கப்பட்ட நுண்ணுயிரிகளிடமிருந்து பெறப்படுகிறது\n(இ) மூலிகைத் தாவரங்களிலிருந்து பெறப்படுகிறது\n(ஈ) வேதிப்பொருள்களின் கலவைகளிலிருந்து பெறப்படுகிறது",
+    "o": [
+      "அ மற்றும் ஈ",
+      "இ மற்றும் ஆ",
+      "அ மற்றும் ஆ",
+      "இ மற்றும் ஈ"
+    ],
+    "a": 2
+  },
+  {
+    "id": 54,
+    "q": "MMR தடுப்பூசி கீழ்க்கண்ட எந்த நோய்களுக்கு வழங்கப்படுகிறது?\n(அ) தட்டம்மை  (ஆ) பொன்னுக்கு வீங்கி  (இ) ஆஸ்துமா  (ஈ) ரூபெல்லா",
+    "o": [
+      "அ, ஆ மற்றும் இ",
+      "ஆ, இ மற்றும் ஈ",
+      "அ, இ மற்றும் ஈ",
+      "அ, ஆ மற்றும் ஈ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 55,
+    "q": "BCG என்ற தடுப்பூசி கீழ்க்கண்ட எந்த நோய்க்கு வழங்கப்படுகிறது?",
+    "o": [
+      "எய்ட்ஸ்",
+      "புற்றுநோய்",
+      "காசநோய்",
+      "அம்மை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 56,
+    "q": "பயறுவகைத் தாவரங்களின் வேர்முடிச்சுகளில் வாழும் பாக்டீரியா எது?",
+    "o": [
+      "விப்ரியோ காலரே",
+      "சூடோமோனாஸ்",
+      "ரைசோபியம்",
+      "லாக்டோபேசில்லஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 57,
+    "q": "கீழ்க்கண்டவற்றுள் எந்த பாக்டீரியா நைட்ரஜன் நிலைநிறுத்தத்தில் பங்கு பெறுவது இல்லை?",
+    "o": [
+      "ரைசோபியம்",
+      "சயனோ பாக்டீரியா",
+      "நாஸ்டாக்",
+      "சூடோமோனாஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 58,
+    "q": "பருத்தித் தாவரங்களில் பூச்சிகளைக் கட்டுப்படுத்த உதவும் பாக்டீரியா எது?",
+    "o": [
+      "ரைசோபியம்",
+      "நாஸ்டாக்",
+      "விப்ரியோ காலரே",
+      "பேசில்லஸ் துரின்ஞியன்சிஸ்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 59,
+    "q": "தாவர வேர்களுக்கு பாதுகாப்பளித்து தாவர நோய்க் கிருமிகளைக் கட்டுப்படுத்தும் பூஞ்சை எது?",
+    "o": [
+      "டிரைக்கோடெர்மா",
+      "பெனிசிலியம் கிரைசோஜீனம்",
+      "பெனிசிலியம் நொட்டேட்டம்",
+      "ஈஸ்ட்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 60,
+    "q": "'பாக்குலோ வைரஸ்கள்' தாவரங்களில் கீழ்க்கண்ட எவற்றைக் கட்டுப்படுத்துகிறது?\n(அ) பாக்டீரியாக்களை  (ஆ) பூச்சிகளை  (இ) கணுக்காலிகளை  (ஈ) பூஞ்சைகளை",
+    "o": [
+      "அ மற்றும் இ",
+      "ஆ மற்றும் ஈ",
+      "அ மற்றும் ஈ",
+      "ஆ மற்றும் இ"
+    ],
+    "a": 3
+  },
+  {
+    "id": 61,
+    "q": "மெத்தனோ பாக்டீரியங்கள் கீழ்க்கண்ட எந்நிகழ்வில் பயன்படுத்தப்படுகிறது?",
+    "o": [
+      "உணவு பதப்படுத்துதல்",
+      "நொதித்தல் மூலம் ஆல்கஹால் உற்பத்தியில்",
+      "காற்றில்லா சூழ்நிலையில் நடைபெறும் கழிவுநீர் சுத்திகரிப்பு",
+      "உணவு பாதுகாப்பில்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 62,
+    "q": "மெத்தனோஜென்கள் எனப்படும் பாக்டீரியங்கள் எந்நிகழ்வில் பயன்படுகிறது?",
+    "o": [
+      "உயிரி வாயு உற்பத்தி",
+      "உணவு பதப்படுத்துதல்",
+      "நொதித்தல் நிகழ்வு மூலம் மருந்து தயாரிப்பு",
+      "ஆல்கஹால் தயாரிப்பு"
+    ],
+    "a": 0
+  },
+  {
+    "id": 63,
+    "q": "ஆல்கஹால் மற்றும் திராட்சை ரசம் தயாரிப்பில் பயன்படுவது எது?",
+    "o": [
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "ஈஸ்ட்",
+      "புரோட்டோசோவா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 64,
+    "q": "ஆளித்தாவர நார்களில் இருந்து லினென் நூல் இழைகள் தயாரிப்பில் பயன்படும் பாக்டீரியா எது?",
+    "o": [
+      "சூடோமோனாஸ் ஏருஜினோஸா",
+      "நாஸ்டாக்",
+      "விப்ரியோ காலரே",
+      "பேசில்லஸ் துரின்ஞியன்சிஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 65,
+    "q": "அடுமனைகளில் ரொட்டி மற்றும் கேக் தயாரிப்பில் பயன்படுவது எது?",
+    "o": [
+      "வைரஸ்",
+      "பாக்டீரியா",
+      "ஈஸ்ட்",
+      "புரோட்டோசோவா"
+    ],
+    "a": 2
+  },
+  {
+    "id": 66,
+    "q": "ரொட்டியின் சத்து அதிகரிப்பிற்காக மாவுடன் சேர்க்கப்படுவது எது?",
+    "o": [
+      "வால்வாக்ஸ்",
+      "ஸ்பைரூலினா",
+      "குளோரெல்லா",
+      "கிளாமிடோமோனாஸ்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 67,
+    "q": "தயிர் மற்றும் பன்னீர் தயாரிப்பில் பயன்படும் பாக்டீரியா எது?",
+    "o": [
+      "நாஸ்டாக்",
+      "பேசில்லஸ் துரின்ஞியன்சிஸ்",
+      "லாக்டோ பேசில்லஸ்",
+      "ரைசோபியம்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 68,
+    "q": "உணவு செரிமானத்திற்கு உதவும், மனித குடலில் வாழும் பாக்டீரியா எது?",
+    "o": [
+      "லாக்டோ பேசில்லஸ்",
+      "பேசில்லஸ் துரின்ஞியன்சிஸ்",
+      "லாக்டோபேசில்லஸ் அசிடோஃபிலஸ்",
+      "எ. கோலை"
+    ],
+    "a": 2
+  },
+  {
+    "id": 69,
+    "q": "மனித குடலில் வாழ்ந்து, வைட்டமின் K மற்றும் வைட்டமின் B தயாரிப்பில் உதவும் பாக்டீரியா எது?",
+    "o": [
+      "பேசில்லஸ் துரின்ஞியன்சிஸ்",
+      "எ. கோலை",
+      "லாக்டோ பேசில்லஸ்",
+      "ரைசோபியம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 70,
+    "q": "நுண்ணுயிரிகள் மூலம் நடைபெறும் நொதித்தல் நிகழ்வின் மூலம் எது உருவாவது இல்லை?",
+    "o": [
+      "ஈதர்",
+      "அமிலம்",
+      "ஆல்கஹால்",
+      "எஸ்டர்கள்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 71,
+    "q": "ஊறவைக்கும் காரணியாக எது பயன்படுவது இல்லை?",
+    "o": [
+      "வினிகர்",
+      "ஈதர்",
+      "ஆல்கஹால்",
+      "தாவர எண்ணெய்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 72,
+    "q": "பால் பதப்படுத்தும் முறையைக் கண்டுபிடித்தவர் யார்?",
+    "o": [
+      "எட்வர்ட் ஜென்னர்",
+      "அலெக்ஸாண்டர் பிளம்மிங்",
+      "லூயி பாஸ்டியர்",
+      "அலெக்ஸாண்டர் கிரஹாம்பெல்"
+    ],
+    "a": 2
+  },
+  {
+    "id": 73,
+    "q": "பால் பதப்படுத்தும் முறையில் பாக்டீரியாக்களைக் கொல்வதற்காக பால் எவ்வெப்பநிலை வரை வெப்பப்படுத்தப்பட வேண்டும்?",
+    "o": [
+      "70°C",
+      "30°C",
+      "60°C",
+      "50°C"
+    ],
+    "a": 0
+  },
+  {
+    "id": 74,
+    "q": "புரோபயாட்டிக்குகளாகப் பயன்படும் உயிருள்ள உணவுப் பொருள்கள் எவை?\n(i) பேசில்லஸ் துரின்ஞியன்சிஸ்\n(ii) லாக்டோபேசில்லஸ் அசிடோஃபிலஸ்\n(iii) பைபிடோபாக்டீரியம் பைபிடம்\n(iv) ரைசோபியம்",
+    "o": [
+      "i மற்றும் iii",
+      "ii மற்றும் iv",
+      "i மற்றும் iv",
+      "ii மற்றும் iii"
+    ],
+    "a": 3
+  },
+  {
+    "id": 75,
+    "q": "கீழ்க்கண்டவற்றுள் எது 'புரோபயாட்டிக்குகளின்' பயன் அல்ல?",
+    "o": [
+      "குடல் புற்று நோய் ஏற்படும் ஆபத்தினைக் குறைக்கின்றன",
+      "கொலஸ்ட்ரால் உறிஞ்சப்படுவதைக் குறைக்கின்றன",
+      "நோய் எதிர்ப்பாற்றலை அதிகரிக்கிறது",
+      "உயிரி உரமாகப் பயன்படுகிறது"
+    ],
+    "a": 3
+  },
+  {
+    "id": 76,
+    "q": "பொருத்துக:\n(i) சிட்ரஸ் கேன்கர் - a. ஆப்தோ வைரஸ்\n(ii) உருளை பிளைட் நோய் - b. பேசில்லஸ் ஆந்த்ராசிஸ்\n(iii) ஆந்த்ராக்ஸ் - c. பைட்டோப்தோரா\n(iv) வாய் மற்றும் கால் குளம்பு நோய் - d. சாந்தோமோனாஸ் ஆக்ஸனோபோடிஸ்",
+    "o": [
+      "i-a, ii-d, iii-c, iv-b",
+      "i-c, ii-b, iii-d, iv-a",
+      "i-c, ii-a, iii-d, iv-b",
+      "i-d, ii-c, iii-b, iv-a"
+    ],
+    "a": 3
+  },
+  {
+    "id": 77,
+    "q": "FMD தடுப்பூசி கீழ்க்கண்ட எந்நோய்க்கான சிகிச்சை முறை ஆகும்?",
+    "o": [
+      "வாய் மற்றும் கால் குளம்பு நோய்",
+      "டியூபர்குளோசிஸ்",
+      "காலரா",
+      "மலேரியா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 78,
+    "q": "BCG தடுப்பூசியுடன் தொடர்புடையது ________.",
+    "o": [
+      "காசநோய்",
+      "காலரா",
+      "ரேபிஸ்",
+      "அமீபிக் சீதபேதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 79,
+    "q": "மெட்ரோனிடயசோல் என்ற எதிர் உயிர்க்கொல்லி எந்நோய்க்கு எதிராகப் பயன்படுகிறது?",
+    "o": [
+      "மலேரியா",
+      "அமீபிக் சீதபேதி",
+      "ரேபிஸ்",
+      "காலரா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 80,
+    "q": "குயினைன் மற்றும் குளோரோகுயின் போன்ற மருந்துகள் எந்நோய்க்கு எதிராகப் பயன்படுத்தப்படுகிறது?",
+    "o": [
+      "காலரா",
+      "ரேபிஸ்",
+      "காசநோய்",
+      "மலேரியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 81,
+    "q": "பொருத்துக:\n(i) காசநோய் - a. விப்ரியோ காலரே\n(ii) காலரா - b. ரேப்டோ விரிடி வைரஸ்\n(iii) ரேபிஸ் - c. எண்டமீபா ஹிஸ்டாலைடிகா\n(iv) அமீபிக் சீதபேதி - d. மைக்கோபாக்டீரியம் டியூபர்குளோசிஸ்",
+    "o": [
+      "i-a, ii-d, iii-c, iv-b",
+      "i-c, ii-b, iii-d, iv-a",
+      "i-d, ii-a, iii-b, iv-c",
+      "i-d, ii-c, iii-b, iv-a"
+    ],
+    "a": 2
+  },
+  {
+    "id": 82,
+    "q": "மலேரியா காய்ச்சல் எந்த நோய்க்காரணி மூலம் உண்டாகிறது?",
+    "o": [
+      "எண்டமீபா ஹிஸ்டாலைடிகா",
+      "பிளாஸ்மோடியம்",
+      "ரேப்டோ விரிடி",
+      "இன்புளுயன்சா வைரஸ்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 83,
+    "q": "கீழ்க்கண்ட எந்த நோயை பெண் அனபிலஸ் கொசு பரப்புகிறது?",
+    "o": [
+      "சாதாரண சளி",
+      "ரேபிஸ்",
+      "அமீபிக் சீதபேதி",
+      "மலேரியா"
+    ],
+    "a": 3
+  },
+  {
+    "id": 84,
+    "q": "ஈக்கள் மூலம் பரவும் நோய்களில் சரியானது எது?\n(i) மலேரியா  (ii) ரேபிஸ்  (iii) அமீபிக் சீதபேதி  (iv) காலரா",
+    "o": [
+      "i மற்றும் iii",
+      "ii மற்றும் iv",
+      "iii மற்றும் iv",
+      "ii மற்றும் iii"
+    ],
+    "a": 2
+  },
+  {
+    "id": 85,
+    "q": "காற்றின் மூலம் பரவும் நோய் எது?",
+    "o": [
+      "காசநோய்",
+      "காலரா",
+      "ரேபிஸ்",
+      "அமீபிக் சீதபேதி"
+    ],
+    "a": 0
+  },
+  {
+    "id": 86,
+    "q": "விலங்குகள் கடிப்பதால் பரவும் நோய் எது?",
+    "o": [
+      "காலரா",
+      "அமீபிக் சீதபேதி",
+      "ரேபிஸ்",
+      "சாதாரண சளி"
+    ],
+    "a": 2
+  },
+  {
+    "id": 87,
+    "q": "பொருத்துக:\n(i) பெனிசிலின் - a. நைட்ரோபாக்டர்\n(ii) BCG - b. ரைசோபியம்\n(iii) நைட்ரஜன் நிலைநிறுத்தம் - c. காசநோய்\n(iv) கழிவுநீர் சுத்திகரிப்பு - d. எதிர் உயிர்க்கொல்லி",
+    "o": [
+      "i-a, ii-d, iii-c, iv-b",
+      "i-c, ii-b, iii-d, iv-a",
+      "i-d, ii-a, iii-b, iv-c",
+      "i-d, ii-c, iii-b, iv-a"
+    ],
+    "a": 3
+  },
+  {
+    "id": 88,
+    "q": "பொருத்துக:\n(i) உயிரி வாயு - a. சூடோமோனாஸ் ஏருஜினோஸா\n(ii) ஆல்கஹால் உற்பத்தி - b. லாக்டோ பேசில்லஸ்\n(iii) லினென் நூல் இழை - c. மெத்தனோஜென்கள்\n(iv) தயிர் - d. ஈஸ்ட்",
+    "o": [
+      "i-a, ii-d, iii-c, iv-b",
+      "i-c, ii-d, iii-a, iv-b",
+      "i-d, ii-a, iii-b, iv-c",
+      "i-d, ii-c, iii-b, iv-a"
+    ],
+    "a": 1
+  },
+  {
+    "id": 89,
+    "q": "பொருத்துக:\n(i) வைட்டமின் B உற்பத்தி - a. லாக்டோ பேசில்லஸ்\n(ii) ஊறவைக்கும் காரணி - b. எ. கோலை\n(iii) லாக்டிக் அமிலம் - c. பைபிடோபாக்டீரியம் பைபிடம்\n(iv) புரோபயாட்டிக் - d. வினிகர்",
+    "o": [
+      "i-a, ii-d, iii-c, iv-b",
+      "i-c, ii-d, iii-a, iv-b",
+      "i-b, ii-d, iii-a, iv-c",
+      "i-d, ii-c, iii-b, iv-a"
+    ],
+    "a": 2
+  },
+  {
+    "id": 90,
+    "q": "அமீபாவின் கழிவு நீக்க உறுப்பு எது?",
+    "o": [
+      "போலிக் கால்கள்",
+      "சுருங்கும் நுண் குமிழ்கள்",
+      "ஸ்போர்",
+      "பிளாஸ்மா படலம்"
+    ],
+    "a": 1
+  },
+  {
+    "id": 91,
+    "q": "கூற்று (i): பைபிடோ பாக்டீரியம் பைபிடம் ஒரு புரோபயாட்டிக் ஆகும்.\nகூற்று (ii): விரியான்கள் உயிருள்ள செல்களில் பாதிப்பை ஏற்படுத்தும்.",
+    "o": [
+      "கூற்று (i) மட்டும் சரி",
+      "கூற்று (ii) மட்டும் சரி",
+      "கூற்று (i) மற்றும் (ii) இரண்டும் சரி",
+      "கூற்று (i) மற்றும் (ii) இரண்டும் தவறு"
+    ],
+    "a": 2
+  },
+  {
+    "id": 92,
+    "q": "ஃப்ளூ காய்ச்சலை உண்டாக்குவது ________.",
+    "o": [
+      "பாக்டீரியா",
+      "வைரஸ்",
+      "பூஞ்சை",
+      "ஆல்கா"
+    ],
+    "a": 1
+  },
+  {
+    "id": 93,
+    "q": "ரொட்டி, மதுபானம் தயாரிப்பில் பயன்படும் நுண்ணுயிரி ________. (NMMS-2011)",
+    "o": [
+      "பாக்டீரியா",
+      "வைரஸ்",
+      "காளான்",
+      "ஈஸ்ட்"
+    ],
+    "a": 3
+  },
+  {
+    "id": 94,
+    "q": "உருளைக்கிழங்கில் 'வில்ட் நோய்' உண்டாக்கும் நுண்ணுயிரி ________. (NMMS-2014)",
+    "o": [
+      "பாக்டீரியா",
+      "வைரஸ்",
+      "பூஞ்சை",
+      "ஆல்கா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 95,
+    "q": "பொருத்துக:\n(1) பந்து வடிவ பாக்டீரியா - i. பேசில்லஸ் ஆந்த்ராசிஸ்\n(2) சுருள் வடிவ பாக்டீரியா - ii. விப்ரியோ காலரா\n(3) கமா வடிவ பாக்டீரியா - iii. ஸ்ட்ரெப்டோ காக்கஸ்\n(4) கோல் வடிவ பாக்டீரியா - iv. ஹெலிக்கோபாக்டர் பைலோரி",
+    "o": [
+      "1-iii, 2-iv, 3-ii, 4-i",
+      "1-iv, 2-i, 3-ii, 4-iii",
+      "1-i, 2-iv, 3-iii, 4-ii",
+      "1-ii, 2-i, 3-iv, 4-iii"
+    ],
+    "a": 0
+  },
+  {
+    "id": 96,
+    "q": "மனிதனின் குடலில் வாழும் எ. கோலை பாக்டீரியம் ________ மற்றும் ________ உற்பத்தி செய்வதில் உதவுகிறது.",
+    "o": [
+      "வைட்டமின் A மற்றும் E",
+      "வைட்டமின் B மற்றும் C",
+      "வைட்டமின் K மற்றும் B கூட்டுப்பொருள்கள்",
+      "வைட்டமின் A மற்றும் D"
+    ],
+    "a": 2
+  },
+  {
+    "id": 97,
+    "q": "கீழ்க்கண்டவற்றில் தவறான கூற்று எது?",
+    "o": [
+      "பூஞ்சைகள் ஒற்றை செல்லால் ஆனவை அல்லது பல செல்களால் ஆனவை",
+      "இவற்றில் பச்சையம் உள்ளதால் தமக்குத் தேவையான உணவை தாமே தயாரிக்க முடியும்",
+      "இவற்றின் உடல் மைசீலியம் என்னும் ஹைபாக்களின் தொகுப்பால் ஆனது",
+      "பாலின மற்றும் பாலிலா முறைகளில் இனப்பெருக்கம் செய்கிறது"
+    ],
+    "a": 1
+  },
+  {
+    "id": 98,
+    "q": "குளோரோகுயின் எந்நோய்க்கு மருந்தாகப் பயன்படுத்தப்படுகிறது?",
+    "o": [
+      "மலேரியா",
+      "ரானிக்கெட்",
+      "இன்ப்ளூயன்சா",
+      "ஆஸ்பர்ஜில்லஸ்"
+    ],
+    "a": 0
+  },
+  {
+    "id": 99,
+    "q": "இழை வடிவம் உடைய பாசி ________.",
+    "o": [
+      "ஸ்பைரோகைரா",
+      "வால்வாக்ஸ்",
+      "கிளாமிடோமோனாஸ்",
+      "குளோரெல்லா"
+    ],
+    "a": 0
+  },
+  {
+    "id": 100,
+    "q": "மருந்துகளின் இராணி ________.",
+    "o": [
+      "பெனிசிலின்",
+      "அமாக்ஸிலின்",
+      "அஸ்பெர்ஜிலின்",
+      "ஸ்ட்ரெப்டோமைசின்"
+    ],
+    "a": 0
+  }
+];
+
+let state = {
+  mode: 'practice',
+  sound: true,
+  questions: [],
+  idx: 0,
+  answers: {},
+  bookmarks: new Set(),
+  eliminated: {},
+  left5050: 3,
+  streak: 0,
+  maxStreak: 0,
+  xp: 0,
+  timerSec: 0,
+  elapsedSec: 0,
+  timerId: null,
+  student: '',
+  school: '',
+  lastResult: null
+};
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(523, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+      gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.2);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.14, now + i*0.1);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+        o.start(now + i*0.1); o.stop(now + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+function selectMode(m) {
+  state.mode = m;
+  document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+  document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(customList = null) {
+  state.student = document.getElementById('studentName').value.trim() || 'மாணவர்';
+  state.school = document.getElementById('schoolName').value.trim() || 'GHSS ERASAKKANAYAKANUR';
+
+  if (customList) {
+    state.questions = customList;
+  } else {
+    const count = parseInt(document.getElementById('qCount').value, 10);
+    const order = document.getElementById('qOrder').value;
+    let pool = order === 'shuffle' ? shuffleArr(QUESTION_BANK) : [...QUESTION_BANK];
+    state.questions = pool.slice(0, count);
+  }
+
+  state.idx = 0; state.answers = {}; state.bookmarks = new Set();
+  state.eliminated = {}; state.left5050 = 3;
+  state.streak = 0; state.maxStreak = 0; state.xp = 0;
+  state.elapsedSec = 0;
+  state.timerSec = state.mode === 'exam' ? state.questions.length * 60 : 0;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('btn5050').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudStreak').classList.toggle('hidden', state.mode === 'exam');
+  document.getElementById('hudXP').classList.toggle('hidden', state.mode === 'exam');
+
+  clearInterval(state.timerId);
+  state.timerId = setInterval(tickTimer, 1000);
+  renderQuestion();
+}
+
+function tickTimer() {
+  state.elapsedSec++;
+  const el = document.getElementById('hudTimer');
+  if (state.mode === 'exam') {
+    state.timerSec--;
+    el.textContent = '⏱️ ' + formatTime(Math.max(0, state.timerSec));
+    el.classList.toggle('low', state.timerSec <= 30);
+    if (state.timerSec <= 0) finishQuiz();
+  } else {
+    el.classList.remove('low');
+    el.textContent = '⏱️ ' + formatTime(state.elapsedSec);
+  }
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+
+function getExplanation(q) {
+  if (q.exp && String(q.exp).trim()) return String(q.exp).trim();
+  if (q.e && String(q.e).trim()) return String(q.e).trim();
+  const ans = String(q.o[q.a] || '').trim();
+  const qStr = String(q.q || '').trim();
+  if (qStr.includes('பொருத்துக')) {
+    return 'சரியான பொருத்தம்: (' + (q.a + 1) + ') ' + ans;
+  }
+  if (/_{2,}/.test(qStr)) {
+    const filled = qStr.replace(/_{2,}/g, '【' + ans + '】');
+    return 'முழுமையான சரியான கூற்று: ' + filled;
+  }
+  if (qStr.includes('கூற்று') && qStr.includes('காரணம்')) {
+    return 'சரியான முடிவு: ' + ans;
+  }
+  return 'சரியான விடை: (' + (q.a + 1) + ') ' + ans + ' என்பதே இவ்வினாவிற்கான சரியான கருத்தாகும்.';
+}
+let showExplanations = true;
+function toggleAllExplanations(btn) {
+  showExplanations = !showExplanations;
+  if (btn) btn.textContent = showExplanations ? '💡 விளக்கம்: ON' : '💡 விளக்கம்: OFF';
+  document.querySelectorAll('.rev-exp').forEach(el => el.classList.toggle('hide-exp', !showExplanations));
+}
+
+
+// --- ENGLISH MEDIUM TRANSLATION HELPERS ---
+function isEnMode() {
+  return window.nmmsGetLang && window.nmmsGetLang() === 'en';
+}
+function trStr(s) {
+  if (!s || !isEnMode()) return String(s || '');
+  const raw = String(s);
+  if (raw.trim().startsWith('<svg')) return raw;
+  const c = window.nmmsGetCachedTranslation ? window.nmmsGetCachedTranslation(raw) : null;
+  return c || raw;
+}
+function ensureQuestionTranslated(idx) {
+  if (!isEnMode() || !state.questions || !state.questions[idx]) return;
+  const q = state.questions[idx];
+  const batch = [q.q, ...(q.o || []), getExplanation(q)];
+  for (let k = 1; k <= 3; k++) {
+    const nq = state.questions[idx + k];
+    if (nq) batch.push(nq.q, ...(nq.o || []), getExplanation(nq));
+  }
+  const badge = document.getElementById('trStatusPill');
+  const needsNet = [q.q, ...(q.o || []), getExplanation(q)].some(function(t) {
+    return t && !String(t).trim().startsWith('<svg') && /[\u0B80-\u0BFF]/.test(t) && !window.nmmsGetCachedTranslation(t);
+  });
+  if (badge) {
+    badge.classList.remove('hidden');
+    badge.style.display = 'inline-block';
+    badge.textContent = needsNet ? '🌐 Translating to English...' : '🌐 English Mode';
+  }
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(batch, function() {
+      if (isEnMode() && state.idx === idx && !document.getElementById('quizScreen').classList.contains('hidden')) {
+        renderQuestion(true);
+      }
+      if (badge && isEnMode()) badge.textContent = '🌐 English Mode';
+    });
+  }
+}
+function translateAllSessionQuestions(cb) {
+  if (!isEnMode() || !state.questions) { if (cb) cb(); return; }
+  const allTexts = [];
+  state.questions.forEach(function(q) {
+    allTexts.push(q.q, ...(q.o || []), getExplanation(q));
+  });
+  if (window.nmmsTranslateBatch) {
+    window.nmmsTranslateBatch(allTexts, function() { if (cb) cb(); });
+  } else if (cb) cb();
+}
+window.onNmmsLangChange = function(lang) {
+  if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+    renderQuestion();
+  }
+  if (!document.getElementById('resultScreen').classList.contains('hidden')) {
+    translateAllSessionQuestions(function() {
+      const activeTab = document.querySelector('.review-tabs .tab-btn.active');
+      const fMap = ['all', 'wrong', 'correct', 'bookmarked'];
+      const idx = Array.from(document.querySelectorAll('.review-tabs .tab-btn')).indexOf(activeTab);
+      renderReview(fMap[idx >= 0 && idx < 4 ? idx : 0], activeTab);
+      if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+    });
+  }
+  if (window.nmmsApplyDomTranslations) nmmsApplyDomTranslations(document.body);
+};
+
+function renderQuestion(skipFetch) {
+  const q = state.questions[state.idx];
+  const total = state.questions.length;
+  document.getElementById('hudProgress').textContent = isEnMode() ? `Question ${state.idx + 1} / ${total}` : `வினா ${state.idx + 1} / ${total}`;
+  document.getElementById('hudStreak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hudXP').textContent = `⭐ ${state.xp} XP`;
+  document.getElementById('left5050').textContent = state.left5050;
+  document.getElementById('progressBar').style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const trPill = document.getElementById('trStatusPill');
+  if (trPill) {
+    if (isEnMode()) { trPill.classList.remove('hidden'); trPill.style.display = 'inline-block'; }
+    else { trPill.classList.add('hidden'); trPill.style.display = 'none'; }
+  }
+  document.getElementById('qNumberLabel').textContent = isEnMode()
+    ? `Question ${state.idx + 1} (Book Q.No: ${q.id})`
+    : `வினா எண் ${state.idx + 1} (நூல் எண்: ${q.id})`;
+  document.getElementById('qText').textContent = trStr(q.q);
+
+  const bmk = document.getElementById('bookmarkBtn');
+  const isSaved = state.bookmarks.has(state.idx);
+  bmk.textContent = isSaved ? '★' : '☆';
+  bmk.classList.toggle('saved', isSaved);
+
+  const chosen = state.answers[state.idx];
+  const elim = state.eliminated[state.idx] || [];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+
+  const letters = ['1', '2', '3', '4'];
+  q.o.forEach((rawOptText, i) => {
+    const optText = trStr(rawOptText);
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (elim.includes(i)) btn.classList.add('eliminated');
+    if (state.mode === 'practice' && chosen !== undefined) {
+      btn.disabled = true;
+      if (i === q.a) btn.classList.add('correct');
+      else if (i === chosen) btn.classList.add('wrong');
+    } else if (state.mode === 'exam' && chosen === i) {
+      btn.classList.add('selected');
+    }
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${escHtml(optText)}</span>`;
+    btn.onclick = () => pickOption(i);
+    box.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  if (state.mode === 'practice' && chosen !== undefined) {
+    fb.className = 'feedback-box show ' + (chosen === q.a ? 'ok' : 'bad');
+    const ansDisp = escHtml(trStr(q.o[q.a]));
+    const headMsg = isEnMode()
+      ? (chosen === q.a ? '✅ Great! Correct Answer!' : `❌ Wrong Answer! Correct Answer: (${q.a + 1}) ${ansDisp}`)
+      : (chosen === q.a ? '✅ அருமை! சரியான விடை!' : `❌ தவறான விடை! சரியான விடை: (${q.a + 1}) ${ansDisp}`);
+    const expLabel = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const expText = trStr(getExplanation(q));
+    fb.innerHTML = `<div>${headMsg}</div><div class="exp-callout">💡 <b>${expLabel}</b> ${escHtml(expText)}</div>`;
+  } else {
+    fb.className = 'feedback-box';
+  }
+
+  document.getElementById('btn5050').disabled = (state.left5050 <= 0 || chosen !== undefined || elim.length > 0);
+  document.getElementById('prevBtn').disabled = state.idx === 0;
+  const isLast = state.idx === total - 1;
+  document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+  document.getElementById('submitBtn').classList.toggle('hidden', !isLast);
+  renderPalette();
+  if (isEnMode() && !skipFetch) ensureQuestionTranslated(state.idx);
+}
+
+function pickOption(i) {
+  const q = state.questions[state.idx];
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = i;
+
+  if (state.mode === 'practice') {
+    if (i === q.a) {
+      state.streak++;
+      if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      state.xp += 10 + (state.streak >= 3 ? 5 : 0);
+      playTone('ok');
+    } else {
+      state.streak = 0;
+      playTone('bad');
+    }
+  }
+  renderQuestion();
+}
+
+function use5050() {
+  if (state.left5050 <= 0 || state.answers[state.idx] !== undefined) return;
+  const q = state.questions[state.idx];
+  const wrongs = [0,1,2,3].filter(x => x !== q.a);
+  const toHide = shuffleArr(wrongs).slice(0, 2);
+  state.eliminated[state.idx] = toHide;
+  state.left5050--;
+  renderQuestion();
+}
+
+function toggleBookmark() {
+  if (state.bookmarks.has(state.idx)) state.bookmarks.delete(state.idx);
+  else state.bookmarks.add(state.idx);
+  renderQuestion();
+}
+function togglePalette() {
+  document.getElementById('paletteBox').classList.toggle('hidden');
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  state.questions.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pal-item';
+    b.textContent = idx + 1;
+    if (idx === state.idx) b.classList.add('current');
+    if (state.bookmarks.has(idx)) b.classList.add('bmk');
+    const ans = state.answers[idx];
+    if (ans !== undefined) {
+      if (state.mode === 'practice') b.classList.add(ans === q.a ? 'ans-ok' : 'ans-bad');
+      else b.classList.add('ans-done');
+    }
+    b.onclick = () => { state.idx = idx; renderQuestion(); };
+    grid.appendChild(b);
+  });
+}
+
+function prevQuestion() { if (state.idx > 0) { state.idx--; renderQuestion(); } }
+function nextQuestion() { if (state.idx < state.questions.length - 1) { state.idx++; renderQuestion(); } }
+function confirmQuit() { if (confirm('தேர்விலிருந்து வெளியேற விரும்புகிறீர்களா?')) goHome(); }
+
+function finishQuiz() {
+  clearInterval(state.timerId);
+  let correct = 0, wrong = 0, curStreak = 0, bestStreak = state.maxStreak;
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a === q.a) { correct++; curStreak++; if (curStreak > bestStreak) bestStreak = curStreak; }
+    else { wrong++; curStreak = 0; }
+  });
+
+  const total = state.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let rank = 'தொடர்ந்து பயிற்சி செய்!';
+  let rankEmoji = '💪';
+  if (pct >= 90) { rank = 'அபார வெற்றி! (முதல் தரம்)'; rankEmoji = '👑'; }
+  else if (pct >= 75) { rank = 'சிறந்த சாதனை!'; rankEmoji = '🌟'; }
+  else if (pct >= 50) { rank = 'நல்ல முயற்சி! இன்னும் சிறக்கலாம்'; rankEmoji = '👍'; }
+
+  state.lastResult = { correct, wrong, total, pct, bestStreak, rank, time: formatTime(state.elapsedSec) };
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  document.getElementById('scoreRing').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
+  document.getElementById('resPct').textContent = `${pct}%`;
+  document.getElementById('resFrac').textContent = `${correct} / ${total}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statStreak').textContent = bestStreak;
+  document.getElementById('statTime').textContent = formatTime(state.elapsedSec);
+  document.getElementById('resRank').textContent = `${rankEmoji} ${rank}`;
+
+  document.getElementById('retryWrongBtn').classList.toggle('hidden', wrong === 0);
+  saveLeaderboard(state.student, pct, `${correct}/${total}`);
+  if (window.nmmsSyncScore) {
+    window.nmmsSyncScore({
+      student: state.student,
+      school: state.school,
+      subject: "8th Science",
+      lesson: typeof LESSON_SHORT !== 'undefined' ? LESSON_SHORT : document.title,
+      correct: correct,
+      total: total,
+      pct: pct,
+      streak: bestStreak,
+      time: formatTime(state.elapsedSec),
+      mode: state.mode,
+      lessonCompleted: true,
+      bankTotal: typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK.length : total
+    });
+  }
+  renderReview('all', document.querySelector('.review-tabs .tab-btn'));
+  if (isEnMode()) { nmmsApplyDomTranslations(document.body); translateAllSessionQuestions(function() { renderReview('all', document.querySelector('.review-tabs .tab-btn')); }); }
+
+  if (pct >= 60) { playTone('win'); launchConfetti(); }
+}
+
+function retryWrongOnly() {
+  const wrongList = state.questions.filter((q, i) => state.answers[i] !== q.a);
+  if (wrongList.length > 0) startQuiz(wrongList);
+}
+
+function shareWhatsApp() {
+  const r = state.lastResult;
+  const msg = `🏆 *NMMS 8th அறிவியல் Quiz முடிவு*\n📘 ${LESSON_SHORT}\n👤 பெயர்: ${state.student}\n🏫 பள்ளி: ${state.school}\n✅ மதிப்பெண்: ${r.correct}/${r.total} (${r.pct}%)\n🔥 அதிகபட்ச Streak: ${r.bestStreak}\n⏱️ நேரம்: ${r.time}\n👨‍🏫 By: ${CREATOR_NAME}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function downloadDetailedPDF() {
+  const r = state.lastResult;
+  const today = new Date().toLocaleDateString('ta-IN');
+  const modeLabel = state.mode === 'practice' ? 'பயிற்சி முறை (Practice)' : 'தேர்வு முறை (Exam)';
+
+  let rowsHtml = '';
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    const uText = u !== undefined ? `(${u + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[u]) : q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cText = `(${q.a + 1}) ${escHtml(trStr(typeof formatOptText === 'function' ? formatOptText(q.o[q.a]) : q.o[q.a]))}`;
+    const status = isOk
+      ? (isEnMode() ? '<span class="pr-ok">✔ Correct</span>' : '<span class="pr-ok">✔ சரி</span>')
+      : (isEnMode() ? '<span class="pr-bad">✘ Wrong</span>' : '<span class="pr-bad">✘ தவறு</span>');
+    const expPrefix = isEnMode() ? '💡 Explanation: ' : '💡 விளக்கம்: ';
+    rowsHtml += `
+      <tr>
+        <td style="text-align:center; width:36px;">${i + 1}</td>
+        <td class="pr-qtext">${escHtml(trStr(q.q))}<span class="pr-exp">${expPrefix}${escHtml(trStr(getExplanation(q)))}</span></td>
+        <td>${uText}</td>
+        <td>${cText}</td>
+        <td style="text-align:center; width:64px;">${status}</td>
+      </tr>`;
+  });
+
+  document.getElementById('printReport').innerHTML = `
+    <div class="pr-header">
+      <h2>NMMS 8th அறிவியல் - விரிவான தேர்வு அறிக்கை (Detailed Report)</h2>
+      <p><strong>${LESSON_TITLE}</strong></p>
+      <p>Prepared by: ${CREATOR_NAME}</p>
+    </div>
+    <table class="pr-meta">
+      <tr>
+        <td><strong>மாணவர் பெயர்:</strong> ${escHtml(state.student)}</td>
+        <td><strong>பள்ளி:</strong> ${escHtml(state.school)}</td>
+      </tr>
+      <tr>
+        <td><strong>மதிப்பெண்:</strong> ${r.correct} / ${r.total} (${r.pct}%)</td>
+        <td><strong>தரநிலை:</strong> ${escHtml(r.rank)}</td>
+      </tr>
+      <tr>
+        <td><strong>சரியானவை:</strong> ${r.correct} &nbsp;|&nbsp; <strong>தவறானவை:</strong> ${r.wrong} &nbsp;|&nbsp; <strong>அதிகபட்ச Streak:</strong> ${r.bestStreak}</td>
+        <td><strong>தேர்வு முறை:</strong> ${modeLabel} &nbsp;|&nbsp; <strong>நேரம்:</strong> ${r.time} &nbsp;|&nbsp; <strong>தேதி:</strong> ${today}</td>
+      </tr>
+    </table>
+    <table class="pr-table">
+      <thead>
+        <tr>
+          <th>எண்</th>
+          <th>வினா</th>
+          <th>மாணவர் விடை</th>
+          <th>சரியான விடை</th>
+          <th>நிலை</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="pr-footer">
+      <span>Prepared by: ${CREATOR_NAME}</span>
+      <span>தேதி: ${today}</span>
+    </div>
+  `;
+
+  window.print();
+}
+
+function renderReview(filter, btnEl) {
+  document.querySelectorAll('.review-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  let count = 0;
+
+  state.questions.forEach((q, i) => {
+    const u = state.answers[i];
+    const isOk = u === q.a;
+    if (filter === 'wrong' && isOk) return;
+    if (filter === 'correct' && !isOk) return;
+    if (filter === 'bookmarked' && !state.bookmarks.has(i)) return;
+    count++;
+    const qDisp = trStr(q.q);
+    const uDisp = u !== undefined ? `(${u+1}) ${escHtml(trStr(q.o[u]))}` : (isEnMode() ? 'Not Answered' : 'விடையளிக்கவில்லை');
+    const cDisp = `(${q.a+1}) ${escHtml(trStr(q.o[q.a]))}`;
+    const expText = trStr(getExplanation(q));
+    const yourLbl = isEnMode() ? 'Your Answer:' : 'உங்கள் விடை:';
+    const corrLbl = isEnMode() ? 'Correct Answer:' : 'சரியான விடை:';
+    const expLbl = isEnMode() ? 'Explanation / Solution:' : 'விளக்கம் / தீர்வு:';
+    const div = document.createElement('div');
+    div.className = 'rev-item';
+    div.innerHTML = `
+      <div class="rev-q">${i + 1}. ${escHtml(qDisp)}</div>
+      <div class="rev-ans">
+        ${yourLbl} <b style="color:${isOk ? 'var(--success)' : 'var(--danger)'}">${uDisp}</b><br>
+        ${corrLbl} <b style="color:var(--success)">${cDisp}</b>
+      </div>
+      <div class="rev-exp ${showExplanations ? '' : 'hide-exp'}">💡 <b>${expLbl}</b> ${escHtml(expText)}</div>`;
+    list.appendChild(div);
+  });
+  if (count === 0) list.innerHTML = '<p style="text-align:center; color:var(--muted); padding:14px;">இந்தப் பிரிவில் வினாக்கள் ஏதுமில்லை.</p>';
+}
+
+function saveLeaderboard(name, pct, frac) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    arr.push({ name, pct, frac, date: new Date().toLocaleDateString('ta-IN') });
+    arr.sort((a, b) => b.pct - a.pct);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 5)));
+    loadLeaderboard();
+  } catch(e) {}
+}
+
+function loadLeaderboard() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const card = document.getElementById('leaderboardCard');
+    const ul = document.getElementById('leaderboardList');
+    if (!arr.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    ul.innerHTML = arr.map((r, i) => `<li><span>${i+1}. <b>${escHtml(r.name)}</b> (${r.date})</span><span><b>${r.pct}%</b> (${r.frac})</span></li>`).join('');
+  } catch(e) {}
+}
+
+function goHome() {
+  clearInterval(state.timerId);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+  loadLeaderboard();
+}
+
+function downloadCertificate() {
+  const c = document.getElementById('certCanvas');
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1200, 800);
+  ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 18; ctx.strokeRect(25, 25, 1150, 750);
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.strokeRect(48, 48, 1104, 704);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4f46e5'; ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('NMMS பாராட்டுச் சான்றிதழ்', 600, 130);
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 25px sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 600, 175);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '26px sans-serif';
+  ctx.fillText('இச்சான்றிதழ் வழங்கப்படுபவர்', 600, 245);
+
+  ctx.fillStyle = '#0ea5e9'; ctx.font = 'bold 48px sans-serif';
+  ctx.fillText(state.student, 600, 315);
+
+  ctx.fillStyle = '#334155'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(state.school, 600, 368);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = '25px sans-serif';
+  ctx.fillText('வகுப்பு 8 - அறிவியல் - பாடம் 13: நுண்ணுயிரிகள்', 600, 440);
+  ctx.fillText('NMMS இணையவழிப் பயிற்சித் தேர்வில் சிறப்பாகப் பங்கேற்று பெற்ற மதிப்பெண்:', 600, 485);
+
+  const r = state.lastResult;
+  ctx.fillStyle = '#10b981'; ctx.font = 'bold 62px sans-serif';
+  ctx.fillText(`${r.pct}%  (${r.correct} / ${r.total})`, 600, 575);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '21px sans-serif';
+  ctx.fillText(`தேதி: ${new Date().toLocaleDateString('ta-IN')}   |   எடுத்த நேரம்: ${r.time}`, 600, 645);
+
+  ctx.fillStyle = '#1e293b'; ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(`Prepared by: ${CREATOR_NAME}`, 600, 710);
+
+  const link = document.createElement('a');
+  link.download = `NMMS_8Sci_Lesson13_Certificate_${state.student}.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+}
+
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#0ea5e9','#ec4899'];
+  const pieces = Array.from({length: 95}, () => ({
+    x: Math.random() * c.width, y: Math.random() * -c.height,
+    w: 8 + Math.random() * 6, h: 6 + Math.random() * 6,
+    dy: 3 + Math.random() * 4, dx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360, col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function anim() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.rot += 5;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if (++frames < 140) requestAnimationFrame(anim);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  anim();
+}
+
+loadLeaderboard();
+</script>
+</body>
+</html>
